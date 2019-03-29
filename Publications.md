@@ -1,7 +1,5 @@
 5G-EmPOWER has been used by over 100 different users from top research institutes, universities, and technology companies including TU Berlin, Huawei, University of Antwerp, IMEC, UPC, University of Trento, University of Bologna, etc. Below are the list of published papers from our users. If you want you paper to be added to this list please drop an email in the 5G-EmPOWER mailing list (empower@fbk.eu).
 
-* Katerina Koutlia, Anna Umbert, Roberto Riggio, Irene Vila, Ferran Casadevall, "A new RAN slicing strategy for multi-tenancy support in a WLAN scenario", in Proc. of IEEE NetSoft 2018, Montreal, Canada.
-
 * Estefania Coronado, Roberto Riggio, Jose Villalo, and Antonio Garrido, "Joint Mobility Management and Multicast Rate Adaptation in Software–Defined Enterprise WLANs", in IEEE Transactions on Network and Service Management, vol. 15, no. 2, pp. 625-637, June 2018.
 
 * Estefania Coronado, Roberto Riggio, Jose Villalo, and Antonio Garrido, "Efficient Real–time Content Distribution for Multiple Multicast Groups in SDN–based WLANs", in IEEE Transactions on Network and Service Management, vol. 15, no. 1, pp. 430-443, March 2018.
