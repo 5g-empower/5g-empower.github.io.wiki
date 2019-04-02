@@ -178,7 +178,7 @@ Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/
 
 ## LVAP Stats
 
-Access to the downlink transmission statistics is possible using the link_stats primitive. For each supported MCS the average delivery probability and the expected throughput are reported together with the total number of successful and failed transmissions since the LVAP was moved to the WTP.
+Access to the downlink transmission statistics is possible using the lvap_stats primitive. For each supported MCS the average delivery probability and the expected throughput are reported together with the total number of successful and failed transmissions since the LVAP was moved to the WTP.
 
 ```python
 self.lvap_stats(lvap="22:13:a4:cc:de:cb",,
