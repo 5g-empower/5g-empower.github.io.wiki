@@ -16,7 +16,6 @@
 
 **Intent Based Networking**
 * [Introduction](EmPOWER-IBN)
-* [Websocket API documentation](Websocket-API-documentation)
 
 **Downloads**
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
