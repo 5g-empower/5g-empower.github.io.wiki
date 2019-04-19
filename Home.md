@@ -8,9 +8,9 @@ The 5G-EmPOWER Mobile Network Operating System consists of the following compone
 
 * empower-runtime, the Python-based 5G-EmPOWER controller. This allows to program Wi-Fi AP, LTE eNBs, and CPPs by writing network apps using either the [REST](https://github.com/5g-empower/5g-empower.github.io/wiki/REST-API-documentation) interface or the [Python](https://github.com/5g-empower/5g-empower.github.io/wiki/Python-API-documentation) SDK.
 * empower-lvap-agent, the 5G-EmPOWER Wi-Fi agent. This is an implementation of a Wi-Fi AP supporting the [OpenEmpower](https://github.com/5g-empower/5g-empower.github.io/wiki/EmPOWER-Protocol) protocol.
-* empower-lvnf-agent, the 5G-EmPOWER LVNF agent. This allows to implement the Click Packet Processors ([CPPs](https://github.com/5g-empower/5g-empower.github.io/wiki/Terminology#cpp)).
+* empower-lvnf-agent, the 5G-EmPOWER LVNF agent. This allows implementing the Click Packet Processors ([CPPs](https://github.com/5g-empower/5g-empower.github.io/wiki/Terminology#cpp)).
 * empower-enb-agent, the 5G-EmPOWER LTE agent library. 
-* empower-enb-proto, the [OpenEmpower](https://github.com/5g-empower/5g-empower.github.io/wiki/EmPOWER-Protocol) LTE protocol library.
+* empower-enb-proto, the OpenEmpower LTE protocol library.
 * empower-srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
 * empower-lede-packages, the 5G-EmPOWER LVAP agent package for LEDE 17.01.
 * empower-lede, a branch of LEDE 17.01 including some patches and the empower-lede-packages feed.
