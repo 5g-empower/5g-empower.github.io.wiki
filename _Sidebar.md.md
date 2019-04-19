@@ -11,9 +11,6 @@
 **Using EmPOWER**
 * [Publications](Publications)
 
-**OpenEmpower Protocol**
-* [Introduction](EmPOWER-Protocol)
-
 **Intent Based Networking**
 * [Introduction](EmPOWER-IBN)
 
