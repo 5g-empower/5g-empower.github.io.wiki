@@ -20,4 +20,4 @@ The 5G-EmPOWER Mobile Network Operating System consists of the following compone
 * empower-ctrl-discover, a command line utility for retrieving the control advertisement frames
 * empower-simple-xmlrpc, a demo XML-RPC application using the EmPOWER REST API.
 
-5G-EmPOWER is being developed by the Wireless and Networked Systems ([WiN](http://create-net.fbk.eu/win)) research unit at [CREATE-NET](http://create-net.fbk.eu/).
+5G-EmPOWER is being developed by the Wireless and Networked Systems ([WiN](http://create-net.fbk.eu/win)) research unit at [FBK](http://www.fbk.eu/).
