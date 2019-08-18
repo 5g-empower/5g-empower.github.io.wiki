@@ -3,18 +3,17 @@
 2. [Controller](#controller)
 3. [OpenEmpower Protocol](#openempower)
 4. [Wireless Termination Points](#wtp)
-5. [Click Packet Processors](#cpp)
-6. [Virtual Base Stations](#vbs)
+5. [Virtual Base Stations](#vbs)
 
 <a name="overview"/>
 
 ## Overview
 
-The figure below sketches the 5G-EmPOWER network architecture. We name Wireless Termination Points (WTPs) the physical points of attachment in the Wi-Fi radio access networks (the Access Points), Click Packet Processors (CPPs) the forwarding nodes with packet processing capabilities and Virtual Base Stations (VBS) the physical points of attachment in the LTE radio access network (the eNodeBs).
+The figure below sketches the 5G-EmPOWER network architecture. We name Wireless Termination Points (WTPs) the physical points of attachment in the Wi-Fi radio access networks (the Access Points) and Virtual Base Stations (VBS) the physical points of attachment in the LTE radio access network (the eNodeBs).
 
 ![5G-EmPOWER Architecture](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/empower_arch.png)
 
-**Note:** You do not need to have WTPs, CPPs, and VBSes in your network at the same time. In fact you can use just the class of devices that suits your needs. For example if you are only interested in Wi-Fi programmability you will need only WTPs in your network.
+**Note:** You do not need to have WTPs and VBSes in your network at the same time. In fact you can use just the class of devices that suits your needs. For example if you are only interested in Wi-Fi programmability you will need only WTPs in your network.
 
 <a name="runtime"/>
 
@@ -22,7 +21,7 @@ The figure below sketches the 5G-EmPOWER network architecture. We name Wireless 
 
 The 5G-EmPOWER Controller is responsible for the management of the heterogeneous RAN.
 
-The 5G-EmPOWER Controller supports multiple virtual networks, or Tenants, on top of the same physical infrastructure. A Tenant is a virtual network with its own set of WTPs, VBSes, and CPPs. Network Apps run on top of the Runtime in their own slice of resources and exploit its programming primitives through either a REST API or a native Python API.
+The 5G-EmPOWER Controller supports multiple virtual networks, or Tenants, on top of the same physical infrastructure. A Tenant is a virtual network with its own set of WTPs and VBSes. Network Apps run on top of the Runtime in their own slice of resources and exploit its programming primitives through either a REST API or a native Python API.
 
 The 5G-EmPOWER Controller ensures that a Network App is only presented a view of the network corresponding to its slice.
 
@@ -32,13 +31,15 @@ Here follows some of the main features of the 5G-EmPOWER Controller:
 
 **Modular Architecture.** With the exception of the logging subsystem, every other task supported by the runtime is implemented as plug-in (i.e., a Python module) that can be loaded at runtime. Examples of such plug--in are the module implementing the data-path runtime protocol, the RESTful web interface and the mobility/load-balancing applications used for the demos.
 
-**Slicing.** Multiple logical virtual networks, or slices, can be instantiated on top of the runtime. Each network is characterised by its own network name and a set of WTPs, VBSes, and/or CPPs. Applications are instantiated in one or more virtual networks and can only affect the state of the wireless clients associated to that network.
+**Slicing.** Multiple logical virtual networks, or slices, can be instantiated on top of the runtime. Each network is characterised by its own network name and a set of WTPs and VBSes. Applications are instantiated in one or more virtual networks and can only affect the state of the wireless clients associated to that network.
 
 <a name="openempower"/>
 
 ## OpenEmpower protocol
 
-Notice how in order to join an 5G-EmPOWER-managed domain, WTPs and VBSes must implement the vendor neutral [OpenEmpower](EmPOWER-Protocol) Protocol. The actual implementation of the OpenEmpower protocol is data-path-dependent. 
+Notice how in order to join an 5G-EmPOWER-managed domain, WTPs and VBSes must implement the vendor neutral OpenEmpower. The actual implementation of the OpenEmpower protocol is data-path-dependent. More information about the protocol can be found here:
+
+    Estefania Coronado, Shah Nawaz Khan and Roberto Riggio, "5G-EmPOWER: A Software-Defined Networking Platform for 5G Radio Access Networks", in IEEE Transactions on Network and Service Management, vol. 16, no. 2, pp. 715-728, June 2019.
 
 <a name="wtp"/>
 
