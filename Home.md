@@ -12,7 +12,6 @@ The 5G-EmPOWER Mobile Network Operating System consists of the following compone
 * empower-srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
 * empower-openwrt-packages, the 'empower-lvap-agent' package for OpenWRT 19.07.
 * empower-openwrt, a branch of OpenWRT 19.07 including some Kernel patches necessary for the correct operation of the 'empower-enb-agent'.
-* empower-ryu, a branch of the Ryu controller with the 5G-EmPOWER [Intent-based Networking](https://github.com/5g-empower/5g-empower.github.io/wiki/EmPOWER-IBN) Interface.
 * empower-manager, the 5G-EmPOWER Command Line Interface.
 * empower-config, the configuration files for the Wi-Fi WTPs.
 * empower-ctrl-discover, a command line utility for retrieving the control advertisement frames
