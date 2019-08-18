@@ -1,5 +1,7 @@
 5G-EmPOWER has been used by over 100 different users from top research institutes, universities, and technology companies including TU Berlin, Huawei, University of Antwerp, IMEC, UPC, University of Trento, University of Bologna, etc. Below are the list of published papers from our users. If you want you paper to be added to this list please drop an email in the 5G-EmPOWER mailing list (empower@fbk.eu).
 
+**2019**
+
 * Estefania Coronado, Elisenda Temprado Garriga, Jose Villalon, Antonio Garrido, Leonardo Goratti, Roberto Riggio, "SDN@Play: Software-Defined Multicasting in Enterprise WLANs", in IEEE Communications Magazine, vol. 57, no. 7, pp. 85-91, July 2019.
 
 * Estefania Coronado, Shah Nawaz Khan and Roberto Riggio, "5G-EmPOWER: A Software-Defined Networking Platform for 5G Radio Access Networks", in IEEE Transactions on Network and Service Management, vol. 16, no. 2, pp. 715-728, June 2019.
