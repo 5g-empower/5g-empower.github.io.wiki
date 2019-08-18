@@ -20,9 +20,7 @@ The figure below sketches a very simple network setup consisting of two WTPs. In
 
 ## LTE Reference Network
 
-The figure below sketches a network setup consisting of one VBS.
-
-The VBS consists of one laptop running the srsLTE stack, one laptop running running the nextEPC core network, and one USRP B210 Software Defined Radio.
+The figure below sketches a network setup consisting of one VBS. The VBS consists of one laptop running the srsLTE stack, one laptop running the nextEPC core network, and one USRP B210 Software Defined Radio. Instructions about how to setup the VBS can be found [here](Setting-up-the-VBS).
 
 ![Simple Network Setup with just one VBS](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/SimpleNetworkVBS.png)
 
