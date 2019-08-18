@@ -22,7 +22,7 @@ The figure below sketches a very simple network setup consisting of two WTPs. In
 
 The figure below sketches a network setup consisting of one VBS.
 
-The VBS consists of one laptop running the OpenAirInterface eNB, one laptop running running the OpenAirInterface EPC, and one USRP B210 Software Defined Radio.
+The VBS consists of one laptop running the srsLTE stack, one laptop running running the nextEPC core network, and one USRP B210 Software Defined Radio.
 
-![Simple Network Setup with WTPs and VBSes](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/SimpleNetworkVBS.png)
+![Simple Network Setup with just one VBS](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/SimpleNetworkVBS.png)
 
