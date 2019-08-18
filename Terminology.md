@@ -21,9 +21,7 @@ The figure below sketches the 5G-EmPOWER network architecture. We name Wireless 
 
 The 5G-EmPOWER Controller is responsible for the management of the heterogeneous RAN.
 
-The 5G-EmPOWER Controller supports multiple virtual networks, or Tenants, on top of the same physical infrastructure. A Tenant is a virtual network with its own set of WTPs and VBSes. Network Apps run on top of the Runtime in their own slice of resources and exploit its programming primitives through either a REST API or a native Python API.
-
-The 5G-EmPOWER Controller ensures that a Network App is only presented a view of the network corresponding to its slice.
+The 5G-EmPOWER Controller supports multiple virtual networks, or Projects, on top of the same physical infrastructure. A Project is a virtual network with its own set of WTPs and VBSes. Network Apps run on top of the Runtime in their own slice of resources and exploit its programming primitives through either a REST API or a native Python API. The 5G-EmPOWER Controller ensures that a Network App is only presented a view of the network corresponding to its slice.
 
 Here follows some of the main features of the 5G-EmPOWER Controller:
 
