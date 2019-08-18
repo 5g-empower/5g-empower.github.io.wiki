@@ -1,7 +1,7 @@
 **Getting Started**
 * [Introduction](Introduction)
 * [Terminology](Terminology)
-* [Reference Network Setup](Network-setup)
+* [Reference Network Setup](Reference-Network-setup)
 * [Setting up the WTP](Setting-up-the-WTP)
 * [Setting up the VBS](Setting-up-the-VBS)
 * [Setting up the Controller](Setting-up-the-EmPOWER-Controller)
