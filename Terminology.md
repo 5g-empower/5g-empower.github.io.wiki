@@ -39,7 +39,10 @@ Here follows some of the main features of the 5G-EmPOWER Controller:
 
 Notice how in order to join an 5G-EmPOWER-managed domain, WTPs and VBSes must implement the vendor neutral OpenEmpower. The actual implementation of the OpenEmpower protocol is data-path-dependent. More information about the protocol can be found here:
 
-    Estefania Coronado, Shah Nawaz Khan and Roberto Riggio, "5G-EmPOWER: A Software-Defined Networking Platform for 5G Radio Access Networks", in IEEE Transactions on Network and Service Management, vol. 16, no. 2, pp. 715-728, June 2019.
+    Estefania Coronado, Shah Nawaz Khan and Roberto Riggio, "5G-EmPOWER: A 
+    Software-Defined Networking Platform for 5G Radio Access Networks", in 
+    IEEE Transactions on Network and Service Management, vol. 16, no. 2, pp. 
+    715-728, June 2019.
 
 <a name="wtp"/>
 
@@ -50,16 +53,6 @@ The WTPs are the physical devices handling the low-level communication with the 
 The picture below shows one of the WiFi WTPs used in our testbed. The WTP is based on [PCEngines Alix 2D2](http://www.pcengines.ch/alix2d2.htm) processing board and is equipped with two Mikrotic R52Hn interfaces (Atheros 802.11n with 2x2 MIMO).
 
 ![PCEngines Alix 2D WTP](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/wtp_alix_2d.jpg)
-
-<a name="cpp"/>
-
-## Click Packet Processors (CPPs)
-
-The CPPs are the forwarding nodes with computational capacity. These nodes are essentially programmable switches running an embedded version of the Linux OS and capable of performing arbitrary operations on the traffic. As the name suggests the actual packet processing is performing by multiple instances of the Click Modular Router. CPPs run the 5G-EmPOWER LVNF Agent.
-
-The picture below shows one of the x86 CPPs used in our testbed. The CPP is built upon the Soekris 6501-70 platform (1.6 GHz Intel Atom CPU, 2 Gbyte of SDRAM, and 12 Gigabit Ethernet Ports) and runs Debian 8.5 as operating system.
-
-![Soekris 6501 CPPs](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/cpp_soekris_6501.jpg)
 
 <a name="vbs"/>
 
