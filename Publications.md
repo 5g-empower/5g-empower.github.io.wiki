@@ -8,6 +8,8 @@
 
 * K. Koutlia, R. Ferrus, E. Coronado, R. Riggio, F. Casadevall, A. Umbert, J. Pérez-Romero, "Design and Experimental Validation of a Software-Defined Radio Access Network Testbed with Slicing Support", in Wireless Communications and Mobile Computing, vol. 2019, Article ID 2361352, 17 pages, 2019.
 
+**2018**
+
 * D. Harutyunyan, S. Herle, D. Maradin, G. Agapiu and R. Riggio, "Traffic-aware user association in heterogeneous LTE/WiFi radio access networks," in Proc. of IEEE NOMS, Taipei, South Korea, 2018.
 
 * K. Koutlia, A. Umbert, R. Riggio, I. Vilà and F. Casadevall, "A new RAN slicing strategy for multi-tenancy support in a WLAN scenario," in Proc. IEEE NetSoft, Montreal, QC, Canada, 2018.
@@ -22,6 +24,8 @@
 
 * Estefana Coronado, Davit Harutyunyan, Roberto Riggio, Jose Villalon and Antonio Garrido, "Wi–Not: Exploiting Radio Diversity in Software–Defined 802.11–based WLANs", in Proc. of IEEE NOMS 2018 (Poster), Taipei, Taiwan
 
+**2017**
+
 * I. Vermeulen, P. Bosch, T. De Schepper and S. Latre, "DiMob: Scalable and seamless mobility in SDN managed wireless networks," in Proc. of IEEE CNSM, Tokyo, Japan, 2017.
 
 * K. Koutlia, A. Umbert, S. Garcia and F. Casadevall, "RAN slicing for multi-tenancy support in a WLAN scenario," in Proc. of IEEE NetSoft, Bologna, Italy, 2017.
@@ -30,6 +34,10 @@
 
 * Estefania Coronado Calero; Roberto Riggio; José Villalón; Antonio Garrido "SDN@Play: A Multicast Rate Adaptation Mechanism for IEEE 802.11 WLANs", in Proc. of IEEE CCNC 2017, Las Vegas, NV, USA.
 
+**2016**
+
 * Roberto Riggio, Abbas Bradai, Davit Harutyunyan, Tinku Rasheed, Toufik Ahmed, "Scheduling Wireless Virtual Networks Functions" (PDF), in IEEE Transactions on Network and Service Management, vol. 13, no. 2, pp. 240-252, June 2016.
+
+**2015**
 
 * Roberto Riggio, Mahesh K. Marina, Julius Schulz–Zander, Tinku Rasheed, Slawomir Kuklinski, "Programming Abstractions for Software–Defined Wireless Networks", in Network and Service Management, IEEE Transactions on, vol.12, no.2, pp.146-162, June 2015
