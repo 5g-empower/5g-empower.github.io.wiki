@@ -9,7 +9,7 @@
 
 ## Hardware Requirements 
 
-One or more WiFi Access Points capable of running LEDE 17.01 with at least one Atheros-based Wireless NIC supported by the ath9k driver.
+One or more WiFi Access Points capable of running OpenWRT 19.07 with at least one Atheros-based Wireless NIC supported by the ath9k driver.
 
 One PC running a recent Linux distribution will be need to actually build the firmware. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to build the firmware.
 
