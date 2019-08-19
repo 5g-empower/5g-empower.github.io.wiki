@@ -24,7 +24,7 @@ sudo apt-get update
 sudo apt-get install python3-pip git
 ```
 
-We recommend to use pip to install all python packages:
+We recommend to use pip to install the python dependencies:
 
 ```
 sudo pip3 install tornado sqlalchemy construct==2.5.5-reupload
