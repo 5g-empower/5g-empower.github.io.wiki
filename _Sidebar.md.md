@@ -11,6 +11,7 @@
 
 **Downloads**
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
+* [Pre-built Docker Containers](Pre-built-Docker-Containers)
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
