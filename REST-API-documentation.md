@@ -27,24 +27,42 @@ Notice that there are two kinds of accounts:
  
 ## Handlers
 
-[AccountsHandler](#AccountsHandler)
-[AuthLoginHandler](#AuthLoginHandler)
-[AuthLogoutHandler](#AuthLogoutHandler)
-[CatalogHandler](#CatalogHandler)
-[IndexHandler](#IndexHandler)
-[LVAPHandler](#LVAPHandler)
-[ProjectAppAttributesHandler](#ProjectAppAttributesHandler)
-[ProjectAppsHandler](#ProjectAppsHandler)
-[ProjectCatalogHandler](#ProjectCatalogHandler)
-[ProjectsHandler](#ProjectsHandler)
-[ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
-[ProjectsLVAPHandler](#ProjectsLVAPHandler)
-[ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
-[VAPHandler](#VAPHandler)
-[VBSHandler](#VBSHandler)
-[WTPHandler](#WTPHandler)
-[WorkerAttributesHandler](#WorkerAttributesHandler)
-[WorkersHandler](#WorkersHandler)
+ * [AccountsHandler](#AccountsHandler)
+
+ * [AuthLoginHandler](#AuthLoginHandler)
+
+ * [AuthLogoutHandler](#AuthLogoutHandler)
+
+ * [CatalogHandler](#CatalogHandler)
+
+ * [IndexHandler](#IndexHandler)
+
+ * [LVAPHandler](#LVAPHandler)
+
+ * [ProjectAppAttributesHandler](#ProjectAppAttributesHandler)
+
+ * [ProjectAppsHandler](#ProjectAppsHandler)
+
+ * [ProjectCatalogHandler](#ProjectCatalogHandler)
+
+ * [ProjectsHandler](#ProjectsHandler)
+
+ * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
+
+ * [ProjectsLVAPHandler](#ProjectsLVAPHandler)
+
+ * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
+
+ * [VAPHandler](#VAPHandler)
+
+ * [VBSHandler](#VBSHandler)
+
+ * [WTPHandler](#WTPHandler)
+
+ * [WorkerAttributesHandler](#WorkerAttributesHandler)
+
+ * [WorkersHandler](#WorkersHandler)
+
 # <a name='AccountsHandler'></a>AccountsHandler
 
 All the accounts defined in the controller.
