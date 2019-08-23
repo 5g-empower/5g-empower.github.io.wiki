@@ -830,11 +830,22 @@ Access workers's attributes.
 Access workers's attributes
 
 Args:
+
     [0]: the worker id
     [1]: the attribute of the worker to be accessed
 
 Example URLs:
-    GET /workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
+
+    http://localhost:8888/api/v1/workers/
+        0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/every
+
+Example Outputs:
+
+    GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/every
+
+    [
+        2000
+    ]
 
 
 ### PUT
@@ -842,10 +853,12 @@ Example URLs:
 Set an attribute of the worker.
 
 Args:
+
     [0]: the worker id
     [1]: the attribute of the worker to be accessed
 
 Example URLs:
+
     PUT /api/v1/workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
     {
         "version": "1.0",
