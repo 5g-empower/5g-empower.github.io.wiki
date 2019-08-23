@@ -25,7 +25,7 @@ Notice that there are two kinds of accounts:
  be accessed. The only exception is the URL /api/v1/accounts/{user_id} which
  is fully accessible to all users.
  
-## Handlers
+## <a name='handlers'></a>Handlers
 
  * [AccountsHandler](#AccountsHandler)
  * [AuthLoginHandler](#AuthLoginHandler)
@@ -46,7 +46,7 @@ Notice that there are two kinds of accounts:
  * [WorkersHandler](#WorkersHandler)
 
 
-# <a name='AccountsHandler'></a>AccountsHandler ([Top](#top))
+# <a name='AccountsHandler'></a>AccountsHandler ([Top](#handlers))
 
 All the accounts defined in the controller.
 
@@ -171,7 +171,7 @@ Example URLs:
     DELETE /api/v1/accounts/foo
 
 
-# <a name='AuthLoginHandler'></a>AuthLoginHandler ([Top](#top))
+# <a name='AuthLoginHandler'></a>AuthLoginHandler ([Top](#handlers))
 
 Login page handler.
 
@@ -190,7 +190,7 @@ Render login page.
 Process login credentials.
 
 
-# <a name='AuthLogoutHandler'></a>AuthLogoutHandler ([Top](#top))
+# <a name='AuthLogoutHandler'></a>AuthLogoutHandler ([Top](#handlers))
 
 Logout page handler.
 
@@ -204,7 +204,7 @@ Logout page handler.
 Process logout request.
 
 
-# <a name='CatalogHandler'></a>CatalogHandler ([Top](#top))
+# <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
 
 Access the workers catalog.
 
@@ -234,7 +234,7 @@ Example URLs:
     ]
 
 
-# <a name='IndexHandler'></a>IndexHandler ([Top](#top))
+# <a name='IndexHandler'></a>IndexHandler ([Top](#handlers))
 
 Index page handler.
 
@@ -249,7 +249,7 @@ Index page handler.
 Render index page.
 
 
-# <a name='LVAPHandler'></a>LVAPHandler ([Top](#top))
+# <a name='LVAPHandler'></a>LVAPHandler ([Top](#handlers))
 
 Handler for accessing LVAPs.
 
@@ -282,7 +282,7 @@ Example URLs:
     PUT /api/v1/lvaps/11:22:33:44:55:66
 
 
-# <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler ([Top](#top))
+# <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler ([Top](#handlers))
 
 Access applications' attributes.
 
@@ -336,7 +336,7 @@ Example URLs:
     }
 
 
-# <a name='ProjectAppsHandler'></a>ProjectAppsHandler ([Top](#top))
+# <a name='ProjectAppsHandler'></a>ProjectAppsHandler ([Top](#handlers))
 
 Applications handler.
 
@@ -472,7 +472,7 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf
 
 
-# <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler ([Top](#top))
+# <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler ([Top](#handlers))
 
 Access the applications catalog.
 
@@ -490,7 +490,7 @@ Example URLs:
      GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
-# <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#top))
+# <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#handlers))
 
 Projects handler
 
@@ -552,7 +552,7 @@ Example URLs:
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
-# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#top))
+# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#handlers))
 
 Projects handler
 
@@ -619,7 +619,7 @@ Example URLs:
         lte_slices/90
 
 
-# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler ([Top](#top))
+# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler ([Top](#handlers))
 
 Handler for accessing LVAPs.
 
@@ -656,7 +656,7 @@ Example URLs:
         11:22:33:44:55:66
 
 
-# <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#top))
+# <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
 
 Projects handler
 
@@ -723,7 +723,7 @@ Example URLs:
         wifi_slices/90
 
 
-# <a name='VBSHandler'></a>VBSHandler ([Top](#top))
+# <a name='VBSHandler'></a>VBSHandler ([Top](#handlers))
 
 Handler for accessing VBSes.
 
@@ -813,7 +813,7 @@ Example URLs:
     DELETE /api/v1/vbses/00:00:00:00:00:01
 
 
-# <a name='WTPHandler'></a>WTPHandler ([Top](#top))
+# <a name='WTPHandler'></a>WTPHandler ([Top](#handlers))
 
 Handler for accessing WTPs.
 
@@ -903,7 +903,7 @@ Example URLs:
     DELETE /api/v1/wtps/00:0D:B9:2F:56:64
 
 
-# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler ([Top](#top))
+# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler ([Top](#handlers))
 
 Access workers' attributes.
 
@@ -948,7 +948,7 @@ Example URLs:
     }
 
 
-# <a name='WorkersHandler'></a>WorkersHandler ([Top](#top))
+# <a name='WorkersHandler'></a>WorkersHandler ([Top](#handlers))
 
 Workers handler.
 
