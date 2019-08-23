@@ -777,6 +777,7 @@ Example URLs:
 Add a new device.
 
 Request:
+
     version: protocol version (1.0)
     addr: the device address (mandatory)
     desc: a human readable description of the device (optional)
@@ -866,6 +867,7 @@ Example URLs:
 Add a new device.
 
 Request:
+
     version: protocol version (1.0)
     addr: the device address (mandatory)
     desc: a human readable description of the device (optional)
