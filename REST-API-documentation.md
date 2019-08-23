@@ -36,9 +36,9 @@ Notice that there are two kinds of accounts:
  * [ProjectAppAttributesHandler](#ProjectAppAttributesHandler)
  * [ProjectAppsHandler](#ProjectAppsHandler)
  * [ProjectCatalogHandler](#ProjectCatalogHandler)
+ * [ProjectLVAPsHandler](#ProjectLVAPsHandler)
  * [ProjectsHandler](#ProjectsHandler)
  * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
- * [ProjectsLVAPHandler](#ProjectsLVAPHandler)
  * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
  * [VBSHandler](#VBSHandler)
  * [WTPHandler](#WTPHandler)
@@ -584,6 +584,137 @@ Example URLs:
      GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
+# <a name='ProjectLVAPsHandler'></a>ProjectLVAPsHandler ([Top](#handlers))
+
+Handler for accessing LVAPs. in a project
+
+### URLs
+
+    /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
+
+
+### GET
+
+List the LVAPs.
+
+Args:
+
+    [0], the project id (mandatory)
+    [1]: the lvap address (optional)
+
+Example URLs:
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps
+
+    [
+        {
+            "addr": "60:F4:45:D0:3B:FC",
+            "assoc_id": 732,
+            "association_state": true,
+            "authentication_state": true,
+            "blocks": [
+                ...
+            ],
+            "bssid": "52:31:3E:D0:3B:FC",
+            "encap": "00:00:00:00:00:00",
+            "ht_caps": true,
+            "ht_caps_info": {
+                "DSSS_CCK_Mode_in_40_MHz": false,
+                "Forty_MHz_Intolerant": false,
+                "HT_Delayed_Block_Ack": false,
+                "HT_Greenfield": false,
+                "LDPC_Coding_Capability": true,
+                "L_SIG_TXOP_Protection_Support": false,
+                "Maximum_AMSDU_Length": false,
+                "Reserved": false,
+                "Rx_STBC": 0,
+                "SM_Power_Save": 3,
+                "Short_GI_for_20_MHz": true,
+                "Short_GI_for_40_MHz": true,
+                "Supported_Channel_Width_Set": true,
+                "Tx_STBC": false
+            },
+            "networks": [
+                [
+                    "52:31:3E:D0:3B:FC",
+                    "EmPOWER"
+                ]
+            ],
+            "pending": [],
+            "ssid": "EmPOWER",
+            "state": "running",
+            "wtp": {
+                ...
+            }
+        }
+    ]
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps/
+        60:F4:45:D0:3B:FC
+
+    {
+        "addr": "60:F4:45:D0:3B:FC",
+        "assoc_id": 732,
+        "association_state": true,
+        "authentication_state": true,
+        "blocks": [
+            ...
+        ],
+        "bssid": "52:31:3E:D0:3B:FC",
+        "encap": "00:00:00:00:00:00",
+        "ht_caps": true,
+        "ht_caps_info": {
+            "DSSS_CCK_Mode_in_40_MHz": false,
+            "Forty_MHz_Intolerant": false,
+            "HT_Delayed_Block_Ack": false,
+            "HT_Greenfield": false,
+            "LDPC_Coding_Capability": true,
+            "L_SIG_TXOP_Protection_Support": false,
+            "Maximum_AMSDU_Length": false,
+            "Reserved": false,
+            "Rx_STBC": 0,
+            "SM_Power_Save": 3,
+            "Short_GI_for_20_MHz": true,
+            "Short_GI_for_40_MHz": true,
+            "Supported_Channel_Width_Set": true,
+            "Tx_STBC": false
+        },
+        "networks": [
+            [
+                "52:31:3E:D0:3B:FC",
+                "EmPOWER"
+            ]
+        ],
+        "pending": [],
+        "ssid": "EmPOWER",
+        "state": "running",
+        "wtp": {
+            ...
+        }
+    }
+
+
+### PUT
+
+Modify the LVAP
+
+Args:
+
+    [0], the project id (mandatory)
+    [1]: the lvap address (mandatory)
+
+Example URLs:
+
+    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps/
+        60:F4:45:D0:3B:FC
+
+    {
+        "version": "1.0",
+        "wtp": "04:F0:21:09:F9:AA"
+    }
+
+
 # <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#handlers))
 
 Projects handler
@@ -711,43 +842,6 @@ Args:
 Example URLs:
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
         lte_slices/90
-
-
-# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler ([Top](#handlers))
-
-Handler for accessing LVAPs.
-
-### URLs
-
-    /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/?
-    /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
-
-
-### GET
-
-List the LVAPs.
-
-Args:
-    [0], the project id
-    [1]: the lvap address
-
-Example URLs:
-    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps
-    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps/
-        11:22:33:44:55:66
-
-
-### PUT
-
-Modify the LVAP
-
-Args:
-    [0], the project id
-    [1]: the lvap address
-
-Example URLs:
-    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps/
-        11:22:33:44:55:66
 
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
