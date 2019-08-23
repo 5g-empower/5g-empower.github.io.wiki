@@ -28,43 +28,26 @@ Notice that there are two kinds of accounts:
 ## Handlers
 
  * [AccountsHandler](#AccountsHandler)
-
  * [AuthLoginHandler](#AuthLoginHandler)
-
  * [AuthLogoutHandler](#AuthLogoutHandler)
-
  * [CatalogHandler](#CatalogHandler)
-
  * [IndexHandler](#IndexHandler)
-
  * [LVAPHandler](#LVAPHandler)
-
  * [ProjectAppAttributesHandler](#ProjectAppAttributesHandler)
-
  * [ProjectAppsHandler](#ProjectAppsHandler)
-
  * [ProjectCatalogHandler](#ProjectCatalogHandler)
-
  * [ProjectsHandler](#ProjectsHandler)
-
  * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
-
  * [ProjectsLVAPHandler](#ProjectsLVAPHandler)
-
  * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
-
  * [VAPHandler](#VAPHandler)
-
  * [VBSHandler](#VBSHandler)
-
  * [WTPHandler](#WTPHandler)
-
  * [WorkerAttributesHandler](#WorkerAttributesHandler)
-
  * [WorkersHandler](#WorkersHandler)
 
-# <a name='AccountsHandler'></a>AccountsHandler
 
+# <a name='AccountsHandler'></a>AccountsHandler
 
 All the accounts defined in the controller.
 
@@ -195,7 +178,6 @@ Example URLs:
 
 # <a name='AuthLoginHandler'></a>AuthLoginHandler
 
-
 Login handler.
 
 ## URLs
@@ -215,7 +197,6 @@ Process login credentials.
 
 # <a name='AuthLogoutHandler'></a>AuthLogoutHandler
 
-
 Logout handler.
 
 ## URLs
@@ -229,7 +210,6 @@ Process logout request.
 
 
 # <a name='CatalogHandler'></a>CatalogHandler
-
 
 Access the workers catalog.
 
@@ -248,7 +228,6 @@ Example URLs:
 
 # <a name='IndexHandler'></a>IndexHandler
 
-
 Index handler.
 
 ## URLs
@@ -263,7 +242,6 @@ Render index page.
 
 
 # <a name='LVAPHandler'></a>LVAPHandler
-
 
 Handler for accessing LVAPs.
 
@@ -297,7 +275,6 @@ Example URLs:
 
 
 # <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler
-
 
 Access VAP within a given Project.
 
@@ -339,7 +316,6 @@ Example URLs:
 
 
 # <a name='ProjectAppsHandler'></a>ProjectAppsHandler
-
 
 Access VAP within a given Project.
 
@@ -436,7 +412,6 @@ Example URLs:
 
 # <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler
 
-
 Access the applications catalog.
 
 ## URLs
@@ -453,7 +428,6 @@ Example URLs:
 
 
 # <a name='ProjectsHandler'></a>ProjectsHandler
-
 
 Projects handler
 
@@ -516,7 +490,6 @@ Example URLs:
 
 
 # <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler
-
 
 Projects handler
 
@@ -585,7 +558,6 @@ Example URLs:
 
 # <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler
 
-
 Handler for accessing LVAPs.
 
 ## URLs
@@ -622,7 +594,6 @@ Example URLs:
 
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler
-
 
 Projects handler
 
@@ -691,7 +662,6 @@ Example URLs:
 
 # <a name='VAPHandler'></a>VAPHandler
 
-
 Handler for accessing VAPs.
 
 ## URLs
@@ -713,7 +683,6 @@ Example URLs:
 
 
 # <a name='VBSHandler'></a>VBSHandler
-
 
 Handler for accessing VBSes.
 
@@ -774,7 +743,6 @@ Example URLs:
 
 # <a name='WTPHandler'></a>WTPHandler
 
-
 Handler for accessing WTPs.
 
 ## URLs
@@ -834,7 +802,6 @@ Example URLs:
 
 # <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler
 
-
 Access workers's attributes.
 
 ## URLs
@@ -871,7 +838,6 @@ Example URLs:
 
 
 # <a name='WorkersHandler'></a>WorkersHandler
-
 
 Workers handler
 
