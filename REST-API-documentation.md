@@ -46,7 +46,7 @@ Notice that there are two kinds of accounts:
  * [WorkersHandler](#WorkersHandler)
 
 
-# <a name='AccountsHandler'></a>AccountsHandler
+# <a name='AccountsHandler'></a>AccountsHandler ([Top](#top))
 
 All the accounts defined in the controller.
 
@@ -171,7 +171,7 @@ Example URLs:
     DELETE /api/v1/accounts/foo
 
 
-# <a name='AuthLoginHandler'></a>AuthLoginHandler
+# <a name='AuthLoginHandler'></a>AuthLoginHandler ([Top](#top))
 
 Login page handler.
 
@@ -190,7 +190,7 @@ Render login page.
 Process login credentials.
 
 
-# <a name='AuthLogoutHandler'></a>AuthLogoutHandler
+# <a name='AuthLogoutHandler'></a>AuthLogoutHandler ([Top](#top))
 
 Logout page handler.
 
@@ -204,7 +204,7 @@ Logout page handler.
 Process logout request.
 
 
-# <a name='CatalogHandler'></a>CatalogHandler
+# <a name='CatalogHandler'></a>CatalogHandler ([Top](#top))
 
 Access the workers catalog.
 
@@ -234,7 +234,7 @@ Example URLs:
     ]
 
 
-# <a name='IndexHandler'></a>IndexHandler
+# <a name='IndexHandler'></a>IndexHandler ([Top](#top))
 
 Index page handler.
 
@@ -249,7 +249,7 @@ Index page handler.
 Render index page.
 
 
-# <a name='LVAPHandler'></a>LVAPHandler
+# <a name='LVAPHandler'></a>LVAPHandler ([Top](#top))
 
 Handler for accessing LVAPs.
 
@@ -282,7 +282,7 @@ Example URLs:
     PUT /api/v1/lvaps/11:22:33:44:55:66
 
 
-# <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler
+# <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler ([Top](#top))
 
 Access applications' attributes.
 
@@ -336,7 +336,7 @@ Example URLs:
     }
 
 
-# <a name='ProjectAppsHandler'></a>ProjectAppsHandler
+# <a name='ProjectAppsHandler'></a>ProjectAppsHandler ([Top](#top))
 
 Applications handler.
 
@@ -472,7 +472,7 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf
 
 
-# <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler
+# <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler ([Top](#top))
 
 Access the applications catalog.
 
@@ -490,7 +490,7 @@ Example URLs:
      GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
-# <a name='ProjectsHandler'></a>ProjectsHandler
+# <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#top))
 
 Projects handler
 
@@ -552,7 +552,7 @@ Example URLs:
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
-# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler
+# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#top))
 
 Projects handler
 
@@ -619,7 +619,7 @@ Example URLs:
         lte_slices/90
 
 
-# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler
+# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler ([Top](#top))
 
 Handler for accessing LVAPs.
 
@@ -656,7 +656,7 @@ Example URLs:
         11:22:33:44:55:66
 
 
-# <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler
+# <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#top))
 
 Projects handler
 
@@ -723,7 +723,7 @@ Example URLs:
         wifi_slices/90
 
 
-# <a name='VBSHandler'></a>VBSHandler
+# <a name='VBSHandler'></a>VBSHandler ([Top](#top))
 
 Handler for accessing VBSes.
 
@@ -813,7 +813,7 @@ Example URLs:
     DELETE /api/v1/vbses/00:00:00:00:00:01
 
 
-# <a name='WTPHandler'></a>WTPHandler
+# <a name='WTPHandler'></a>WTPHandler ([Top](#top))
 
 Handler for accessing WTPs.
 
@@ -903,7 +903,7 @@ Example URLs:
     DELETE /api/v1/wtps/00:0D:B9:2F:56:64
 
 
-# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler
+# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler ([Top](#top))
 
 Access workers' attributes.
 
@@ -948,7 +948,7 @@ Example URLs:
     }
 
 
-# <a name='WorkersHandler'></a>WorkersHandler
+# <a name='WorkersHandler'></a>WorkersHandler ([Top](#top))
 
 Workers handler.
 
