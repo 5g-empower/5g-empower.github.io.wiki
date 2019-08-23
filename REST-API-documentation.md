@@ -933,7 +933,7 @@ Example URLs:
 
 # <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#handlers))
 
-Projects handler
+LTE Slices handler
 
 ### URLs
 
@@ -946,14 +946,9 @@ Projects handler
 Lists all slices in a project.
 
 Args:
-    [0], the project id
-    [1], the slice id
 
-Example URLs:
-    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        lte_slices
-    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        lte_slices/1
+    [0], the project id (mandatory)
+    [1], the slice id (optional)
 
 
 ### PUT
@@ -961,10 +956,12 @@ Example URLs:
 Update slice.
 
 Args:
-    [0], the project id
-    [1], the slice id
+
+    [0], the project id (mandatory)
+    [1], the slice id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
     slice_id: the slice id
     properties: the properties for this slice
@@ -976,9 +973,11 @@ Request:
 Create a new slice.
 
 Args:
-    [0], the project id
+
+    [0], the project id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
     slice_id: the slice id
     properties: the properties for this slice
@@ -990,12 +989,14 @@ Request:
 Delete a slice.
 
 Args:
-    [0], the project id
-    [1], the slice id
+
+    [0], the project id (mandatory)
+    [1], the slice id (mandatory)
 
 Example URLs:
+
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        lte_slices/90
+        lte_slices/80
 
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
@@ -1015,24 +1016,77 @@ Lists all slices in a project.
 Args:
 
     [0], the project id (mandatory)
-    [1], the slice id
+    [1], the slice id (optional)
 
 Example URLs:
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
         wifi_slices
+
+    [
+        {
+            "devices": {
+                "00:0D:B9:30:3E:18": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                }
+            },
+            "properties": {
+                "amsdu_aggregation": false,
+                "quantum": 10000,
+                "sta_scheduler": 1
+            },
+            "slice_id": 0
+        },
+        {
+            "devices": {
+                "00:0D:B9:30:3E:18": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                }
+            },
+            "properties": {
+                "amsdu_aggregation": false,
+                "quantum": 10000,
+                "sta_scheduler": 1
+            },
+            "slice_id": 80
+        }
+    ]
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        wifi_slices/1
+        wifi_slices/0
+
+    {
+        "devices": {
+            "00:0D:B9:30:3E:18": {
+                "amsdu_aggregation": false,
+                "quantum": 10000,
+                "sta_scheduler": 1
+            }
+        },
+        "properties": {
+            "amsdu_aggregation": false,
+            "quantum": 10000,
+            "sta_scheduler": 1
+        },
+        "slice_id": 0
+    }
 
 
 ### PUT
 
-Update slice.
+Update a slice.
 
 Args:
-    [0], the project id
-    [1], the slice id
+
+    [0], the project id (mandatory)
+    [1], the slice id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
     slice_id: the slice id
     properties: the properties for this slice
@@ -1044,9 +1098,11 @@ Request:
 Create a new slice.
 
 Args:
-    [0], the project id
+
+    [0], the project id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
     slice_id: the slice id
     properties: the properties for this slice
@@ -1058,12 +1114,14 @@ Request:
 Delete a slice.
 
 Args:
+
     [0], the project id
     [1], the slice id
 
 Example URLs:
+
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        wifi_slices/90
+        wifi_slices/80
 
 
 # <a name='VBSHandler'></a>VBSHandler ([Top](#handlers))
