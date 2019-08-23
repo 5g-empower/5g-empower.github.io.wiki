@@ -24,8 +24,13 @@ Notice that there are two kinds of accounts:
  DO NOT start with /api/v1/projects/{project_id} require a root account to
  be accessed. The only exception is the URL /api/v1/accounts/{user_id} which
  is fully accessible to all users.
- 
-# AccountsHandler
+
+# Handlers
+
+[AccountsHandlers](#AccountsHandlers)
+
+
+# <a name="AccountsHandlers"></a>AccountsHandler
 
 All the accounts defined in the controller.
 
