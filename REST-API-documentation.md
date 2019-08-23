@@ -68,11 +68,6 @@ Args:
 Example URLs:
 
     GET /api/v1/accounts
-    GET /api/v1/accounts/root
-
-Example output:
-
-    GET /api/v1/accounts
 
     [
         {
@@ -226,8 +221,6 @@ List of currently running workers.
 Example URLs:
 
      GET /api/v1/catalog
-
-Example output:
 
     [
         {
@@ -818,7 +811,7 @@ Example URLs:
 
 # <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler
 
-Access workers's attributes.
+Access workers' attributes.
 
 ### URLs
 
@@ -827,19 +820,14 @@ Access workers's attributes.
 
 ### GET
 
-Access workers's attributes
+Access a particular property of a worker.
 
 Args:
 
-    [0]: the worker id
-    [1]: the attribute of the worker to be accessed
+    [0]: the worker id (mandatory)
+    [1]: the attribute of the worker to be accessed (mandatory)
 
 Example URLs:
-
-    http://localhost:8888/api/v1/workers/
-        0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/every
-
-Example Outputs:
 
     GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/every
 
@@ -850,19 +838,19 @@ Example Outputs:
 
 ### PUT
 
-Set an attribute of the worker.
+Set a particular property of a worker.
 
 Args:
 
-    [0]: the worker id
-    [1]: the attribute of the worker to be accessed
+    [0]: the worker id (mandatory)
+    [1]: the attribute of the worker to be accessed (mandatory)
 
 Example URLs:
 
-    PUT /api/v1/workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
+    PUT /api/v1/workers/7069c865-8849-4840-9d96-e028663a5dcf/every
     {
         "version": "1.0",
-        "value": "test"
+        "value": 2000
     }
 
 
@@ -881,25 +869,52 @@ Workers handler
 List the workers.
 
 Args:
-    [0]: the worker id
+
+    [0]: the worker id (optional)
 
 Example URLs:
+
     GET /api/v1/workers
-    GET /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
+
+    [
+        {
+            "name":
+                "empower.workers.wifichannelstats.wifichannelstats",
+            "params": {
+                "every": 2000,
+                "project_id": "4cd2bca2-8c28-4e66-9c8a-7cbd1ba4e6f9",
+                "service_id": "0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0"
+            }
+        }
+    ]
+
+    GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0
+
+    {
+        "name": "empower.workers.wifichannelstats.wifichannelstats",
+        "params": {
+            "every": 2000,
+            "project_id": "4cd2bca2-8c28-4e66-9c8a-7cbd1ba4e6f9",
+            "service_id": "0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0"
+        }
+    }
 
 
 ### PUT
 
-Update a worker.
+Update the configuration of a worker.
 
 Args:
-    [0], the worker id
+
+    [0], the worker id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
-    params: the list of parmeters to be set
+    params: the list of parmeters to be set (optional)
 
 Example URLs:
+
     PUT /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
     {
         "version": "1.0",
@@ -915,17 +930,18 @@ Example URLs:
 Start a new worker.
 
 Request:
+
     version: protocol version (1.0)
-    name: the name of the worker
-    params: the list of parmeters to be set
+    name: the name of the worker (mandatory)
+    params: the list of parmeters to be set (optional)
 
 Example URLs:
+
     POST /api/v1/workers
     {
         "version": "1.0",
         "name": "empower.workers.wifichannelstats.wifichannelstats",
-        "params":
-        {
+        "params": {
             "every": 5000
         }
     }
@@ -936,8 +952,9 @@ Example URLs:
 Stop a worker.
 
 Args:
+
     [0], the worker id
 
 Example URLs:
-    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf
+
+    DELETE /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
