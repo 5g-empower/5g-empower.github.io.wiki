@@ -35,7 +35,7 @@ All the accounts defined in the controller.
     /api/v1/accounts/([a-zA-Z0-9:.]*)/?
 
 
-### GET
+## GET
 
 List the accounts.
 
@@ -87,7 +87,7 @@ Login handler.
     /auth/login
 
 
-### GET
+## GET
 
 Render login page.
 
@@ -101,7 +101,7 @@ Logout handler.
     /auth/logout
 
 
-### GET
+## GET
 
 Process logout request.
 
@@ -115,7 +115,7 @@ Access the workers catalog.
     /api/v1/catalog/?
 
 
-### GET
+## GET
 
 Access the workers catalog
 
@@ -133,7 +133,7 @@ Index handler.
     /index.html
 
 
-### GET
+## GET
 
 Render index page.
 
@@ -148,7 +148,7 @@ Handler for accessing LVAPs.
     /api/v1/lvaps/([a-zA-Z0-9:]*)/?
 
 
-### GET
+## GET
 
 List the LVAPs.
 
@@ -169,7 +169,7 @@ Access VAP within a given Project.
     /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
 
 
-### GET
+## GET
 
 Access an attribute of the app.
 
@@ -193,7 +193,7 @@ Access VAP within a given Project.
     /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/?
 
 
-### GET
+## GET
 
 List the apps.
 
@@ -216,7 +216,7 @@ Access the applications catalog.
     /api/v1/projects/([a-zA-Z0-9-]*)/catalog/?
 
 
-### GET
+## GET
 
 Access the applications catalog
 
@@ -234,7 +234,7 @@ Projects handler
     /api/v1/projects/([a-zA-Z0-9-]*)/?
 
 
-### GET
+## GET
 
 Lists all the projects.
 
@@ -256,7 +256,7 @@ Projects handler
     /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
 
 
-### GET
+## GET
 
 Lists all slices in a project.
 
@@ -281,7 +281,7 @@ Handler for accessing LVAPs.
     /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
 
 
-### GET
+## GET
 
 List the LVAPs.
 
@@ -305,7 +305,7 @@ Projects handler
     /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/([0-9]*)/?
 
 
-### GET
+## GET
 
 Lists all slices in a project.
 
@@ -330,7 +330,7 @@ Handler for accessing VAPs.
     /api/v1/vaps/([a-zA-Z0-9:]*)/?
 
 
-### GET
+## GET
 
 List the VAPs.
 
@@ -352,7 +352,7 @@ Handler for accessing VBSes.
     /api/v1/vbses/([a-zA-Z0-9:]*)/?
 
 
-### GET
+## GET
 
 List devices.
 
@@ -374,7 +374,7 @@ Handler for accessing WTPs.
     /api/v1/wtps/([a-zA-Z0-9:]*)/?
 
 
-### GET
+## GET
 
 List devices.
 
@@ -395,7 +395,7 @@ Access workers's attributes.
     /api/v1/workers/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
 
 
-### GET
+## GET
 
 Access workers's attributes
 
@@ -417,7 +417,7 @@ Workers handler
     /api/v1/workers/([a-zA-Z0-9-]*)/?
 
 
-### GET
+## GET
 
 List the workers.
 
