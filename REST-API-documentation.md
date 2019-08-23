@@ -730,11 +730,158 @@ Projects handler
 Lists all the projects.
 
 Args:
+
     [0], the project id
 
 Example URLs:
+
     GET /api/v1/projects
+
+    [
+        {
+            "bootstrap": {
+                "7069c865-8849-4840-9d96-e028663a5dcf": {
+                    "name": "empower.apps.wifimobilitymanager.
+                        wifimobilitymanager",
+                    "params": {
+                        "every": 2000,
+                        "project_id": "52313ecb-9d00-4b7d-b873-
+                            b55d3d9ada26",
+                        "service_id": "7069c865-8849-4840-9d96-
+                            e028663a5dcf"
+                    }
+                }
+            },
+            "desc": "5G-EmPOWER Wi-Fi Network",
+            "lte_props": null,
+            "lte_slices": {
+                "0": {
+                    "devices": {},
+                    "properties": {
+                        "rbgs": 2,
+                        "ue_scheduler": 0
+                    },
+                    "slice_id": 0
+                }
+            },
+            "owner": "foo",
+            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+            "wifi_props": {
+                "allowed": [
+                    "60:57:18:B1:A4:B8",
+                    "18:5E:0F:E3:B8:68",
+                    "60:F4:45:D0:3B:FC"
+                ],
+                "bssid_type": "unique",
+                "ssid": "EmPOWER"
+            },
+            "wifi_slices": {
+                "0": {
+                    "devices": {
+                        "00:0D:B9:30:3E:18": {
+                            "amsdu_aggregation": false,
+                            "quantum": 10000,
+                            "sta_scheduler": 1
+                        }
+                    },
+                    "properties": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    },
+                    "slice_id": 0
+                },
+                "80": {
+                    "devices": {
+                        "00:0D:B9:30:3E:18": {
+                            "amsdu_aggregation": false,
+                            "quantum": 10000,
+                            "sta_scheduler": 1
+                        }
+                    },
+                    "properties": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    },
+                    "slice_id": 80
+                }
+            }
+        }
+    ]
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
+
+    {
+        "bootstrap": {
+            "7069c865-8849-4840-9d96-e028663a5dcf": {
+                "name": "empower.apps.wifimobilitymanager.
+                    wifimobilitymanager",
+                "params": {
+                    "every": 2000,
+                    "project_id": "52313ecb-9d00-4b7d-b873-
+                        b55d3d9ada26",
+                    "service_id": "7069c865-8849-4840-9d96-
+                        e028663a5dcf"
+                }
+            }
+        },
+        "desc": "5G-EmPOWER Wi-Fi Network",
+        "lte_props": null,
+        "lte_slices": {
+            "0": {
+                "devices": {},
+                "properties": {
+                    "rbgs": 2,
+                    "ue_scheduler": 0
+                },
+                "slice_id": 0
+            }
+        },
+        "owner": "foo",
+        "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+        "wifi_props": {
+            "allowed": [
+                "60:57:18:B1:A4:B8",
+                "18:5E:0F:E3:B8:68",
+                "60:F4:45:D0:3B:FC"
+            ],
+            "bssid_type": "unique",
+            "ssid": "EmPOWER"
+        },
+        "wifi_slices": {
+            "0": {
+                "devices": {
+                    "00:0D:B9:30:3E:18": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    }
+                },
+                "properties": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                },
+                "slice_id": 0
+            },
+            "80": {
+                "devices": {
+                    "00:0D:B9:30:3E:18": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    }
+                },
+                "properties": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                },
+                "slice_id": 80
+            }
+        }
+    }
 
 
 ### PUT
