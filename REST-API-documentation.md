@@ -889,12 +889,14 @@ Example URLs:
 Update a project.
 
 Args:
+
     [0], the project id
 
 Request:
+
     version: protocol version (1.0)
-    wifi_props: a description for the new projects
-    lte_props: a short name for the project
+    wifi_props: the editable Wi-Fi properties (only allowed so far)
+    lte_props: the LTE properties (none for the moment)
 
 
 ### POST
@@ -902,14 +904,16 @@ Request:
 Create a new project.
 
 Args:
+
     [0], the project id
 
 Request:
+
     version: protocol version (1.0)
-    desc: a humand readable description of the project
+    desc: a human-readable description of the project
     owner: the username of the requester
-    wifi_props: a description for the new projects
-    lte_props: a short name for the project
+    wifi_props: the Wi-Fi properties
+    lte_props: the LTE properties
 
 
 ### DELETE
@@ -917,10 +921,12 @@ Request:
 Delete a projects.
 
 Args:
+
     [0], the projects id
 
 Example URLs:
-    DELETE /api/v1/projects
+
+    DELETE /api/v1/projects (deletes all projects)
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
