@@ -731,7 +731,7 @@ Lists all the projects.
 
 Args:
 
-    [0], the project id
+    [0], the project id (optional)
 
 Example URLs:
 
@@ -890,13 +890,14 @@ Update a project.
 
 Args:
 
-    [0], the project id
+    [0], the project id (mandatory)
 
 Request:
 
     version: protocol version (1.0)
-    wifi_props: the editable Wi-Fi properties (only allowed so far)
-    lte_props: the LTE properties (none for the moment)
+    desc: a human-readable description of the project
+    wifi_props: the Wi-Fi properties
+    lte_props: the LTE properties
 
 
 ### POST
@@ -905,7 +906,7 @@ Create a new project.
 
 Args:
 
-    [0], the project id
+    [0], the project id (optional)
 
 Request:
 
@@ -918,7 +919,7 @@ Request:
 
 ### DELETE
 
-Delete a projects.
+Delete one or all projects.
 
 Args:
 
@@ -926,7 +927,7 @@ Args:
 
 Example URLs:
 
-    DELETE /api/v1/projects (deletes all projects)
+    DELETE /api/v1/projects
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
@@ -999,7 +1000,7 @@ Example URLs:
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
 
-Projects handler
+Wi-Fi slices handler
 
 ### URLs
 
@@ -1012,7 +1013,8 @@ Projects handler
 Lists all slices in a project.
 
 Args:
-    [0], the project id
+
+    [0], the project id (mandatory)
     [1], the slice id
 
 Example URLs:
