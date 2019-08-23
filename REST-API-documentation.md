@@ -216,7 +216,7 @@ Access the workers catalog.
 
 ### GET
 
-List of currently running workers.
+List of available workers.
 
 Example URLs:
 
@@ -285,7 +285,7 @@ Example URLs:
 
 # <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler
 
-Access VAP within a given Project.
+Access applications' attributes.
 
 ### URLs
 
@@ -294,39 +294,52 @@ Access VAP within a given Project.
 
 ### GET
 
-Access an attribute of the app.
+Access a particular property of an application.
 
 Args:
-    [0]: the project id
-    [1]: the app id
-    [2]: the attribute of the app to be accessed
+
+    [0]: the project id (mandatory)
+    [1]: the app id (mandatory)
+    [2]: the attribute of the app to be accessed (mandatory)
 
 Example URLs:
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf/storage
+        7069c865-8849-4840-9d96-e028663a5dcf/stats
+
+    [
+        {
+            "last_run": "2019-08-23 09:46:52.361966"
+        }
+    ]
 
 
 ### PUT
 
-Set an attribute of the app.
+Set a particular property of an application.
 
 Args:
-    [0]: the project id
-    [1]: the app id
-    [2]: the attribute of the app to be accessed
+
+    [0]: the project id (mandatory)
+    [1]: the app id (mandatory)
+    [2]: the attribute of the app to be accessed (mandatory)
 
 Example URLs:
+
     PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf/storage
+        7069c865-8849-4840-9d96-e028663a5dcf/stats
+
     {
         "version": "1.0",
-        "value": "test"
+        "value": {
+            "last_run": "2019-08-23 09:46:52.361966"
+        }
     }
 
 
 # <a name='ProjectAppsHandler'></a>ProjectAppsHandler
 
-Access VAP within a given Project.
+Applications handler.
 
 ### URLs
 
@@ -339,34 +352,69 @@ Access VAP within a given Project.
 List the apps.
 
 Args:
-    [0]: the project id
-    [1]: the app id
+
+    [0]: the project id (mandatory)
+    [1]: the app id (optional)
 
 Example URLs:
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
+
+    [
+        {
+            "counters": {},
+            "name":
+                "empower.apps.wifimobilitymanager.wifimobilitymanager",
+            "params": {
+                "every": 2000,
+                "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+                "service_id": "7069c865-8849-4840-9d96-e028663a5dcf"
+            },
+            "stats": {
+                "last_run": "2019-08-23 09:45:20.234651"
+            }
+        }
+    ]
+
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
         7069c865-8849-4840-9d96-e028663a5dcf
+
+    {
+        "counters": {},
+        "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
+        "params": {
+            "every": 2000,
+            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+            "service_id": "7069c865-8849-4840-9d96-e028663a5dcf"
+        },
+        "stats": {
+            "last_run": "2019-08-23 09:47:04.361268"
+        }
+    }
 
 
 ### PUT
 
-Update an app.
+Update the configuration of an applications.
 
 Args:
-    [0]: the project id
-    [1]: the app id
+
+    [0]: the project id (mandatory)
+    [1]: the app id (mandatory)
 
 Request:
+
     version: protocol version (1.0)
     params: the list of parmeters to be set
 
 Example URLs:
+
     PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
         7069c865-8849-4840-9d96-e028663a5dcf
+
     {
         "version": "1.0",
-        "params":
-        {
+        "params": {
             "every": 5000
         }
     }
@@ -377,30 +425,34 @@ Example URLs:
 Start a new app.
 
 Args:
-    [0]: the project id
-    [1]: the app id
+
+    [0]: the project id (mandatory)
+    [1]: the app id (optional)
 
 Request:
+
     version: protocol version (1.0)
     params: the list of parmeters to be set
 
 Example URLs:
+
     POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
+
     {
         "version": "1.0",
         "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
-        "params":
-        {
+        "params": {
             "every": 5000
         }
     }
+
     POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
         7069c865-8849-4840-9d96-e028663a5dcf
+
     {
         "version": "1.0",
         "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
-        "params":
-        {
+        "params": {
             "every": 5000
         }
     }
@@ -408,13 +460,15 @@ Example URLs:
 
 ### DELETE
 
-Stop am app.
+Stop an app.
 
 Args:
-    [0]: the project id
-    [1]: the app id
+
+    [0]: the project id (mandatory)
+    [1]: the app id (mandatory)
 
 Example URLs:
+
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
         7069c865-8849-4840-9d96-e028663a5dcf
 
@@ -430,9 +484,10 @@ Access the applications catalog.
 
 ### GET
 
-Access the applications catalog
+List of available applications
 
 Example URLs:
+
      GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
@@ -856,7 +911,7 @@ Example URLs:
 
 # <a name='WorkersHandler'></a>WorkersHandler
 
-Workers handler
+Workers handler.
 
 ### URLs
 
