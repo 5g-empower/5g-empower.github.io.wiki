@@ -264,11 +264,98 @@ Handler for accessing LVAPs.
 List the LVAPs.
 
 Args:
-    [0]: the lvap address
+
+    [0]: the lvap address (optional)
 
 Example URLs:
+
     GET /api/v1/lvaps
-    GET /api/v1/lvaps/11:22:33:44:55:66
+
+    [
+        {
+            "addr": "60:F4:45:D0:3B:FC",
+            "assoc_id": 732,
+            "association_state": false,
+            "authentication_state": false,
+            "blocks": [
+                ...
+            ],
+            "bssid": null,
+            "encap": "00:00:00:00:00:00",
+            "ht_caps": true,
+            "ht_caps_info": {
+                "DSSS_CCK_Mode_in_40_MHz": false,
+                "Forty_MHz_Intolerant": false,
+                "HT_Delayed_Block_Ack": false,
+                "HT_Greenfield": false,
+                "LDPC_Coding_Capability": true,
+                "L_SIG_TXOP_Protection_Support": false,
+                "Maximum_AMSDU_Length": false,
+                "Reserved": false,
+                "Rx_STBC": 0,
+                "SM_Power_Save": 3,
+                "Short_GI_for_20_MHz": true,
+                "Short_GI_for_40_MHz": true,
+                "Supported_Channel_Width_Set": true,
+                "Tx_STBC": false
+            },
+            "networks": [
+                [
+                    "52:31:3E:D0:3B:FC",
+                    "EmPOWER"
+                ]
+            ],
+            "pending": [],
+            "ssid": null,
+            "state": "running",
+            "wtp": {
+                ...
+            }
+        }
+    ]
+
+    GET /api/v1/lvaps/60:F4:45:D0:3B:FC
+
+    {
+        "addr": "60:F4:45:D0:3B:FC",
+        "assoc_id": 732,
+        "association_state": false,
+        "authentication_state": false,
+        "blocks": [
+            ...
+        ],
+        "bssid": null,
+        "encap": "00:00:00:00:00:00",
+        "ht_caps": true,
+        "ht_caps_info": {
+            "DSSS_CCK_Mode_in_40_MHz": false,
+            "Forty_MHz_Intolerant": false,
+            "HT_Delayed_Block_Ack": false,
+            "HT_Greenfield": false,
+            "LDPC_Coding_Capability": true,
+            "L_SIG_TXOP_Protection_Support": false,
+            "Maximum_AMSDU_Length": false,
+            "Reserved": false,
+            "Rx_STBC": 0,
+            "SM_Power_Save": 3,
+            "Short_GI_for_20_MHz": true,
+            "Short_GI_for_40_MHz": true,
+            "Supported_Channel_Width_Set": true,
+            "Tx_STBC": false
+        },
+        "networks": [
+            [
+                "52:31:3E:D0:3B:FC",
+                "EmPOWER"
+            ]
+        ],
+        "pending": [],
+        "ssid": null,
+        "state": "running",
+        "wtp": {
+            ...
+        }
+    }
 
 
 ### PUT
@@ -276,10 +363,17 @@ Example URLs:
 Modify the LVAP
 
 Args:
-    [0]: the lvap address
+
+    [0]: the lvap address (mandatory)
 
 Example URLs:
-    PUT /api/v1/lvaps/11:22:33:44:55:66
+
+    PUT /api/v1/lvaps/60:F4:45:D0:3B:FC
+
+    {
+        "version": "1.0",
+        "wtp": "04:F0:21:09:F9:AA"
+    }
 
 
 # <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler ([Top](#handlers))
@@ -848,7 +942,7 @@ Example URLs:
         }
     ]
 
-    GET /api/v1/wtps/00:0D:B9:2F:56:64
+    GET /api/v1/wtps/00:0D:B9:2F:56:64 (disconnected)
 
     {
         "addr": "00:0D:B9:2F:56:64",
@@ -859,6 +953,136 @@ Example URLs:
         "last_seen_ts": "1970-01-01T01:00:00.000000Z",
         "period": 0,
         "state": "disconnected"
+    }
+
+    GET /api/v1/wtps/00:0D:B9:2F:56:64 (connected)
+
+    {
+        "addr": "00:0D:B9:30:3E:18",
+        "blocks": {
+            "0": {
+                "addr": "00:0D:B9:30:3E:18",
+                "band": "HT20",
+                "channel": 36,
+                "ht_supports": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15
+                ],
+                "hwaddr": "04:F0:21:09:F9:9E",
+                "supports": [
+                    6,
+                    9,
+                    12,
+                    18,
+                    24,
+                    36,
+                    48,
+                    54
+                ],
+                "tx_policies": {
+                    "60:F4:45:D0:3B:FC": {
+                        "addr": "60:F4:45:D0:3B:FC",
+                        "ht_mcs": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15
+                        ],
+                        "max_amsdu_len": 3839,
+                        "mcast": "legacy",
+                        "mcs": [
+                            6.0,
+                            9.0,
+                            12.0,
+                            18.0,
+                            24.0,
+                            36.0,
+                            48.0,
+                            54.0
+                        ],
+                        "no_ack": false,
+                        "rts_cts": 2436,
+                        "ur_count": 3
+                    }
+                }
+            },
+            "1": {
+                "addr": "00:0D:B9:30:3E:18",
+                "band": "HT20",
+                "channel": 6,
+                "ht_supports": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15
+                ],
+                "hwaddr": "D4:CA:6D:14:C2:09",
+                "supports": [
+                    1,
+                    2,
+                    5,
+                    6,
+                    9,
+                    11,
+                    12,
+                    18,
+                    24,
+                    36,
+                    48,
+                    54
+                ],
+                "tx_policies": {}
+            }
+        },
+        "connection": {
+            "addr": [
+                "192.168.1.9",
+                46066
+            ]
+        },
+        "desc": "PC Engines ALIX 2D",
+        "last_seen": 8560,
+        "last_seen_ts": "2019-08-23T13:09:43.140533Z",
+        "period": 0,
+        "state": "online"
     }
 
 
