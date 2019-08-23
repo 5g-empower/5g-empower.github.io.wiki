@@ -24,13 +24,28 @@ Notice that there are two kinds of accounts:
  DO NOT start with /api/v1/projects/{project_id} require a root account to
  be accessed. The only exception is the URL /api/v1/accounts/{user_id} which
  is fully accessible to all users.
+ 
+## Handlers
 
-# Handlers
-
-[AccountsHandlers](#AccountsHandlers)
-
-
-# <a name="AccountsHandlers"></a>AccountsHandler
+[AccountsHandler](#AccountsHandler)
+[AuthLoginHandler](#AuthLoginHandler)
+[AuthLogoutHandler](#AuthLogoutHandler)
+[CatalogHandler](#CatalogHandler)
+[IndexHandler](#IndexHandler)
+[LVAPHandler](#LVAPHandler)
+[ProjectAppAttributesHandler](#ProjectAppAttributesHandler)
+[ProjectAppsHandler](#ProjectAppsHandler)
+[ProjectCatalogHandler](#ProjectCatalogHandler)
+[ProjectsHandler](#ProjectsHandler)
+[ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
+[ProjectsLVAPHandler](#ProjectsLVAPHandler)
+[ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
+[VAPHandler](#VAPHandler)
+[VBSHandler](#VBSHandler)
+[WTPHandler](#WTPHandler)
+[WorkerAttributesHandler](#WorkerAttributesHandler)
+[WorkersHandler](#WorkersHandler)
+# <a name='AccountsHandler'></a>AccountsHandler
 
 All the accounts defined in the controller.
 
@@ -45,6 +60,7 @@ All the accounts defined in the controller.
 List the accounts.
 
 Args:
+
     [0]: the username
 
 Example URLs:
@@ -83,7 +99,82 @@ Example output:
     }
 
 
-# AuthLoginHandler
+## PUT
+
+Update an account.
+
+Args:
+
+    [0]: the username
+
+Request:
+
+    version: protocol version (1.0)
+    name: name (optional)
+    email: email (optional)
+    password: password (optional)
+    new_password: new_password (optional)
+    new_password_confirm: new_password_confirm (optional)
+
+Example URLs:
+
+    PUT /api/v1/accounts/test
+
+    {
+      "version" : 1.0,
+      "name" : "foo",
+      "email" : "foo@empowr.io",
+      "password" : "foo",
+      "new_password" : "new",
+      "new_password_confirm" : "new",
+    }
+
+    PUT /api/v1/accounts/test
+
+    {
+      "version" : 1.0
+    }
+
+
+## POST
+
+Create a new account.
+
+Request:
+
+    version: protocol version (1.0)
+    username: username (mandatory)
+    password: password (mandatory)
+    name: name (mandatory)
+    email: email (mandatory)
+
+Example URLs:
+
+    POST /api/v1/accounts
+
+    {
+      "version" : 1.0,
+      "username" : "foo",
+      "password" : "foo",
+      "name" : "foo",
+      "email" : "foo@empower.io"
+    }
+
+
+## DELETE
+
+Delete an account.
+
+Args:
+
+    [0]: the username
+
+Example URLs:
+
+    DELETE /api/v1/accounts/test
+
+
+# <a name='AuthLoginHandler'></a>AuthLoginHandler
 
 Login handler.
 
@@ -97,7 +188,12 @@ Login handler.
 Render login page.
 
 
-# AuthLogoutHandler
+## POST
+
+Process login credentials.
+
+
+# <a name='AuthLogoutHandler'></a>AuthLogoutHandler
 
 Logout handler.
 
@@ -111,7 +207,7 @@ Logout handler.
 Process logout request.
 
 
-# CatalogHandler
+# <a name='CatalogHandler'></a>CatalogHandler
 
 Access the workers catalog.
 
@@ -128,7 +224,7 @@ Example URLs:
      GET /api/v1/catalog
 
 
-# IndexHandler
+# <a name='IndexHandler'></a>IndexHandler
 
 Index handler.
 
@@ -143,7 +239,7 @@ Index handler.
 Render index page.
 
 
-# LVAPHandler
+# <a name='LVAPHandler'></a>LVAPHandler
 
 Handler for accessing LVAPs.
 
@@ -165,7 +261,18 @@ Example URLs:
     GET /api/v1/lvaps/11:22:33:44:55:66
 
 
-# ProjectAppAttributesHandler
+## PUT
+
+Modify the LVAP
+
+Args:
+    [0]: the lvap address
+
+Example URLs:
+    PUT /api/v1/lvaps/11:22:33:44:55:66
+
+
+# <a name='ProjectAppAttributesHandler'></a>ProjectAppAttributesHandler
 
 Access VAP within a given Project.
 
@@ -188,7 +295,25 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf/storage
 
 
-# ProjectAppsHandler
+## PUT
+
+Set an attribute of the app.
+
+Args:
+    [0]: the project id
+    [1]: the app id
+    [2]: the attribute of the app to be accessed
+
+Example URLs:
+    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        7069c865-8849-4840-9d96-e028663a5dcf/storage
+    {
+        "version": "1.0",
+        "value": "test"
+    }
+
+
+# <a name='ProjectAppsHandler'></a>ProjectAppsHandler
 
 Access VAP within a given Project.
 
@@ -212,7 +337,78 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf
 
 
-# ProjectCatalogHandler
+## PUT
+
+Update an app.
+
+Args:
+    [0]: the project id
+    [1]: the app id
+
+Request:
+    version: protocol version (1.0)
+    params: the list of parmeters to be set
+
+Example URLs:
+    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        7069c865-8849-4840-9d96-e028663a5dcf
+    {
+        "version": "1.0",
+        "params":
+        {
+            "every": 5000
+        }
+    }
+
+
+## POST
+
+Start a new app.
+
+Args:
+    [0]: the project id
+    [1]: the app id
+
+Request:
+    version: protocol version (1.0)
+    params: the list of parmeters to be set
+
+Example URLs:
+    POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
+    {
+        "version": "1.0",
+        "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
+        "params":
+        {
+            "every": 5000
+        }
+    }
+    POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        7069c865-8849-4840-9d96-e028663a5dcf
+    {
+        "version": "1.0",
+        "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
+        "params":
+        {
+            "every": 5000
+        }
+    }
+
+
+## DELETE
+
+Stop am app.
+
+Args:
+    [0]: the project id
+    [1]: the app id
+
+Example URLs:
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        7069c865-8849-4840-9d96-e028663a5dcf
+
+
+# <a name='ProjectCatalogHandler'></a>ProjectCatalogHandler
 
 Access the applications catalog.
 
@@ -229,7 +425,7 @@ Example URLs:
      GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
-# ProjectsHandler
+# <a name='ProjectsHandler'></a>ProjectsHandler
 
 Projects handler
 
@@ -251,7 +447,47 @@ Example URLs:
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
-# ProjectsLTESlicesHandler
+## PUT
+
+Update a project.
+
+Args:
+    [0], the project id
+
+Request:
+    version: protocol version (1.0)
+    wifi_props: a description for the new projects
+    lte_props: a short name for the project
+
+
+## POST
+
+Create a new project.
+
+Args:
+    [0], the project id
+
+Request:
+    version: protocol version (1.0)
+    desc: a humand readable description of the project
+    owner: the username of the requester
+    wifi_props: a description for the new projects
+    lte_props: a short name for the project
+
+
+## DELETE
+
+Delete a projects.
+
+Args:
+    [0], the projects id
+
+Example URLs:
+    DELETE /api/v1/projects
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
+
+
+# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler
 
 Projects handler
 
@@ -276,7 +512,49 @@ Example URLs:
         lte_slices/1
 
 
-# ProjectsLVAPHandler
+## PUT
+
+Update slice.
+
+Args:
+    [0], the project id
+    [1], the slice id
+
+Request:
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+## POST
+
+Create a new slice.
+
+Args:
+    [0], the project id
+
+Request:
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+## DELETE
+
+Delete a slice.
+
+Args:
+    [0], the project id
+    [1], the slice id
+
+Example URLs:
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        lte_slices/90
+
+
+# <a name='ProjectsLVAPHandler'></a>ProjectsLVAPHandler
 
 Handler for accessing LVAPs.
 
@@ -300,7 +578,20 @@ Example URLs:
         11:22:33:44:55:66
 
 
-# ProjectsWiFiSlicesHandler
+## PUT
+
+Modify the LVAP
+
+Args:
+    [0], the project id
+    [1]: the lvap address
+
+Example URLs:
+    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/lvaps/
+        11:22:33:44:55:66
+
+
+# <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler
 
 Projects handler
 
@@ -325,7 +616,49 @@ Example URLs:
         wifi_slices/1
 
 
-# VAPHandler
+## PUT
+
+Update slice.
+
+Args:
+    [0], the project id
+    [1], the slice id
+
+Request:
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+## POST
+
+Create a new slice.
+
+Args:
+    [0], the project id
+
+Request:
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+## DELETE
+
+Delete a slice.
+
+Args:
+    [0], the project id
+    [1], the slice id
+
+Example URLs:
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_slices/90
+
+
+# <a name='VAPHandler'></a>VAPHandler
 
 Handler for accessing VAPs.
 
@@ -347,7 +680,7 @@ Example URLs:
     GET /api/v1/vaps/11:22:33:44:55:66
 
 
-# VBSHandler
+# <a name='VBSHandler'></a>VBSHandler
 
 Handler for accessing VBSes.
 
@@ -369,7 +702,44 @@ Example URLs:
     GET /api/v1/vbses/11:22:33:44:55:66
 
 
-# WTPHandler
+## POST
+
+Add a new device.
+
+Request:
+    version: protocol version (1.0)
+    addr: the device address (mandatory)
+    desc: a human readable description of the device (optional)
+
+Example URLs:
+
+    POST /api/v1/vbses
+    {
+        "version":"1.0",
+        "addr": "AA:15:6d:84:13:0f"
+    }
+
+    POST /api/v1/vbses
+    {
+        "version":"1.0",
+        "addr": "AA:15:6d:84:13:0f",
+        "desc": "Ettus B210"
+    }
+
+
+## DELETE
+
+Delete a device.
+
+Args:
+    [0]: the device address
+
+Example URLs:
+
+    DELETE /api/v1/vbses/11:22:33:44:55:66
+
+
+# <a name='WTPHandler'></a>WTPHandler
 
 Handler for accessing WTPs.
 
@@ -391,7 +761,44 @@ Example URLs:
     GET /api/v1/wtps/11:22:33:44:55:66
 
 
-# WorkerAttributesHandler
+## POST
+
+Add a new device.
+
+Request:
+    version: protocol version (1.0)
+    addr: the device address (mandatory)
+    desc: a human readable description of the device (optional)
+
+Example URLs:
+
+    POST /api/v1/wtps
+    {
+        "version":"1.0",
+        "addr": "AA:15:6d:84:13:0f"
+    }
+
+    POST /api/v1/wtps
+    {
+        "version":"1.0",
+        "addr": "AA:15:6d:84:13:0f",
+        "desc": "D-Link DIR-401"
+    }
+
+
+## DELETE
+
+Delete a device.
+
+Args:
+    [0]: the device address
+
+Example URLs:
+
+    DELETE /api/v1/wtps/11:22:33:44:55:66
+
+
+# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler
 
 Access workers's attributes.
 
@@ -412,7 +819,23 @@ Example URLs:
     GET /workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
 
 
-# WorkersHandler
+## PUT
+
+Set an attribute of the worker.
+
+Args:
+    [0]: the worker id
+    [1]: the attribute of the worker to be accessed
+
+Example URLs:
+    PUT /api/v1/workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
+    {
+        "version": "1.0",
+        "value": "test"
+    }
+
+
+# <a name='WorkersHandler'></a>WorkersHandler
 
 Workers handler
 
@@ -432,3 +855,58 @@ Args:
 Example URLs:
     GET /api/v1/workers
     GET /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
+
+
+## PUT
+
+Update a worker.
+
+Args:
+    [0], the worker id
+
+Request:
+    version: protocol version (1.0)
+    params: the list of parmeters to be set
+
+Example URLs:
+    PUT /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
+    {
+        "version": "1.0",
+        "params":
+        {
+            "every": 5000
+        }
+    }
+
+
+## POST
+
+Start a new worker.
+
+Request:
+    version: protocol version (1.0)
+    name: the name of the worker
+    params: the list of parmeters to be set
+
+Example URLs:
+    POST /api/v1/workers
+    {
+        "version": "1.0",
+        "name": "empower.workers.wifichannelstats.wifichannelstats",
+        "params":
+        {
+            "every": 5000
+        }
+    }
+
+
+## DELETE
+
+Stop a worker.
+
+Args:
+    [0], the worker id
+
+Example URLs:
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        7069c865-8849-4840-9d96-e028663a5dcf
