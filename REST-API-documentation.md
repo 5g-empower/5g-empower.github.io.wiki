@@ -40,7 +40,6 @@ Notice that there are two kinds of accounts:
  * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
  * [ProjectsLVAPHandler](#ProjectsLVAPHandler)
  * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
- * [VAPHandler](#VAPHandler)
  * [VBSHandler](#VBSHandler)
  * [WTPHandler](#WTPHandler)
  * [WorkerAttributesHandler](#WorkerAttributesHandler)
@@ -724,28 +723,6 @@ Example URLs:
         wifi_slices/90
 
 
-# <a name='VAPHandler'></a>VAPHandler
-
-Handler for accessing VAPs.
-
-### URLs
-
-    /api/v1/vaps/?
-    /api/v1/vaps/([a-zA-Z0-9:]*)/?
-
-
-### GET
-
-List the VAPs.
-
-Args:
-    [0]: the vap address
-
-Example URLs:
-    GET /api/v1/vaps
-    GET /api/v1/vaps/11:22:33:44:55:66
-
-
 # <a name='VBSHandler'></a>VBSHandler
 
 Handler for accessing VBSes.
@@ -761,11 +738,38 @@ Handler for accessing VBSes.
 List devices.
 
 Args:
-    [0]: the device address
+
+    [0]: the device address (optional)
 
 Example URLs:
+
     GET /api/v1/vbses
-    GET /api/v1/vbses/11:22:33:44:55:66
+
+    [
+        {
+            "addr": "00:00:00:00:00:01",
+            "cells": {},
+            "connection": null,
+            "desc": "Ettus B210",
+            "last_seen": 0,
+            "last_seen_ts": "1970-01-01T01:00:00.000000Z",
+            "period": 0,
+            "state": "disconnected"
+        }
+    ]
+
+    GET /api/v1/vbses/00:00:00:00:00:01
+
+    {
+        "addr": "00:00:00:00:00:01",
+        "cells": {},
+        "connection": null,
+        "desc": "Ettus B210",
+        "last_seen": 0,
+        "last_seen_ts": "1970-01-01T01:00:00.000000Z",
+        "period": 0,
+        "state": "disconnected"
+    }
 
 
 ### POST
@@ -780,15 +784,17 @@ Request:
 Example URLs:
 
     POST /api/v1/vbses
+
     {
         "version":"1.0",
-        "addr": "AA:15:6d:84:13:0f"
+        "addr": "00:00:00:00:00:01"
     }
 
     POST /api/v1/vbses
+
     {
         "version":"1.0",
-        "addr": "AA:15:6d:84:13:0f",
+        "addr": "00:00:00:00:00:01",
         "desc": "Ettus B210"
     }
 
@@ -798,11 +804,12 @@ Example URLs:
 Delete a device.
 
 Args:
+
     [0]: the device address
 
 Example URLs:
 
-    DELETE /api/v1/vbses/11:22:33:44:55:66
+    DELETE /api/v1/vbses/00:00:00:00:00:01
 
 
 # <a name='WTPHandler'></a>WTPHandler
@@ -820,11 +827,38 @@ Handler for accessing WTPs.
 List devices.
 
 Args:
-    [0]: the device address
+
+    [0]: the device address (optional)
 
 Example URLs:
+
     GET /api/v1/wtps
-    GET /api/v1/wtps/11:22:33:44:55:66
+
+    [
+        {
+            "addr": "00:0D:B9:2F:56:64",
+            "blocks": {},
+            "connection": null,
+            "desc": "PC Engines ALIX 2D",
+            "last_seen": 0,
+            "last_seen_ts": "1970-01-01T01:00:00.000000Z",
+            "period": 0,
+            "state": "disconnected"
+        }
+    ]
+
+    GET /api/v1/wtps/00:0D:B9:2F:56:64
+
+    {
+        "addr": "00:0D:B9:2F:56:64",
+        "blocks": {},
+        "connection": null,
+        "desc": "PC Engines ALIX 2D",
+        "last_seen": 0,
+        "last_seen_ts": "1970-01-01T01:00:00.000000Z",
+        "period": 0,
+        "state": "disconnected"
+    }
 
 
 ### POST
@@ -839,15 +873,17 @@ Request:
 Example URLs:
 
     POST /api/v1/wtps
+
     {
         "version":"1.0",
-        "addr": "AA:15:6d:84:13:0f"
+        "addr": "00:0D:B9:2F:56:64"
     }
 
     POST /api/v1/wtps
+
     {
         "version":"1.0",
-        "addr": "AA:15:6d:84:13:0f",
+        "addr": "00:0D:B9:2F:56:64",
         "desc": "D-Link DIR-401"
     }
 
@@ -857,11 +893,12 @@ Example URLs:
 Delete a device.
 
 Args:
-    [0]: the device address
+
+    [0]: the device address (mandatory)
 
 Example URLs:
 
-    DELETE /api/v1/wtps/11:22:33:44:55:66
+    DELETE /api/v1/wtps/00:0D:B9:2F:56:64
 
 
 # <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler
