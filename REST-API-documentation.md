@@ -135,6 +135,7 @@ Example URLs:
 
     {
       "version" : 1.0
+      "email" : "new@empowr.io",
     }
 
 
@@ -173,12 +174,12 @@ Args:
 
 Example URLs:
 
-    DELETE /api/v1/accounts/test
+    DELETE /api/v1/accounts/foo
 
 
 # <a name='AuthLoginHandler'></a>AuthLoginHandler
 
-Login handler.
+Login page handler.
 
 ### URLs
 
@@ -197,7 +198,7 @@ Process login credentials.
 
 # <a name='AuthLogoutHandler'></a>AuthLogoutHandler
 
-Logout handler.
+Logout page handler.
 
 ### URLs
 
@@ -220,15 +221,30 @@ Access the workers catalog.
 
 ### GET
 
-Access the workers catalog
+List of currently running workers.
 
 Example URLs:
+
      GET /api/v1/catalog
+
+Example output:
+
+    [
+        {
+            "name":
+                "empower.workers.wifichannelstats.wifichannelstats",
+            "params": {
+                "every": 2000,
+                "project_id": "4cd2bca2-8c28-4e66-9c8a-7cbd1ba4e6f9",
+                "service_id": "0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0"
+            }
+        }
+    ]
 
 
 # <a name='IndexHandler'></a>IndexHandler
 
-Index handler.
+Index page handler.
 
 ### URLs
 
