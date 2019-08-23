@@ -51,13 +51,13 @@ Notice that there are two kinds of accounts:
 
 All the accounts defined in the controller.
 
-## URLs
+### URLs
 
     /api/v1/accounts/?
     /api/v1/accounts/([a-zA-Z0-9:.]*)/?
 
 
-## GET
+### GET
 
 List the accounts.
 
@@ -101,7 +101,7 @@ Example output:
     }
 
 
-## PUT
+### PUT
 
 Update an account.
 
@@ -138,7 +138,7 @@ Example URLs:
     }
 
 
-## POST
+### POST
 
 Create a new account.
 
@@ -163,7 +163,7 @@ Example URLs:
     }
 
 
-## DELETE
+### DELETE
 
 Delete an account.
 
@@ -180,17 +180,17 @@ Example URLs:
 
 Login handler.
 
-## URLs
+### URLs
 
     /auth/login
 
 
-## GET
+### GET
 
 Render login page.
 
 
-## POST
+### POST
 
 Process login credentials.
 
@@ -199,12 +199,12 @@ Process login credentials.
 
 Logout handler.
 
-## URLs
+### URLs
 
     /auth/logout
 
 
-## GET
+### GET
 
 Process logout request.
 
@@ -213,12 +213,12 @@ Process logout request.
 
 Access the workers catalog.
 
-## URLs
+### URLs
 
     /api/v1/catalog/?
 
 
-## GET
+### GET
 
 Access the workers catalog
 
@@ -230,13 +230,13 @@ Example URLs:
 
 Index handler.
 
-## URLs
+### URLs
 
     /
     /index.html
 
 
-## GET
+### GET
 
 Render index page.
 
@@ -245,13 +245,13 @@ Render index page.
 
 Handler for accessing LVAPs.
 
-## URLs
+### URLs
 
     /api/v1/lvaps/?
     /api/v1/lvaps/([a-zA-Z0-9:]*)/?
 
 
-## GET
+### GET
 
 List the LVAPs.
 
@@ -263,7 +263,7 @@ Example URLs:
     GET /api/v1/lvaps/11:22:33:44:55:66
 
 
-## PUT
+### PUT
 
 Modify the LVAP
 
@@ -278,12 +278,12 @@ Example URLs:
 
 Access VAP within a given Project.
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
 
 
-## GET
+### GET
 
 Access an attribute of the app.
 
@@ -297,7 +297,7 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf/storage
 
 
-## PUT
+### PUT
 
 Set an attribute of the app.
 
@@ -319,13 +319,13 @@ Example URLs:
 
 Access VAP within a given Project.
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/apps/?
     /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/?
 
 
-## GET
+### GET
 
 List the apps.
 
@@ -339,7 +339,7 @@ Example URLs:
         7069c865-8849-4840-9d96-e028663a5dcf
 
 
-## PUT
+### PUT
 
 Update an app.
 
@@ -363,7 +363,7 @@ Example URLs:
     }
 
 
-## POST
+### POST
 
 Start a new app.
 
@@ -397,7 +397,7 @@ Example URLs:
     }
 
 
-## DELETE
+### DELETE
 
 Stop am app.
 
@@ -414,12 +414,12 @@ Example URLs:
 
 Access the applications catalog.
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/catalog/?
 
 
-## GET
+### GET
 
 Access the applications catalog
 
@@ -431,13 +431,13 @@ Example URLs:
 
 Projects handler
 
-## URLs
+### URLs
 
     /api/v1/projects/?
     /api/v1/projects/([a-zA-Z0-9-]*)/?
 
 
-## GET
+### GET
 
 Lists all the projects.
 
@@ -449,7 +449,7 @@ Example URLs:
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
 
 
-## PUT
+### PUT
 
 Update a project.
 
@@ -462,7 +462,7 @@ Request:
     lte_props: a short name for the project
 
 
-## POST
+### POST
 
 Create a new project.
 
@@ -477,7 +477,7 @@ Request:
     lte_props: a short name for the project
 
 
-## DELETE
+### DELETE
 
 Delete a projects.
 
@@ -493,13 +493,13 @@ Example URLs:
 
 Projects handler
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/?
     /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
 
 
-## GET
+### GET
 
 Lists all slices in a project.
 
@@ -514,7 +514,7 @@ Example URLs:
         lte_slices/1
 
 
-## PUT
+### PUT
 
 Update slice.
 
@@ -529,7 +529,7 @@ Request:
     devices: the properties for the devices
 
 
-## POST
+### POST
 
 Create a new slice.
 
@@ -543,7 +543,7 @@ Request:
     devices: the properties for the devices
 
 
-## DELETE
+### DELETE
 
 Delete a slice.
 
@@ -560,13 +560,13 @@ Example URLs:
 
 Handler for accessing LVAPs.
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/?
     /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
 
 
-## GET
+### GET
 
 List the LVAPs.
 
@@ -580,7 +580,7 @@ Example URLs:
         11:22:33:44:55:66
 
 
-## PUT
+### PUT
 
 Modify the LVAP
 
@@ -597,13 +597,13 @@ Example URLs:
 
 Projects handler
 
-## URLs
+### URLs
 
     /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/?
     /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/([0-9]*)/?
 
 
-## GET
+### GET
 
 Lists all slices in a project.
 
@@ -618,7 +618,7 @@ Example URLs:
         wifi_slices/1
 
 
-## PUT
+### PUT
 
 Update slice.
 
@@ -633,7 +633,7 @@ Request:
     devices: the properties for the devices
 
 
-## POST
+### POST
 
 Create a new slice.
 
@@ -647,7 +647,7 @@ Request:
     devices: the properties for the devices
 
 
-## DELETE
+### DELETE
 
 Delete a slice.
 
@@ -664,13 +664,13 @@ Example URLs:
 
 Handler for accessing VAPs.
 
-## URLs
+### URLs
 
     /api/v1/vaps/?
     /api/v1/vaps/([a-zA-Z0-9:]*)/?
 
 
-## GET
+### GET
 
 List the VAPs.
 
@@ -686,13 +686,13 @@ Example URLs:
 
 Handler for accessing VBSes.
 
-## URLs
+### URLs
 
     /api/v1/vbses/?
     /api/v1/vbses/([a-zA-Z0-9:]*)/?
 
 
-## GET
+### GET
 
 List devices.
 
@@ -704,7 +704,7 @@ Example URLs:
     GET /api/v1/vbses/11:22:33:44:55:66
 
 
-## POST
+### POST
 
 Add a new device.
 
@@ -729,7 +729,7 @@ Example URLs:
     }
 
 
-## DELETE
+### DELETE
 
 Delete a device.
 
@@ -745,13 +745,13 @@ Example URLs:
 
 Handler for accessing WTPs.
 
-## URLs
+### URLs
 
     /api/v1/wtps/?
     /api/v1/wtps/([a-zA-Z0-9:]*)/?
 
 
-## GET
+### GET
 
 List devices.
 
@@ -763,7 +763,7 @@ Example URLs:
     GET /api/v1/wtps/11:22:33:44:55:66
 
 
-## POST
+### POST
 
 Add a new device.
 
@@ -788,7 +788,7 @@ Example URLs:
     }
 
 
-## DELETE
+### DELETE
 
 Delete a device.
 
@@ -804,12 +804,12 @@ Example URLs:
 
 Access workers's attributes.
 
-## URLs
+### URLs
 
     /api/v1/workers/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
 
 
-## GET
+### GET
 
 Access workers's attributes
 
@@ -821,7 +821,7 @@ Example URLs:
     GET /workers/7069c865-8849-4840-9d96-e028663a5dcf/storage
 
 
-## PUT
+### PUT
 
 Set an attribute of the worker.
 
@@ -841,13 +841,13 @@ Example URLs:
 
 Workers handler
 
-## URLs
+### URLs
 
     /api/v1/workers/?
     /api/v1/workers/([a-zA-Z0-9-]*)/?
 
 
-## GET
+### GET
 
 List the workers.
 
@@ -859,7 +859,7 @@ Example URLs:
     GET /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
 
 
-## PUT
+### PUT
 
 Update a worker.
 
@@ -881,7 +881,7 @@ Example URLs:
     }
 
 
-## POST
+### POST
 
 Start a new worker.
 
@@ -902,7 +902,7 @@ Example URLs:
     }
 
 
-## DELETE
+### DELETE
 
 Stop a worker.
 
