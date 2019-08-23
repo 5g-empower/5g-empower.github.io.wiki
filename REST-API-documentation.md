@@ -1145,7 +1145,7 @@ Example URLs:
 
 ### DELETE
 
-Delete a device.
+Delete one or all devices.
 
 Args:
 
@@ -1153,6 +1153,7 @@ Args:
 
 Example URLs:
 
+    DELETE /api/v1/vbses
     DELETE /api/v1/vbses/00:00:00:00:00:01
 
 
@@ -1365,7 +1366,7 @@ Example URLs:
 
 ### DELETE
 
-Delete a device.
+Delete one or all devices.
 
 Args:
 
@@ -1373,6 +1374,7 @@ Args:
 
 Example URLs:
 
+    DELETE /api/v1/wtps
     DELETE /api/v1/wtps/00:0D:B9:2F:56:64
 
 
