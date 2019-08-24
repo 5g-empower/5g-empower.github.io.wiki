@@ -57,3 +57,5 @@ The picture below shows one of the WiFi WTPs used in our testbed. The WTP is bas
 ## Virtual Base Stations (VBSes)
 
 The VBSes are LTE eNodeBs with support for the 5G-EmPOWER eNB agent. The VBSes in our laboratory are build using [srsLTE](https://www.srslte.com/). As SDR we are using Ettus B210 and Ettus B210 mini.
+
+![Ettus B210 mini-based VBS](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/vbs_nuc_b210mini.jpg)
