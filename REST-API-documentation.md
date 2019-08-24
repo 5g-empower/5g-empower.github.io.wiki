@@ -1,5 +1,3 @@
-# EmPOWER REST API
-
 The EmPOWER API consists of a set of RESTful resources and their attributes.
 The base URL for the EmPOWER REST API is the following:
 
