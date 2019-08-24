@@ -4,7 +4,7 @@
 * [Reference Network Setup](Reference-Network-setup)
 * [Setting up the WTP](Setting-up-the-WTP)
 * [Setting up the VBS](Setting-up-the-VBS)
-* [Setting up the Controller](Setting-up-the-EmPOWER-Controller)
+* [Setting up the Controller](Setting-up-the-Controller)
 
 **Using EmPOWER**
 * [Publications](Publications)
