@@ -9,7 +9,7 @@
 
 ## Hardware Requirements
 
-This guide assumes that you are deploying the eNodeB using our pre-patched version of the srsLTE software stack and that you have access to a standard LTE EPC, e.g. EURECOM OpenAirInterface EPC implementation.
+This guide assumes that you are deploying the eNodeB using our pre-patched version of the srsLTE software stack. As EPC we are currently using both nextEPC or srsEPC. BOth of them work fine with 5G-EmPOWER
 
 For the machine running the eNB a Quad core PC (i5 or better) with at least 8 GM RAM will be needed together with a Software Defined Radio platform supported by srsLTE (e.g. the Ettus USRP B210).
 
@@ -31,17 +31,7 @@ sudo apt-get install build-essential libpthread-stubs0-dev cmake \
 
 ## Compilation process
 
-Download, compile, and install the EmPOWER protocol definition:
-
-```
-cd ~
-git clone https://github.com/5g-empower/empower-enb-proto.git
-cd empower-enb-proto
-make
-sudo make install
-```
-
-Download, compile, and install the EmPOWER protocol definition:
+Download, compile, and install the 5G-EmPOWER eNB agent:
 
 ```
 cd ~
