@@ -15,4 +15,4 @@ The 5G-EmPOWER Mobile Network Operating System consists of the following compone
 * empower-config, the configuration files for the Wi-Fi WTPs.
 * empower-ctrl-discover, a command-line utility for retrieving the control advertisement frames.
 
-5G-EmPOWER is being developed by the Wireless and Networked Systems ([WiN](http://create-net.fbk.eu/win)) research unit at [FBK](http://www.fbk.eu/).
+5G-EmPOWER has been created by Roberto Riggio and is being developed by the Wireless and Networked Systems ([WiN](http://create-net.fbk.eu/win)) research unit at [FBK](http://www.fbk.eu/).
