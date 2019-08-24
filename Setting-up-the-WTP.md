@@ -19,7 +19,7 @@ The reference operating system for this guide is Ubuntu 18.04.
 
 ## Software Requirements
 
-These are the requirements for the machine you will use to build thefirmware. Make sure to install the following packages before going ahead further.
+These are the requirements for the machine you will use to build the firmware. Make sure to install the following packages before going ahead further.
 
 ```
 sudo apt-get update
@@ -31,21 +31,21 @@ subversion unzip git python2.7
 
 ## Compilation/Configuration Process
 
-Clone the EmPOWER LEDE repository:  
+Clone the 5G-EmPOWER OpenWRT repository:  
 
 ```
-git clone https://github.com/5g-empower/empower-lede.git 
+git clone https://github.com/5g-empower/empower-openwrt.git 
 ```
 
-Change to the "empower-lede" directory, update, and install all feeds:  
+Change to the "empower-openwrt" directory, update, and install all feeds:  
 
 ```
-cd empower-lede 
+cd empower-openwrt 
 ./scripts/feeds update -a  
 ./scripts/feeds install -a  
 ```
 
-EmPOWER WTPs need to be connected to the Controller for all their operations. Therefore it is recommended to reserve an IP address for the Controller on the DHCP server. You can refer to the documentation of your router in order to learn how to reserve static IP addresses.
+5G-EmPOWER WTPs need to be connected to the Controller for all their operations. Therefore it is recommended to reserve an IP address for the Controller on the DHCP server. You can refer to the documentation of your router in order to learn how to reserve static IP addresses.
 
 In order to avoid having to configure manually all access points, you can automatically create an image with the configuration that suits your needs (note, the following configuration is for a PCEngines ALIX 2D board equipped with a single Wireless NIC). In order to do so, create a directory named "files":
 
@@ -53,7 +53,7 @@ In order to avoid having to configure manually all access points, you can automa
 mkdir files
 ```
 
-The LEDE buildroot will copy all the contents of the "files" directory to the files image.
+The OpenWRT buildroot will copy all the contents of the "files" directory to the files image.
 
 Create a "etc/config" directory:  
 
@@ -61,7 +61,7 @@ Create a "etc/config" directory:
 mkdir -p files/etc/config  
 ```
 
-Then create the EmPOWER configuration file:
+Then create the 5G-EmPOWER configuration file:
 
 ```
 touch files/etc/config/empower
@@ -167,7 +167,7 @@ make -j 3
 Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of PCEngines Alix platform, the image will be:  
 
 ```
-bin/targets/x86/geode/lede-x86-geode-combined-squashfs.img
+bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img
 ```
 
 The method of loading the image on the wireless router (flashing) changes according to the brand/model of the wireless router. You can find the flashing instruction for all the supported models [here](https://wiki.openwrt.org/toh/start).
@@ -175,7 +175,7 @@ The method of loading the image on the wireless router (flashing) changes accord
 In the case of the PCEngines Alix board you need to insert the Compact Flash card in a compact flash reader attached to your laptop and then run:  
 
 ```
-dd if=./bin/targets/x86/geode/lede-x86-geode-combined-squashfs.img of=/dev/sdb 
+dd if=./bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img of=/dev/sdb 
 ```
 
 Note this assumes that the compact flash device is "/dev/sdb".
