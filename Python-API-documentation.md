@@ -50,16 +50,19 @@ On a separate shell go to the same directory where your download the 5G-EmPOWER 
 $ ./empower-ctl.py -n list-projects
 ```
 
-This should produce an output like this (please notice that we assume that you already created a project following these [instructions](Setting-up-the-Controller)):
+This should produce an output like this (scroll left to see the entire output):
 
 ```shell
 id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 desc "5G-EmPOWER Wi-Fi Network" Wi-Fi {EmPOWER, unique, (0, 80)}
 ````
 
-The name of the project will be of course different in your case. You can list the applications that can be loaded in each project with the following command:
+Please notice that we assume that you already created a project following these [instructions](Setting-up-the-Controller). The name of the project will be of course different in your case. 
+
+You can list the applications that can be loaded in each project with the following command:
 
 ```shell
-$ ./empower-ctl.py -n list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+$ ./empower-ctl.py -n \
+  list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
 The output should be something like this:
@@ -84,59 +87,26 @@ empower.apps.wifimobilitymanager.wifimobilitymanager
     every: The control loop period (in ms). Default: 5000. Type: int.
 ```
 
+You can load the Hello World application with the following command:
+
 ```shell
-INFO:core:Starting EmPOWER Runtime
-INFO:core:Generating default accounts
-INFO:core:Loading EmPOWER Runtime defaults
-INFO:root:Importing module: empower.restserver.restserver
-INFO:root:Importing module: empower.lvnfp.lvnfpserver
-INFO:root:Importing module: empower.lvapp.lvappserver
-INFO:root:Importing module: empower.vbsp.vbspserver
-INFO:root:Importing module: empower.lvapp.lvap_stats.lvap_stats
-INFO:root:Importing module: empower.lvapp.bin_counter.bin_counter
-INFO:root:Importing module: empower.lvapp.wtp_bin_counter.wtp_bin_counter
-INFO:root:Importing module: empower.lvapp.txp_bin_counter.txp_bin_counter
-INFO:root:Importing module: empower.lvapp.trq_bin_counter.trq_bin_counter
-INFO:root:Importing module: empower.lvapp.cqm.ucqm
-INFO:root:Importing module: empower.lvapp.cqm.ncqm
-INFO:root:Importing module: empower.lvapp.wifi_stats.wifi_stats
-INFO:root:Importing module: empower.lvapp.rssi.rssi
-INFO:root:Importing module: empower.lvapp.summary.summary
-INFO:root:Importing module: empower.vbsp.rrc_measurements.rrc_measurements
-INFO:root:Importing module: empower.vbsp.mac_reports.mac_reports
-INFO:root:Importing module: empower.lvnfp.lvnf_get.lvnf_get
-INFO:root:Importing module: empower.lvnfp.lvnf_set.lvnf_set
-INFO:root:Importing module: empower.lvnfp.lvnf_stats.lvnf_stats
-INFO:root:Importing module: empower.apps.helloworld.helloworld2
-INFO:core:Registering 'empower.restserver.restserver'
-INFO:core.service:REST Server available at 8888
-INFO:core:Registering 'empower.lvnfp.lvnfpserver'
-INFO:core.service:LVNF Server available at 4422
-INFO:core:Registering 'empower.lvapp.lvappserver'
-INFO:core.service:LVAP Server available at 4433
-INFO:core:Registering 'empower.vbsp.vbspserver'
-INFO:core.service:VBSP Server available at 2210
-INFO:core:Registering 'empower.ibnp.ibnpserver'
-INFO:core:Registering 'empower.lvapp.lvap_stats.lvap_stats'
-INFO:core:Registering 'empower.lvapp.bin_counter.bin_counter'
-INFO:core:Registering 'empower.lvapp.wtp_bin_counter.wtp_bin_counter'
-INFO:core:Registering 'empower.lvapp.txp_bin_counter.txp_bin_counter'
-INFO:core:Registering 'empower.lvapp.trq_bin_counter.trq_bin_counter'
-INFO:core:Registering 'empower.lvapp.cqm.ucqm'
-INFO:core:Registering 'empower.lvapp.cqm.ncqm'
-INFO:core:Registering 'empower.lvapp.wifi_stats.wifi_stats'
-INFO:core:Registering 'empower.lvapp.rssi.rssi'
-INFO:core:Registering 'empower.lvapp.summary.summary'
-INFO:core:Registering 'empower.vbsp.rrc_measurements.rrc_measurements'
-INFO:core:Registering 'empower.vbsp.mac_reports.mac_reports'
-INFO:core:Registering 'empower.lvnfp.lvnf_get.lvnf_get'
-INFO:core:Registering 'empower.lvnfp.lvnf_set.lvnf_set'
-INFO:core:Registering 'empower.lvnfp.lvnf_stats.lvnf_stats'
-INFO:core:Registering 'empower.apps.helloworld.helloworld2'
-INFO:core.app:Setting control loop interval to 5000ms
+$ ./empower-ctl.py -n \
+  load-application 52313ecb-9d00-4b7d-b873-b55d3d9ada26 empower.apps.helloworld.helloworld
+```
+
+If everything went fine you should see the following output:
+
+```shell
+```
+
+While in the controller shell you should start seeing something like this:
+
+```shell
+...
 Hello! World.
 Hello! World.
 Hello! World.
+...
 ```
 
 <a name="coding"/>
