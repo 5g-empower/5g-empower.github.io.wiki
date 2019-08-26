@@ -15,11 +15,11 @@
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
-* [Python API documentation](Python-API-documentation)
 * [Python API (WiFi/LVAP)](Python-WiFi-API-documentation)
 * [Python API (LTE)](Python-LTE-API-documentation)
 
 **Tutorials**
+* [Writing Apps](Writing-Apps)
 * [Mobility Manager (WiFi)](Tutorial-Mobility-Manager-(WiFi))
 * [Mobility Manager (LTE)](Tutorial-Mobility-Manager-(LTE))
 
