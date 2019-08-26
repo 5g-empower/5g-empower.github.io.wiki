@@ -52,38 +52,11 @@ id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 desc "5G-EmPOWER Wi-Fi Network" Wi-Fi {E
 
 Please notice that we assume that you already created a project following the instructions your can find [here](Setting-up-the-Controller). 
 
-You can list the applications that can be loaded with the following command:
-
-```shell
-$ ./empower-ctl.py -n list-apps-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-```
-
-The output should be something like this:
-
-```shell
-name empower.apps.events.events
-  desc: App to test events.
-  params:
-name empower.apps.helloworld.helloworld
-  desc: Hello, World!.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-name empower.apps.lvapbincounter.lvapbincounter
-  desc: LVAP Bin Counter App.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-    sta: The LVAP to monitor (EtherAddress). Type: EtherAddress. Mandatory: True.
-name empower.apps.wifimobilitymanager.wifimobilitymanager
-  desc: A simple Wi-Fi mobility manager.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-```
-
-You can load the Hello World application with the following command:
+You can load an application with the following command:
 
 ```shell
 $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  empower.apps.helloworld.helloworld
+  empower.apps.helloworld2.helloworld2
 ```
 
 If everything went fine you should see the following output:
