@@ -9,7 +9,7 @@
 
 Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
-A 5G-EmPOWER App typically consists of a single Python class and of a _launch_ method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
+A 5G-EmPOWER App typically consists of a single Python class and of a ```launch``` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
 ```python
 from empower.core.app import EApp
@@ -24,7 +24,7 @@ def launch(service_id, project_id, every=2000):
                       every=every)
 ```
 
-The _launch_ method must return an instance of _EApp_ and must at least specify the _service_id_ and the _project_id_ parameters. These two parameters must be passed by name. An _every_ parameter can also be used in order to specify how often (in ms) the _loop_ method must be called. 
+The _launch_ method must return an instance of _EApp_ and must at least specify the ```service_id``` and the ```project_id``` parameters. These two parameters must be passed by name. An ```every``` parameter can also be used in order to specify how often (in ms) the ```loop``` method must be called. 
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: ```__init__.py``` and ```helloworld2.py```. Leave the first file empty and copy the previous script inside the second file.
 
@@ -38,26 +38,14 @@ You can now start the 5G-EmPOWER controller:
 $ ./empower-runtime.py
 ```
 
-On a separate shell go to the same directory where your downloaded the 5G-EmPOWER controller and run:
-
-```shell
-$ ./empower-ctl.py -n list-projects
-```
-
-This should produce an output like this (scroll left to see the entire output):
-
-```shell
-id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 desc "5G-EmPOWER Wi-Fi Network" Wi-Fi {EmPOWER, unique, (0, 80)}
-````
-
-Please notice that we assume that you already created a project following the instructions your can find [here](Setting-up-the-Controller). 
-
 You can load an application with the following command:
 
 ```shell
 $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   empower.apps.helloworld2.helloworld2
 ```
+
+This assumes that a project has been created and its id is ```52313ecb-9d00-4b7d-b873-b55d3d9ada26```
 
 If everything went fine you should see the following output:
 
