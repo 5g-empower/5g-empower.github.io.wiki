@@ -45,15 +45,15 @@ $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   empower.apps.helloworld2.helloworld2
 ```
 
-This assumes that a project has been created and its id is ```52313ecb-9d00-4b7d-b873-b55d3d9ada26```
-
-If everything went fine you should see the following output:
+This assumes that a project has already been created and its id is ```52313ecb-9d00-4b7d-b873-b55d3d9ada26```. If everything went fine you should see the following output:
 
 ```shell
 Application 52313ecb-9d00-4b7d-b873-b55d3d9ada26 is running, location: /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/1ecf2979-b286-4f9d-a792-288ea183fce6
 ```
 
-While in the controller shell you should start seeing something like this:
+Notice that the app new id is ```1ecf2979-b286-4f9d-a792-288ea183fce6```.
+
+Likewise, in the controller shell you should start seeing something like this:
 
 ```shell
 ...
