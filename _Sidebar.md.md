@@ -15,6 +15,7 @@
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
+* [Python Apps API](Python-Apps-API-documentation)
 * [Python API (WiFi)](Python-WiFi-API-documentation)
 * [Python API (LTE)](Python-LTE-API-documentation)
 
