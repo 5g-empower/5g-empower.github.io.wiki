@@ -10,38 +10,79 @@
 
 ## Network Apps
 
-A Network Apps are essentially Python modules running on top of the EmPOWER Runtime. Network Apps can be loaded either at bootstrap or using the Controller REST interface without affecting the network operations. A command line utility for loading Network Apps is also available.
+Network Apps are essentially Python modules running on top of the 5G-EmPOWER Runtime. Network Apps can be loaded either at bootstrap or using the Controller REST interface without affecting the network operations. A command-line utility for loading Network Apps is also available.
 
 <a name="hello"/>
 
 ## Writing a Hello World App
 
-An EmPOWER App typically consists of a single Python class and of a _launch_ method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
+A 5G-EmPOWER App typically consists of a single Python class and of a _launch_ method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
 ```python
-from empower.core.app import EmpowerApp
+from empower.core.app import EApp
 
-class HelloWorld(EmpowerApp):
+class HelloWorld(EApp):
     def loop(self):
         print("Hello! World.")
 
-def launch(tenant_id, every=5000):
-    return HelloWorld(tenant_id=tenant_id, every=every)
+
+def launch(service_id, project_id, every=2000):
+    return HelloWorld(service_id=service_id,
+                      project_id=project_id,
+                      every=every)
 ```
 
-In the example above the class has a single _loop_ method which is periodically called by the EmPOWER Runtime.
+In the example above the class has a single _loop_ method which is periodically called by the 5G-EmPOWER Runtime.
 
-The _launch_ method must return an instance of the _EmpowerApp_ class and must at least specify the _tenant_id_ parameter. This parameter must be passed by name to the Network App class. An _every_ parameter can also be used in order to specify how often (in ms) the _loop_ method must be called. 
+The _launch_ method must return an instance of the _EApp_ class and must at least specify the _service_id_ and the _project_id_ parameters. These two parameters must be passed by name to the Network App class. An _every_ parameter can also be used in order to specify how often (in ms) the _loop_ method must be called. 
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: ```__init__.py``` and ```helloworld2.py```. Leave the first file empty and copy the previous script inside the second file.
 
-You can now start the controller with your Hello World App using:
+You can now start the 5G-EmPOWER controller:
 
 ```shell
-./empower-runtime.py apps.helloworld2.helloworld2 --tenant_id=<your tenant id>
+$ ./empower-runtime.py
+```
+
+On a separate shell go to the same directory where your download the 5G-EmPOWER controller and run:
+
+```shell
+$ ./empower-ctl.py -n list-projects
+```
+
+This should produce an output like this (please notice that we assume that you already created a project following these [instructions](Setting-up-the-Controller)):
+
+```shell
+id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 desc "5G-EmPOWER Wi-Fi Network" Wi-Fi {EmPOWER, unique, (0, 80)}
+````
+
+The name of the project will be of course different in your case. You can list the applications that can be loaded in each project with the following command:
+
+```shell
+$ ./empower-ctl.py -n list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
 The output should be something like this:
+
+```shell
+project id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+empower.apps.events.events
+  App to test events.
+  params:
+empower.apps.helloworld.helloworld
+  Hello, World!.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int.
+empower.apps.lvapbincounter.lvapbincounter
+  LVAP Bin Counter App.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int.
+    sta: The LVAP to monitor (EtherAddress). Type: EtherAddress.
+empower.apps.wifimobilitymanager.wifimobilitymanager
+  A simple Wi-Fi mobility manager.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int.
+```
 
 ```shell
 INFO:core:Starting EmPOWER Runtime
