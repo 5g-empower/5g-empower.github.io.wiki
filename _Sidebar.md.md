@@ -15,7 +15,7 @@
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
-* [Python API (WiFi/LVAP)](Python-WiFi-API-documentation)
+* [Python API (WiFi)](Python-WiFi-API-documentation)
 * [Python API (LTE)](Python-LTE-API-documentation)
 
 **Tutorials**
