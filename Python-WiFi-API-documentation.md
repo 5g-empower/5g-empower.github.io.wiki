@@ -266,28 +266,16 @@ Primitive|Parameters|Callbacks|Description
 
 ## LVAPBinCounter
 
-The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
+The LVAPBinCounter primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
 
 ### Parameters
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
-[service_id | The unique UUID of the application. | True | - | UUID
-[service_id | The unique UUID of the application. | True | - | UUID
-[service_id | The unique UUID of the application. | True | - | UUID
-[service_id | The unique UUID of the application. | True | - | UUID
-[service_id | The unique UUID of the application. | True | - | UUID
+service_id | The unique UUID of the application. | True | - | UUID
+project_id | The project on which this app must be executed. | True | - | UUID
+sta | The LVAP to monitor. | True | - | EtherAddress
+bins | The bins for the measurements (comma separated). | False | "8192" | String
+every | The control loop period (in ms). | False | 2000 | UUID
 
- For example: 
-
-```python
-LVAPBinCounter(service_id=uuid.uuid4(), 
-               project_id=self.project_id,
-               sta=lvap.addr, 
-               bins="512, 1514, 8192", 
-               every=2000)
-```
-
-The statement above instructs the controller to track the packets transmitted and received by a certain LVAP and to aggregate the information into the specified bins. Notice that the query is executed only if the LVAP is associated with the specified SSID otherwise, the packet counters are not updated. 
-
-Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/pollers/bincounterpoller.py)  Network App for an example of how this use this primitive.
+### Callback: `counters`
