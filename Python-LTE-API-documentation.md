@@ -272,7 +272,11 @@ The LVAPBinCounter primitive allow programmers to track the traffic exchanged by
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
-service_id | The unique UUID of the application. | True| - | UUID
+service_id | The unique UUID of the application. | True | - | UUID
+project_id | The project on which this app must be executed. | True | - | UUID
+sta | The Wi-Fi to track | True | - | EtherAddress
+bins | The Wi-Fi to track | False | "8192" | String
+every | The control loop period (in ms). | False | 5000 | Int
 
 ### Callback: counters
 
