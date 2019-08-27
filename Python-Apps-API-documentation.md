@@ -2,6 +2,7 @@
 1. [Writing a Hello, World! App](#apps)  
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
+4. [Using the App REST interface](#rest)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
@@ -126,4 +127,76 @@ If everything went fine you should see the following output:
 
 ```shell
 app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status STOPPED
+```
+
+## <a name="params"/> App parameters
+
+Apps can have additional configuration parameters. For example, let's assume that we want to personalize the hello message. In order to do so we need to modify the app in the following way:
+
+```python
+from empower.core.app import EmpowerApp
+
+class HelloWorld(EmpowerApp):
+
+    def loop(self):
+        """Periodic job."""
+
+        print("Hello! %s." % self.message)
+
+    @property
+    def message(self):
+        """Return message."""
+
+        return self.__message
+
+    @message.setter
+    def message(self, value):
+        """Set message."""
+
+        self.__message = value
+
+
+def launch(tenant_id, message="World", every=5000):
+    return HelloWorld(tenant_id=tenant_id, message=message, every=every)
+```
+
+Notice how we added a parameter called `message` to the app. The default value of this parameter is "World". However, we can change the message at run time by launching the app in the following way:
+
+```shell
+$ ./empower-ctl.py -n foo load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  empower.apps.helloworld2.helloworld2 --message=Bob
+```
+
+This should produce an output like this:
+
+```shell
+...
+Hello! World.
+Hello! World.
+Hello! World.
+...
+```
+
+## <a name="rest"/> Using the App REST interface
+
+Each app registers a REST URL. For example, if you open the following URL using a browser:
+
+```shell
+http://localhost:8888/api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
+```
+
+you will get an output like this
+
+```json
+[
+    {
+        "name": "empower.apps.helloworld.helloworld",
+        "params": {
+            "every": 2000,
+            "message": "World!",
+            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+            "service_id": "edf7639e-60c3-4f39-9e00-242147105600"
+        }
+    }
+]
 ```
