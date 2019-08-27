@@ -7,7 +7,7 @@
 
 Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
-A 5G-EmPOWER App typically consists of a single Python class and of a `launch` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
+A 5G-EmPOWER App typically consists of a single Python class and a `launch` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
 ```python
 from empower.core.app import EApp
@@ -22,7 +22,7 @@ def launch(service_id, project_id, every=2000):
                       every=every)
 ```
 
-The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. A `every` parameter can also be used in order to specify how often (in ms) the `loop` method must be called. 
+The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called. 
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: `__init__.py` and `helloworld2.py`. Leave the first file empty and copy the previous script inside the second file.
 
