@@ -7,9 +7,9 @@
 
 ## Writing a Hello, World! App
 
-Apps are Python modules running on top of the 5G-EmPOWER controller. `Apps` can be loaded using the controller REST interface, the Web GUI, or using the CLI.
+Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
-A 5G-EmPOWER App typically consists of a single Python class and of a ```launch``` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
+A 5G-EmPOWER App typically consists of a single Python class and of a `launch` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
 ```python
 from empower.core.app import EApp
@@ -24,9 +24,9 @@ def launch(service_id, project_id, every=2000):
                       every=every)
 ```
 
-The _launch_ method must return an instance of _EApp_ and must at least specify the ```service_id``` and the ```project_id``` parameters. These two parameters must be passed by name. A ```every``` parameter can also be used in order to specify how often (in ms) the ```loop``` method must be called. 
+The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. A `every` parameter can also be used in order to specify how often (in ms) the `loop` method must be called. 
 
-Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: ```__init__.py``` and ```helloworld2.py```. Leave the first file empty and copy the previous script inside the second file.
+Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: `__init__.py` and `helloworld2.py`. Leave the first file empty and copy the previous script inside the second file.
 
 <a name="start"/>
 
@@ -39,9 +39,9 @@ $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   empower.apps.helloworld2.helloworld2
 ```
 
-This assumes that the 5G-EmPOWER controller is running and that a project with id ```52313ecb-9d00-4b7d-b873-b55d3d9ada26``` has already been created. 
+This assumes that the 5G-EmPOWER controller is running and that a project with id `52313ecb-9d00-4b7d-b873-b55d3d9ada26` has already been created. 
 
-By default, the _empower-ctl_ CLI will try to run the command as root, prompting the user for the password. If you want to execute the command as a normal user you can specify the username using the parameter _-n_:
+By default, the `empower-ctl.py` CLI will try to run the command as root, prompting the user for the password. If you want to execute the command as a normal user you can specify the username using the parameter `-n`:
 
 ```shell
 $ ./empower-ctl.py -n foo load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
