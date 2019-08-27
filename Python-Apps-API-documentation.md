@@ -28,7 +28,7 @@ Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. 
 
 ## <a name="start"/> Starting the app
 
-You can load an application with the following command:
+You can load an app with the following command:
 
 ```shell
 $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
@@ -66,11 +66,11 @@ Hello! World.
 ...
 ```
 
-You can list the applications that can be loaded in each project with:
+You can list the apps that can be loaded in each project with:
 
 ```shell
 $ ./empower-ctl.py -n \
-  list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+  list-apps-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
 The output should be something like this:
@@ -94,11 +94,11 @@ name empower.apps.wifimobilitymanager.wifimobilitymanager
     every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
 ```
 
-Likewise, you can list the applications that are currently running with:
+Likewise, you can list the apps that are currently running with:
 
 ```shell
 $ ./empower-ctl.py -n \
-  list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+  list-apps-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
 The output should be something like this:
@@ -115,7 +115,7 @@ app id edf7639e-60c3-4f39-9e00-242147105600 status RUNNING
 
 ## <a name="stop"/> Stopping the app
 
-You can unload an application with the following command:
+You can unload an app with the following command:
 
 ```shell
 $ ./empower-ctl.py unload-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
