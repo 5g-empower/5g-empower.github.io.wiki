@@ -6,9 +6,9 @@
 5. [Events](#events)
 6. [Primitives](#primitives)
 
-<a name="overview"/>
 
-# Overview
+
+# <a name="overview"/>Overview
 
 In this section we will introduce some fundamental concepts like `WTPs`, `LVAPs` and `Resource Blocks`. 
 
