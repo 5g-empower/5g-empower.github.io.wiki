@@ -3,6 +3,7 @@
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
 4. [Adding parameter to the app](#params)
+5. [References](#ref)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
@@ -188,3 +189,7 @@ Hello! Alice.
 Hello! Alice.
 ...
 ```
+
+## <a name="ref"/> References
+
+The complete hello world app can be found [here](https://github.com/5g-empower/empower-runtime-ng/blob/master/empower/tutorials/helloworld/helloworld.py).
