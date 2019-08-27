@@ -204,7 +204,7 @@ from empower.core.app import EApp
 from empower.apps.lvapbincounter.lvapbincounter import LVAPBinCounter
 
 
-class TestApp(EApp):
+class Primitives(EApp):
 
     def __init__(self, service_id, project_id, message, every):
 
@@ -247,7 +247,7 @@ class TestApp(EApp):
 
 
 def launch(service_id, project_id, every=2000):
-    return TestApp(service_id=service_id, project_id=project_id, every=every)
+    return Primitives(service_id=service_id, project_id=project_id, every=every)
 ```
 
 The `LVAPBinCounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available.
