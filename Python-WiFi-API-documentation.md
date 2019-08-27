@@ -99,7 +99,7 @@ Notice how, a proper handover app should take into consideration also parameters
 
 # <a name="rbs"/> Resource Block Abstraction
 
-The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
+The resource block is essentially a Wi-Fi interface at a given WTP. A resource block is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
 
 The `blocks` property of a WTP object contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example: 
 
@@ -131,7 +131,7 @@ The `blocks()` methods returns a set containing all the available _Resource Bloc
 blocks = self.blocks()
 ```
 
-_Resource Blocks_ can be filered by channel:
+Resource Blocks can be filered by channel:
 
 ```python
 self.blocks().filter_by_channel(6)
@@ -146,17 +146,16 @@ self.blocks().filter_by_band(1)
 The filtering operations can also be combined:
 
 ```python
-self.blocks().filter_by_channel(6) \
-             .filter_by_band(1)
+self.blocks().filter_by_channel(6).filter_by_band(1)
 ```
 
-Blocks can also be sorted by rssi with:
+Resource Blocks can also be sorted by rssi::
 
 ```python
 self.blocks().sort_by_rssi(lvap.addr).first()
 ```
 
-The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first blocks in the list.
+The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first resource block in the list.
 
 A basic mobility management app implemented using said features is described [here](Tutorial-Mobility-Manager-(WiFi)).
 
