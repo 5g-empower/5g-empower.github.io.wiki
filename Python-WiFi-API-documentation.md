@@ -279,3 +279,21 @@ bins | The bins for the measurements (comma separated). | False | "8192" | Strin
 every | The control loop period (in ms). | False | 2000 | UUID
 
 ### Callback: `counters`
+
+**Description:** Called when new measurements are available
+
+**Output:** a Python dictionary like this:
+
+```python
+{
+ 'rx_bytes': [2273528],
+ 'rx_bytes_per_second': [195.47539257829635],
+ 'rx_packets': [11451],
+ 'rx_packets_per_second': [1.499811196252913],
+ 'sta': EtherAddress('60:F4:45:D0:3B:FC'),
+ 'tx_bytes': [1855451],
+ 'tx_bytes_per_second': [213.97306399874893],
+ 'tx_packets': [7812],
+ 'tx_packets_per_second': [0.9998741308352754]
+}
+```
