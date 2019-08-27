@@ -266,7 +266,19 @@ Primitive|Parameters|Callbacks|Description
 
 ## LVAPBinCounter
 
-The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). For example: 
+The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
+
+### Parameters
+
+Parameter|Description|Mandatory|Default|Type
+------------ | ------------- | ------------- | ------------ | ------------
+[service_id | The unique UUID of the application. | True | - | UUID
+[service_id | The unique UUID of the application. | True | - | UUID
+[service_id | The unique UUID of the application. | True | - | UUID
+[service_id | The unique UUID of the application. | True | - | UUID
+[service_id | The unique UUID of the application. | True | - | UUID
+
+ For example: 
 
 ```python
 LVAPBinCounter(service_id=uuid.uuid4(), 
