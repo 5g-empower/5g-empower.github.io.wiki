@@ -2,13 +2,14 @@
 1. [Overview](#overview)  
 2. [Wireless Termination Points](#wtp)
 3. [Light Virtual Access Point Abstraction](#lvap)
+3. [Handovers](#handovers)
 4. [Resource Blocks](#rbs)
 5. [Events](#events)
 6. [Primitives](#primitives)
 
 # <a name="overview"/>Overview
 
-In this section we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we also list some apps that are bundled with the controller and that leverage on the 5G-EmPOWER SBi. These apps can be used in standalone mode as well as in conjunction with other apps.
+In this section we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we list some primitives for accessing the 5G-EmPOWER SBi. 
 
 <a name="wtp"/>
 
@@ -16,7 +17,7 @@ In this section we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `
 
 WTPs are Wi-Fi APs connected to an instance of the 5G-EmPOWER controller.
 
-The list of WTPs available to the apps can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
+The WTPs available to an app can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
 
 ```python
 from empower.core.app import EApp
@@ -49,7 +50,7 @@ More specifically, every newly received probe request frame from a client at a W
 
 Similarly each WTP will host as many LVAPs as the number of wireless clients that are currently under its control. Such LVAP has a BSSID that is specific to the newly associated client. Removing a LVAP from a WTP and instantiating it on another WTP effectively results in a handover.
 
-The list of LVAPs available to the app can be accessed using the `lvaps` property. The following app prints to screen the list of LVAPs in the project:
+The LVAPs available to an app can be accessed using the `lvaps` property. The following app prints to screen the list of available LVAPs:
 
 ```python
 from empower.core.app import EApp
@@ -75,7 +76,9 @@ addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks
 
 In this case there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
 
-Handovers can be performed by assigning a new value to the `wtp` property of an LVAP object. For example, the following app assign all LVAPs in the network to a random WTP. Notice how, the list of available WTPs is filtered in order to consider only WTPs that are in the `online` state, i.e. WTPs that are actually connected and that can host an LVAP.
+# <a name="handovers"/> Handovers
+
+Handovers are performed by assigning a new value to the `wtp` property of an LVAP object. The following app assign all LVAPs in the network to a random WTP. The list of available WTPs is filtered in order to consider only WTPs that are in the `online` state, i.e. WTPs that are actually connected and that can host an LVAP.
 
 ```python 
 import random
@@ -92,13 +95,13 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-This app is of course just meant to be an example. A proper handover app should take into consideration also parameters like channel quaility and/or load.
+Notice how, a proper handover app should take into consideration also parameters like channel quaility and/or load.
 
 # <a name="rbs"/> Resource Block Abstraction
 
 The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
 
-Each WTP instance has a `blocks` property which contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example: 
+The `blocks` property of a WTP object contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example: 
 
 ```python
 import random
@@ -122,25 +125,25 @@ The app should produce the following output on the controller shell:
 
 This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on channel 36 and the other tuned on channel 6.
 
-A shortcut to get the list of all _Resource blocks_ available to an app can be accessed using the `blocks()` method:
+The `blocks()` methods returns a set containing all the available _Resource Blocks_:
 
 ```python
 blocks = self.blocks()
 ```
 
-_Resource blocks_ can be filered using different criteria. For example it is possible to filter by channel:
+_Resource Blocks_ can be filered by channel:
 
 ```python
 self.blocks().filter_by_channel(6)
 ```
 
-This returns all the resource blocks tuned on channel 6. Similarly all the blocks supporting a certain band can be obtained with (0=Legacy, 1=HT20):
+and by band (0=Legacy, 1=HT20):
 
 ```python
 self.blocks().filter_by_band(1)
 ```
 
-The filering operations can also be combined:
+The filtering operations can also be combined:
 
 ```python
 self.blocks().filter_by_channel(6) \
@@ -150,10 +153,7 @@ self.blocks().filter_by_channel(6) \
 Blocks can also be sorted by rssi with:
 
 ```python
-self.blocks().filter_by_channel(6) \
-             .filter_by_band(1) \
-             .sort_by_rssi(lvap.addr) \
-             .first()
+self.blocks().sort_by_rssi(lvap.addr).first()
 ```
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first blocks in the list.
@@ -171,7 +171,7 @@ lvap_leave | lvap  | Callback when a LVAP leaves a tenant.
 wtp_up | wtp | Callback when a WTP comes online.
 wtp_down | wtp | Callback when a WTP goes offline.
 
-For example, using the `wtp_upevent event it is possible to trigger a callback when a new WTP connects to the controller.
+For example, using the `wtp_up` event it is possible to trigger a callback when a new WTP connects to the controller.
 
 ```python
 from empower.core.app import EApp
