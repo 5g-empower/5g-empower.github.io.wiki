@@ -94,7 +94,7 @@ def launch(service_id, project_id, every=2000):
 
 This app is of course just meant to be an example. A proper handover app should take into consideration also parameters like channel quaility and/or load.
 
-# <a name="rb"/> Resource Block Abstraction
+# <a name="rbs"/> Resource Block Abstraction
 
 The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
 
