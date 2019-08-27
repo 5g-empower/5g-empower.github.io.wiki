@@ -266,24 +266,30 @@ Primitive|Parameters|Callbacks|Description
 
 ## <a name="LVAPBinCounter"/> LVAPBinCounter
 
-The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). For example: 
+The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). 
+
+### Parameters
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
 service_id | The unique UUID of the application. | True| - | UUID
 
-The primitive has the following callbacks
+### Callback: counters
 
-Callback|Description
------------- | ------------- 
-counters | Called when new measurements are available. 
+*** Description: *** Called when new measurements are available. 
 
+*** Output: *** 
 
-Notice that the measurements are executed only if the LVAP is associated with the specified SSID otherwise, the packet counters are not updated. 
-
-Apps can registers to the `counters` callback which is invoked every time a new measurement is available:
-
-```python
-cnt.add_callback("counters", self.counter_callback)
+```json
+{
+  'rx_bytes': [1460042],
+  'rx_bytes_per_second': [],
+  'rx_packets': [7439],
+  'rx_packets_per_second': [],
+  'sta': EtherAddress('60:F4:45:D0:3B:FC'),
+  'tx_bytes': [1096651],
+  'tx_bytes_per_second': [],
+  'tx_packets': [5037],
+  'tx_packets_per_second': []
+ }
 ```
-
