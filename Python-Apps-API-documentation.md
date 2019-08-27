@@ -3,9 +3,7 @@
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
 
-<a name="apps"/>
-
-## Writing a Hello, World! App
+## <a name="apps"/> Writing a Hello, World! App
 
 Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
@@ -28,9 +26,7 @@ The _launch_ method must return an instance of `EApp` and must at least specify 
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: `__init__.py` and `helloworld2.py`. Leave the first file empty and copy the previous script inside the second file.
 
-<a name="start"/>
-
-## Starting the app
+## <a name="start"/> Starting the app
 
 You can load an application with the following command:
 
@@ -70,9 +66,54 @@ Hello! World.
 ...
 ```
 
-<a name="stop"/>
+You can list the applications that can be loaded in each project with:
 
-## Stopping the app
+```shell
+$ ./empower-ctl.py -n \
+  list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+The output should be something like this:
+
+```shell
+name empower.apps.events.events
+  desc: App to test events.
+  params:
+name empower.apps.helloworld.helloworld
+  desc: Hello, World!.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
+name empower.apps.lvapbincounter.lvapbincounter
+  desc: LVAP Bin Counter App.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
+    sta: The LVAP to monitor (EtherAddress). Type: EtherAddress. Mandatory: True.
+name empower.apps.wifimobilitymanager.wifimobilitymanager
+  desc: A simple Wi-Fi mobility manager.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
+```
+
+Likewise, you can list the applications that are currently running with:
+
+```shell
+$ ./empower-ctl.py -n \
+  list-applications-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+The output should be something like this:
+
+```shell
+app id edf7639e-60c3-4f39-9e00-242147105600 status RUNNING
+  name: empower.apps.helloworld.helloworld
+  params:
+    every: 2000
+    message: World!
+    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+    service_id: edf7639e-60c3-4f39-9e00-242147105600
+```
+
+## <a name="stop"/> Stopping the app
 
 You can unload an application with the following command:
 
