@@ -7,7 +7,7 @@
 
 ## Writing a Hello, World! App
 
-Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
+Apps are Python modules running on top of the 5G-EmPOWER controller. `Apps` can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
 A 5G-EmPOWER App typically consists of a single Python class and of a ```launch``` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
