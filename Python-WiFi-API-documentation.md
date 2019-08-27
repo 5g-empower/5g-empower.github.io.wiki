@@ -123,7 +123,7 @@ The app should produce the following output on the controller shell (scroll left
 
 This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on channel 36 and the other tuned on channel 6.
 
-The `blocks()` method returns a Python set containing all the available _Resource Blocks_:
+The `blocks()` method returns a Python set containing all the available resource blocks:
 
 ```python
 blocks = self.blocks()
@@ -153,7 +153,7 @@ Resource Blocks can also be sorted by rssi::
 self.blocks().sort_by_rssi(lvap.addr).first()
 ```
 
-The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first resource block in the list.
+The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, `first` returns the first resource block in the list.
 
 A basic mobility management app is described [here](Tutorial-Mobility-Manager-(WiFi)).
 
@@ -195,7 +195,7 @@ A primitive is a 5G-EmPOWER app that can be used in stand-alone mode or within a
 
 All primitives are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occur.
 
-Most primitives are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
+Most primitives are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
 The following app starts the LVAPBinCounter primitive every time a new LVAP joins the network:
 
@@ -252,7 +252,7 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-The _LVAPBinCounter_ primitive supports the _counters_ callback. Apps that register to this callback using the _add_callback_ will be notified every time a new measurement is available.
+The `LVAPBinCounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available.
 
 Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
 
