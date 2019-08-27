@@ -3,7 +3,6 @@
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
 4. [Adding parameter to the app](#params)
-5. [Using the app REST interface](#rest)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
@@ -188,28 +187,4 @@ Hello! Alice.
 Hello! Alice.
 Hello! Alice.
 ...
-```
-
-## <a name="rest"/> Using the App REST interface
-
-Each app registers a REST URL. For example, if you open the following URL using a browser:
-
-```shell
-http://localhost:8888/api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
-```
-
-you will get an output like this
-
-```json
-[
-    {
-        "name": "empower.apps.helloworld.helloworld",
-        "params": {
-            "every": 2000,
-            "message": "World!",
-            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
-            "service_id": "edf7639e-60c3-4f39-9e00-242147105600"
-        }
-    }
-]
 ```
