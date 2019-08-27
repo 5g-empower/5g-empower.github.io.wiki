@@ -117,7 +117,7 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-The app should produce the following output on the controller shell: 
+The app should produce the following output on the controller shell (scroll left to see the entire output): 
 
 ```shell
 {0: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr 04:F0:21:09:F9:9E channel 36 band HT20'), 1: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr D4:CA:6D:14:C2:09 channel 6 band HT20')}
@@ -161,7 +161,7 @@ A basic mobility management app implemented using said features is described [he
 
 # <a name="events"/> Events
 
-The events subsystem allow network programmers to gather information relevant for a given app. The following table lists the 5G-EmPOWER Wi-Fi events. 
+The events subsystem allows network programmers to gather information relevant to an app. The following table lists all the 5G-EmPOWER Wi-Fi events. 
 
 Event|Parameters|Description
 ------------ | -------------  | ------------
@@ -193,13 +193,9 @@ Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/mas
 
 # <a name="primitives"/> Primitives
 
-A primitives is a 5G-EmPOWER app that can be used in stand alone mode or within another app. 
+A primitives is a 5G-EmPOWER app that can be used in stand alone mode or within another app. The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
 
-The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
-
-All primitives are non–blocking and, as such, they immediately return control to the calling app.
-
-Primitives may support callbacks allows programmers to be notified when certain events occurs.
+All primitives are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occurs.
 
 Most primitive are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
