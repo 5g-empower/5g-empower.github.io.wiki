@@ -158,45 +158,122 @@ self.blocks().filter_by_channel(6) \
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first blocks in the list.
 
-A basic mobility management app implemented using the primitives described above is described [here](Tutorial-Mobility-Manager-(WiFi)).
+A basic mobility management app implemented using said features is described [here](Tutorial-Mobility-Manager-(WiFi)).
 
 # <a name="events"/> Events
 
-The following table lists the 5G-EmPOWER Wi-Fi events. 
+The events subsystem allow network programmers to gather information relevant for a given app. The following table lists the 5G-EmPOWER Wi-Fi events. 
 
-Primitive|Parameters|Description
+Event|Parameters|Description
 ------------ | -------------  | ------------
 lvap_join | lvap  | Callback when a LVAP joins a tenant.
 lvap_leave | lvap  | Callback when a LVAP leaves a tenant.
 wtp_up | wtp | Callback when a WTP comes online.
 wtp_down | wtp | Callback when a WTP goes offline.
 
+For example, using the `wtp_upevent event it is possible to trigger a callback when a new WTP connects to the controller.
+
+```python
+from empower.core.app import EApp
+
+class Events(EApp):
+    def wtp_up(self, wtp):
+        self.log.info("WTP %s connected!", wtp.addr)
+
+
+def launch(service_id, project_id, every=-1):
+    return Events(service_id=service_id, project_id=project_id, every=every)
+```
+
+This will simply print
+```shell
+WTP 00:0D:B9:30:3E:18 connected!
+```
+
 Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for some examples about how to use events.
 
 # <a name="primitives"/> Primitives
 
-The following table lists the 5G-EmPOWER Wi-Fi primitives. All primitives are non–blocking and, as such, they immediately return control to the calling Network App.  
+A primitives is a 5G-EmPOWER app that can be used in stand alone mode or within another app. 
 
-An optional callback method can be specified for Poller/Trigger primitives. The specified callback method will be called when the primitive returns.
+The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
 
-All polling primitives are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in a single query being issued. 
+All primitives are non–blocking and, as such, they immediately return control to the calling app.
 
-Primitive|Parameters|Mode|Description
+Primitives may support callbacks allows programmers to be notified when certain events occurs.
+
+Most primitive are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
+
+The following app starts the LVAPBinCounter primitive every time a new LVAP joins the network:
+
+```python
+import uuid
+
+from empower.core.app import EApp
+from empower.apps.lvapbincounter.lvapbincounter import LVAPBinCounter
+
+
+class TestApp(EApp):
+
+    def __init__(self, service_id, project_id, message, every):
+
+        super().__init__(service_id=service_id,
+                         project_id=project_id,
+                         every=every)
+
+        self.cnts = {}
+
+    def counter_callback(self, counters):
+
+        accum = []
+
+        accum.append("sta %s " % counters['sta'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("rx_packets %s " % counters['rx_packets'])
+        accum.append("rx_bytes %s " % counters['rx_bytes'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+
+        self.log.info("New counters: %s", "".join(accum))
+
+    def lvap_join(self, lvap):
+
+        self.cnts[lvap.addr] = \
+            LVAPBinCounter(service_id=uuid.uuid4(), project_id=self.project_id,
+                           sta=lvap.addr, every=2000)
+
+        self.cnts[lvap.addr].start(False)
+
+        self.cnts[lvap.addr].add_callback("counters", self.counter_callback)
+
+    def lvap_leave(self, lvap):
+
+        if lvap.addr not in self.cnts:
+            return
+
+        self.cnts[lvap.addr].stop(False)
+        del self.cnts[lvap.addr]
+
+
+def launch(service_id, project_id, every=2000):
+    return TestApp(service_id=service_id, project_id=project_id, every=every)
+```
+
+Notice how we use the `cnts` property of the app in order to track the primitives that have been started. This allows us to correctely stop the primitives when it is not needed anymore (in this example when the LVAP leaves the network).
+
+The _LVAPBinCounter_ primitive supports the _counters_ callback. Apps that register to this callback using the _add_callback_ will be notified everytime a new measurement is available.
+
+The following table lists the 5G-EmPOWER Wi-Fi primitives.
+
+Primitive|Parameters|Callbacks|Description
 ------------ | ------------- | ------------- | ------------
-[***bin_counter***](#bin_counter) | lvap, bins, every | Polling | Aggregate TX/RX packets/bytes in the specified bins for the specified destination address. 
-[***ucqm/ncqm***](#cqm) | block, every | Polling | Fetch RSSI statistics for neighbouring Stations/APs.
-[***lvap_stats***](#lvapstats) | lvap, every | Polling | Fetch per–link packet transmission statistics.
-[***rssi***](#rssi) | addr, relation, value, period | Trigger| Callback when a condition on the RSSI is verified.
-[***slice_stats***](#slice_stats) | dscp, block, bins, every | Polling | Fetch per–slice packet transmission statistics.
-[***summary***](#summary) | addr, block, limit, period | Trigger | Get fine grained link–layer events.
-[***txp_bin_counter***](#txp_bin_counter) | mcast, block, bins, every | Polling | Aggregate TX/RX packets/bytes in the specified bins for the specified multicast address. 
-[***wifi_stats***](#wifi_stats) | block, every | Polling | Fetch channel occupancy ratio .
+[***LVAPBinCounter***](#LVAPBinCounter) | sta, bins, every | `counters` | Aggregate TX/RX packets/bytes in the specified bins for the specified destination address. 
 
-<a name="bin_counter"/>
+<a name="LVAPBinCounter"/>
 
-## Bin Counter
+## LVAPBinCounter
 
-The bin_counter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). For example: 
+The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). For example: 
 
 ```python
 self.bin_counter(lvap="22:13:a4:cc:de:cb",
