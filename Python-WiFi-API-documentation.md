@@ -155,8 +155,6 @@ self.blocks().sort_by_rssi(lvap.addr).first()
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, `first` returns the first resource block in the list.
 
-A basic mobility management app is described [here](Tutorial-Mobility-Manager-(WiFi)).
-
 # <a name="events"/> Events
 
 The events subsystem allows network programmers to gather information relevant to an app. The following table lists all the 5G-EmPOWER Wi-Fi events. 
@@ -255,6 +253,8 @@ def launch(service_id, project_id, every=2000):
 The `LVAPBinCounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available.
 
 Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
+
+Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for some examples about how to use events.
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
