@@ -2,7 +2,7 @@
 1. [Overview](#overview)  
 2. [Wireless Termination Points](#wtp)
 3. [Light Virtual Access Point Abstraction](#lvap)
-4. [Resource Block Abstraction](#rbs)
+4. [Resource Blocks](#rbs)
 5. [Events](#events)
 6. [Primitives](#primitives)
 
@@ -10,59 +10,119 @@
 
 # Overview
 
-In this section we shall first introduce some fundamental concepts like _WTPs_, _LVAPs_ and _Resource Blocks_, then we shall describe all the Wi-Fi primitives available to applications developers. Notice how all the methods described in the section are class methods of the `EmpowerApp` class and as such can be invoked only from applications extending this base class.
+In this section we will introduce some fundamental concepts like `WTPs`, `LVAPs` and `Resource Blocks`. 
 
 <a name="wtp"/>
 
 # Wireless Termination Points
 
-Are the a Wi-Fi access points connected to an instance of the EmPOWER Runtime.
+WTPs are the a Wi-Fi access points connected to an instance of the 5G-EmPOWER controller.
 
-The list of WTPs available to the application can be accessed using:
+The list of WTPs available to the applications can be accessed using the `wtps` property. The following simple app just prints to screen the list of available WTPs:
 
 ```python
-self.wtps()
+from empower.core.app import EApp
+
+class Test(EApp):
+    def loop(self):
+        for wtp in self.wtps.values():
+            print(wtp)
+
+def launch(service_id, project_id, every=2000):
+    return Test(service_id=service_id, project_id=project_id, every=every)
 ```
+
+After launching the app, you should the the following output on the controller shell: 
+
+```shell
+...
+00:0D:B9:30:3E:04
+00:0D:B9:30:3E:18 at 192.168.1.9:38756 last_seen 138382
+...
+```
+
+In this case there are two WTPs available. One of them is disconncted while the second one is connected.
 
 <a name="lvap"/>
 
 # Light Virtual Access Point Abstraction
 
-The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network, will trigger the creation of a new LVAP. Specifically, in WiFi, an LVAP is a per–client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
+The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network, will trigger the creation of a new LVAP. An LVAP is a per–client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
 
 More specifically, every newly received probe request frame from a client at a WTP is forwarded to the controller which may trigger the generation of a probe response frame through the creation of an LVAP at the requesting WTP. The LVAP will thus become a potential candidate AP for the client to perform an association. 
 
 Similarly each WTP will host as many LVAPs as the number of wireless clients that are currently under its control. Such LVAP has a BSSID that is specific to the newly associated client. Removing a LVAP from a WTP and instantiating it on another WTP effectively results in a handover.
 
-The list of LVAPs available to the application can be accessed using:
+The list of LVAPs available to the application can be accessed using the `lvaps` property. The following simple app just prints to screen the list of LVAPs in the project, i.e. the Wi-Fi client attached to network in which the app is running:
 
 ```python
-self.lvaps()
+from empower.core.app import EApp
+
+class Test(EApp):
+    def loop(self):
+        for lvap in self.lvaps.values():
+            print(lvap)
+
+def launch(service_id, project_id, every=2000):
+    return Test(service_id=service_id, project_id=project_id, every=every)
 ```
 
-Handovers can be performed in different ways. The easiest is to assign a new WTP instance to the `wtp` property of an LVAP instance:
+After launching the app, you should the the following output on the controller shell: 
+
+```shell
+...
+addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks [ (EtherAddress('52:31:3E:D0:3B:FC'), SSID('EmPOWER')) ] assoc_id 8 ASSOC AUTH
+...
+...
+```
+
+In this case we are seen a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
+
+Handovers can be performed by assigning a new value to the `wtp` property of an LVAP object. For example the following simple app assign all LVAPs in the network to a random WTP. Notice how, the list of available WTPs is filtered in order to consider only WTP that are in the `online`, i.e. WTPs that are actually connected and can host an LVAP.
 
 ```python 
-lvap.wtp = new_wtp
+import random
+
+from empower.core.app import EApp
+
+class TestApp(EApp):
+    def loop(self):
+        for lvap in self.lvaps.values():
+            connected = [wtp for wtp in self.wtps.values() if wtp.is_online()]
+            lvap.wtp = random.choice(connected)
+
+def launch(service_id, project_id, every=2000):
+    return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
+
+This app is of course just meant to be an example. A proper handover app should take into consideration also parameters like channel quaility and/or WTP load.
 
 <a name="rb"/>
 
 # Resource Block Abstraction
 
-The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A _Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
+The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
 
-Each WTP instance has a `supports` property which contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example: 
+Each WTP instance has a `blocks` property which contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example: 
 
 ```python
-for wtp in self.wtps():
-    print(wtp.supports)
+import random
+
+from empower.core.app import EApp
+
+class TestApp(EApp):
+    def loop(self):
+        for wtp in self.wtps.values():
+            print(wtp.blocks)
+
+def launch(service_id, project_id, every=2000):
+    return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-This will print the block supported by each WTP available to the _Network App_:
+This will print the blocks supported by each WTP:
 
 ```shell
-{(00:0D:B9:2F:55:CC, 04:F0:21:09:F9:8F, 1, HT20), (00:0D:B9:2F:55:CC, D4:CA:6D:14:C2:0A, 6, HT20)}
+{0: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr 04:F0:21:09:F9:9E channel 36 band HT20'), 1: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr D4:CA:6D:14:C2:09 channel 6 band HT20')}
 ```
 
 A shortcut to get the list of all _Resource blocks_ available to an applications can be accessed using the following method:
