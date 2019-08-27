@@ -32,12 +32,6 @@ Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. 
 
 ## Starting the app
 
-You can now start the 5G-EmPOWER controller:
-
-```shell
-$ ./empower-runtime.py
-```
-
 You can load an application with the following command:
 
 ```shell
@@ -45,15 +39,21 @@ $ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   empower.apps.helloworld2.helloworld2
 ```
 
-This assumes that a project has already been created and its id is ```52313ecb-9d00-4b7d-b873-b55d3d9ada26```. If everything went fine you should see the following output:
+This assumes that the 5G-EmPOWER controller is running and that a project with id ```52313ecb-9d00-4b7d-b873-b55d3d9ada26``` has already been created. 
+
+If everything went fine you should see the following output:
 
 ```shell
-Application 52313ecb-9d00-4b7d-b873-b55d3d9ada26 is running, location: /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/1ecf2979-b286-4f9d-a792-288ea183fce6
+app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status RUNNING 
+  name: empower.apps.helloworld.helloworld
+  params:
+    every: 2000
+    message: None
+    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+    service_id: 1ecf2979-b286-4f9d-a792-288ea183fce6
 ```
 
-Notice that the app new id is ```1ecf2979-b286-4f9d-a792-288ea183fce6```.
-
-Likewise, in the controller shell you should start seeing something like this:
+In the controller shell you should start seeing the following output:
 
 ```shell
 ...
@@ -72,4 +72,10 @@ You can unload an application with the following command:
 ```shell
 $ ./empower-ctl.py unload-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   1ecf2979-b286-4f9d-a792-288ea183fce6
+```
+
+If everything went fine you should see the following output:
+
+```shell
+app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status STOPPED
 ```
