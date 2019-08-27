@@ -9,13 +9,11 @@
 
 # <a name="overview"/>Overview
 
-In this section, we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we list some primitives for accessing the 5G-EmPOWER SBi. 
+In this section, we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we discuss the primitives for accessing the 5G-EmPOWER SBi. 
 
 <a name="wtp"/>
 
 # Wireless Termination Points
-
-WTPs are Wi-Fi APs connected to the 5G-EmPOWER controller.
 
 The WTPs available to an app can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
 
