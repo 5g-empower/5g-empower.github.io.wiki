@@ -185,7 +185,7 @@ This will simply print
 WTP 00:0D:B9:30:3E:18 connected!
 ```
 
-Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for some examples about how to use events.
+Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for more examples about how to use events.
 
 # <a name="primitives"/> Primitives
 
@@ -254,7 +254,7 @@ The `LVAPBinCounter` primitive supports the `counters` callback. Apps that regis
 
 Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
 
-Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for some examples about how to use events.
+Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for more examples about how to use primitives.
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
