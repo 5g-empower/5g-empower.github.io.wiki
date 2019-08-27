@@ -9,13 +9,13 @@
 
 # <a name="overview"/>Overview
 
-In this section we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we list some primitives for accessing the 5G-EmPOWER SBi. 
+In this section, we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we list some primitives for accessing the 5G-EmPOWER SBi. 
 
 <a name="wtp"/>
 
 # Wireless Termination Points
 
-WTPs are Wi-Fi APs connected to an instance of the 5G-EmPOWER controller.
+WTPs are Wi-Fi APs connected to the 5G-EmPOWER controller.
 
 The WTPs available to an app can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
 
@@ -40,15 +40,15 @@ The app should produce the following output on the controller shell:
 ...
 ```
 
-In this case there are two WTPs available, one connected and the other disconnected.
+In this case, there are two WTPs available, one connected and the other disconnected.
 
 # <a name="lvap"/> Light Virtual Access Point Abstraction
 
-The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network, will trigger the creation of a new LVAP. An LVAP is a per–client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
+The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network will trigger the creation of a new LVAP. An LVAP is a per-client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
 
 More specifically, every newly received probe request frame from a client at a WTP is forwarded to the controller which may trigger the generation of a probe response frame through the creation of an LVAP at the requesting WTP. The LVAP will thus become a potential candidate AP for the client to perform an association. 
 
-Similarly each WTP will host as many LVAPs as the number of wireless clients that are currently under its control. Such LVAP has a BSSID that is specific to the newly associated client. Removing a LVAP from a WTP and instantiating it on another WTP effectively results in a handover.
+Similarly, each WTP will host as many LVAPs as the number of wireless clients that are currently under its control. Such LVAP has a BSSID that is specific to the newly associated client. Removing an LVAP from a WTP and instantiating it on another WTP effectively results in a handover.
 
 The LVAPs available to an app can be accessed using the `lvaps` property. The following app prints to screen the list of available LVAPs:
 
@@ -78,7 +78,7 @@ In this case there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC`
 
 # <a name="handovers"/> Handovers
 
-Handovers are performed by assigning a new value to the `wtp` property of an LVAP object. The following app assign all LVAPs in the network to a random WTP. The list of available WTPs is filtered in order to consider only WTPs that are in the `online` state, i.e. WTPs that are actually connected and that can host an LVAP.
+Handovers are performed by assigning a new value to the `wtp` property of an LVAP object. The following app assigns all LVAPs in the network to a random WTP. The list of available WTPs is filtered to consider only WTPs that are in the `online` state, i.e. WTPs that are connected and that can host an LVAP.
 
 ```python 
 import random
@@ -95,7 +95,7 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-Notice how, a proper handover app should take into consideration also parameters like channel quaility and/or load.
+Notice how a proper handover app should take into consideration also parameters like channel quality and/or load.
 
 # <a name="rbs"/> Resource Block Abstraction
 
@@ -125,7 +125,7 @@ The app should produce the following output on the controller shell (scroll left
 
 This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on channel 36 and the other tuned on channel 6.
 
-The `blocks()` methods returns a set containing all the available _Resource Blocks_:
+The `blocks()` method returns a Python set containing all the available _Resource Blocks_:
 
 ```python
 blocks = self.blocks()
@@ -157,7 +157,7 @@ self.blocks().sort_by_rssi(lvap.addr).first()
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first resource block in the list.
 
-A basic mobility management app implemented using said features is described [here](Tutorial-Mobility-Manager-(WiFi)).
+A basic mobility management app is described [here](Tutorial-Mobility-Manager-(WiFi)).
 
 # <a name="events"/> Events
 
@@ -165,8 +165,8 @@ The events subsystem allows network programmers to gather information relevant t
 
 Event|Parameters|Description
 ------------ | -------------  | ------------
-lvap_join | lvap  | Callback when a LVAP joins a tenant.
-lvap_leave | lvap  | Callback when a LVAP leaves a tenant.
+lvap_join | lvap  | Callback when an LVAP joins a tenant.
+lvap_leave | lvap  | Callback when an LVAP leaves a tenant.
 wtp_up | wtp | Callback when a WTP comes online.
 wtp_down | wtp | Callback when a WTP goes offline.
 
@@ -193,11 +193,11 @@ Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/mas
 
 # <a name="primitives"/> Primitives
 
-A primitives is a 5G-EmPOWER app that can be used in stand alone mode or within another app. The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
+A primitive is a 5G-EmPOWER app that can be used in stand-alone mode or within another app. The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
 
-All primitives are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occurs.
+All primitives are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occur.
 
-Most primitive are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
+Most primitives are executed periodically with the period set by the _every_ parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
 The following app starts the LVAPBinCounter primitive every time a new LVAP joins the network:
 
@@ -254,9 +254,9 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-Notice how we use the `cnts` property of the app in order to track the primitives that have been started. This allows us to correctely stop the primitives when it is not needed anymore (in this example when the LVAP leaves the network).
+The _LVAPBinCounter_ primitive supports the _counters_ callback. Apps that register to this callback using the _add_callback_ will be notified every time a new measurement is available.
 
-The _LVAPBinCounter_ primitive supports the _counters_ callback. Apps that register to this callback using the _add_callback_ will be notified everytime a new measurement is available.
+Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
@@ -271,12 +271,13 @@ Primitive|Parameters|Callbacks|Description
 The LVAPBinCounter primitive allow programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads). For example: 
 
 ```python
-self.bin_counter(lvap="22:13:a4:cc:de:cb",
-                 bins=[512, 1514, 8192],  
-                 every=5000,  
-                 callback=self.counters_callback)
+LVAPBinCounter(service_id=uuid.uuid4(), 
+               project_id=self.project_id,
+               sta=lvap.addr, 
+               bins="512, 1514, 8192", 
+               every=2000)
 ```
 
-The statement above instructs the controller to track the packets transmitted and received by a certain LVAP and to aggregate the information into the specified bins. Notice that the query is executed only if the LVAP is associated to the specified SSID otherwise the packet counters are not updated. 
+The statement above instructs the controller to track the packets transmitted and received by a certain LVAP and to aggregate the information into the specified bins. Notice that the query is executed only if the LVAP is associated with the specified SSID otherwise, the packet counters are not updated. 
 
-Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/pollers/bincounterpoller.py)  Network App for an example about how this use this primitive.
+Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/pollers/bincounterpoller.py)  Network App for an example of how this use this primitive.
