@@ -276,11 +276,11 @@ service_id | The unique UUID of the application. | True| - | UUID
 
 ### Callback: counters
 
-*** Description: *** Called when new measurements are available. 
+**Description:** Called when new measurements are available. 
 
-*** Output: *** 
+**Output:**
 
-```json
+```python
 {
   'rx_bytes': [1460042],
   'rx_bytes_per_second': [],
