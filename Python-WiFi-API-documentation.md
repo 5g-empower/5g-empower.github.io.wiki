@@ -6,33 +6,31 @@
 5. [Events](#events)
 6. [Primitives](#primitives)
 
-
-
 # <a name="overview"/>Overview
 
-In this section we will introduce some fundamental concepts like `WTPs`, `LVAPs` and `Resource Blocks`. 
+In this section we introduce some fundamental 5G-EmPOWER concepts like `WTPs`, `LVAPs`, `Resource Blocks`, and `events`. Finally, we also list some apps that are bundled with the controller and that leverage on the 5G-EmPOWER SBi. These apps can be used in standalone mode as well as in conjunction with other apps.
 
 <a name="wtp"/>
 
 # Wireless Termination Points
 
-WTPs are the a Wi-Fi access points connected to an instance of the 5G-EmPOWER controller.
+WTPs are Wi-Fi APs connected to an instance of the 5G-EmPOWER controller.
 
-The list of WTPs available to the applications can be accessed using the `wtps` property. The following simple app just prints to screen the list of available WTPs:
+The list of WTPs available to the apps can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
 
 ```python
 from empower.core.app import EApp
 
-class Test(EApp):
+class TestApp(EApp):
     def loop(self):
         for wtp in self.wtps.values():
             print(wtp)
 
 def launch(service_id, project_id, every=2000):
-    return Test(service_id=service_id, project_id=project_id, every=every)
+    return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-After launching the app, you should the the following output on the controller shell: 
+The app should produce the following output on the controller shell: 
 
 ```shell
 ...
@@ -41,11 +39,9 @@ After launching the app, you should the the following output on the controller s
 ...
 ```
 
-In this case there are two WTPs available. One of them is disconncted while the second one is connected.
+In this case there are two WTPs available, one connected and the other disconnected.
 
-<a name="lvap"/>
-
-# Light Virtual Access Point Abstraction
+# <a name="lvap"/> Light Virtual Access Point Abstraction
 
 The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network, will trigger the creation of a new LVAP. An LVAP is a per–client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
 
@@ -53,7 +49,7 @@ More specifically, every newly received probe request frame from a client at a W
 
 Similarly each WTP will host as many LVAPs as the number of wireless clients that are currently under its control. Such LVAP has a BSSID that is specific to the newly associated client. Removing a LVAP from a WTP and instantiating it on another WTP effectively results in a handover.
 
-The list of LVAPs available to the application can be accessed using the `lvaps` property. The following simple app just prints to screen the list of LVAPs in the project, i.e. the Wi-Fi client attached to network in which the app is running:
+The list of LVAPs available to the app can be accessed using the `lvaps` property. The following app prints to screen the list of LVAPs in the project:
 
 ```python
 from empower.core.app import EApp
@@ -67,18 +63,19 @@ def launch(service_id, project_id, every=2000):
     return Test(service_id=service_id, project_id=project_id, every=every)
 ```
 
-After launching the app, you should the the following output on the controller shell: 
+The app should produce the following output on the controller shell: 
 
 ```shell
 ...
-addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks [ (EtherAddress('52:31:3E:D0:3B:FC'), SSID('EmPOWER')) ] assoc_id 8 ASSOC AUTH
+addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks 
+[ (EtherAddress('52:31:3E:D0:3B:FC'), SSID('EmPOWER')) ] assoc_id 8 ASSOC AUTH
 ...
 ...
 ```
 
-In this case we are seen a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
+In this case there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
 
-Handovers can be performed by assigning a new value to the `wtp` property of an LVAP object. For example the following simple app assign all LVAPs in the network to a random WTP. Notice how, the list of available WTPs is filtered in order to consider only WTP that are in the `online`, i.e. WTPs that are actually connected and can host an LVAP.
+Handovers can be performed by assigning a new value to the `wtp` property of an LVAP object. For example, the following app assign all LVAPs in the network to a random WTP. Notice how, the list of available WTPs is filtered in order to consider only WTPs that are in the `online` state, i.e. WTPs that are actually connected and that can host an LVAP.
 
 ```python 
 import random
@@ -95,11 +92,9 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-This app is of course just meant to be an example. A proper handover app should take into consideration also parameters like channel quaility and/or WTP load.
+This app is of course just meant to be an example. A proper handover app should take into consideration also parameters like channel quaility and/or load.
 
-<a name="rb"/>
-
-# Resource Block Abstraction
+# <a name="rb"/> Resource Block Abstraction
 
 The _Resource Block_ is essentially a Wi-Fi interface at a given WTP. A Resource Block_ is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
 
@@ -119,13 +114,15 @@ def launch(service_id, project_id, every=2000):
     return TestApp(service_id=service_id, project_id=project_id, every=every)
 ```
 
-This will print the blocks supported by each WTP:
+The app should produce the following output on the controller shell: 
 
 ```shell
 {0: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr 04:F0:21:09:F9:9E channel 36 band HT20'), 1: ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr D4:CA:6D:14:C2:09 channel 6 band HT20')}
 ```
 
-A shortcut to get the list of all _Resource blocks_ available to an applications can be accessed using the following method:
+This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on channel 36 and the other tuned on channel 6.
+
+A shortcut to get the list of all _Resource blocks_ available to an app can be accessed using the `blocks()` method:
 
 ```python
 blocks = self.blocks()
@@ -153,24 +150,36 @@ self.blocks().filter_by_channel(6) \
 Blocks can also be sorted by rssi with:
 
 ```python
-self.blocks().sort_by_rssi(lvap.addr).first()
+self.blocks().filter_by_channel(6) \
+             .filter_by_band(1) \
+             .sort_by_rssi(lvap.addr) \
+             .first()
 ```
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first blocks in the list.
 
-The primitives described above can be used to implement a simple handover routine (in the EmpowerApp's loop method):
+The primitives described above can be used to implement a simple handover app:
 
 ```python
-def loop(self):
-    for lvap in self.lvaps():
-        lvap.blocks = self.blocks().sort_by_rssi(lvap.addr).first()
+from empower.core.app import EApp
+
+class MobilityManager(EApp):
+    def loop(self):
+        for lvap in self.lvaps.values():
+            print(self.blocks().sort_by_rssi(lvap.addr).first())
+            lvap.blocks = self.blocks().sort_by_rssi(lvap.addr).first()
+
+
+def launch(service_id, project_id, every=2000):
+
+    return MobilityManager(service_id=service_id,
+                           project_id=project_id,
+                           every=every)
 ```
 
-<a name="events"/>
+# <a name="events"/> Events
 
-# Events
-
-The following table lists the EmPOWER Wi-Fi events. 
+The following table lists the 5G-EmPOWER Wi-Fi events. 
 
 Primitive|Parameters|Description
 ------------ | -------------  | ------------
@@ -179,13 +188,11 @@ lvap_leave | lvap  | Callback when a LVAP leaves a tenant.
 wtp_up | wtp | Callback when a WTP comes online.
 wtp_down | wtp | Callback when a WTP goes offline.
 
-Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) Network App for some examples about how to use events.
+Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/apps/events/events.py) app for some examples about how to use events.
 
-<a name="primitives"/>
+# <a name="primitives"/> Primitives
 
-# Primitives
-
-The following table lists the EmPOWER Wi-Fi primitives. All primitives are non–blocking and, as such, they immediately return control to the calling Network App.  
+The following table lists the 5G-EmPOWER Wi-Fi primitives. All primitives are non–blocking and, as such, they immediately return control to the calling Network App.  
 
 An optional callback method can be specified for Poller/Trigger primitives. The specified callback method will be called when the primitive returns.
 
