@@ -135,30 +135,26 @@ app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status STOPPED
 Apps can have additional configuration parameters. For example, let's assume that we want to personalize the hello message. In order to do so we need to modify the app in the following way:
 
 ```python
-from empower.core.app import EmpowerApp
+from empower.core.app import EApp
 
-class HelloWorld(EmpowerApp):
-
-    def loop(self):
-        """Periodic job."""
-
-        print("Hello! %s." % self.message)
+class HelloWorld(EApp):
 
     @property
     def message(self):
-        """Return message."""
-
-        return self.__message
+        return self.params["message"]
 
     @message.setter
     def message(self, value):
-        """Set message."""
+        self.params["message"] = value
 
-        self.__message = value
+    def loop(self):
+        print("Hello! %s." % self.message)
 
-
-def launch(tenant_id, message="World", every=5000):
-    return HelloWorld(tenant_id=tenant_id, message=message, every=every)
+def launch(service_id, project_id, every=2000):
+    return HelloWorld(service_id=service_id,
+                      project_id=project_id,
+                      message="World!",
+                      every=every)
 ```
 
 Notice how we added a parameter called `message` to the app. The default value of this parameter is "World". However, we can change the message at run time by launching the app in the following way:
