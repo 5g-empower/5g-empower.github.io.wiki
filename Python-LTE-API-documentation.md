@@ -278,7 +278,7 @@ service_id | The unique UUID of the application. | True| - | UUID
 
 **Description:** Called when new measurements are available. 
 
-**Output:**
+**Output:** A python dictionary like the following:
 
 ```python
 {
@@ -291,5 +291,5 @@ service_id | The unique UUID of the application. | True| - | UUID
   'tx_bytes_per_second': [],
   'tx_packets': [5037],
   'tx_packets_per_second': []
- }
+}
 ```
