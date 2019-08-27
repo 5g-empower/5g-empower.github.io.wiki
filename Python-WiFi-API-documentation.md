@@ -258,10 +258,9 @@ Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
-Primitive|Parameters|Callbacks|Description
------------- | ------------- | ------------- | ------------
-[***LVAPBinCounter***](#LVAPBinCounter) | sta, bins, every | `counters` | Aggregate TX/RX packets/bytes in the specified bins for the specified destination address. 
-
+Primitive|Callbacks|Description
+------------ | ------------- | ------------
+[***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes.
 <a name="LVAPBinCounter"/>
 
 ## LVAPBinCounter
@@ -274,7 +273,7 @@ Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
 service_id | The unique UUID of the application. | True | - | UUID
 project_id | The project on which this app must be executed. | True | - | UUID
-sta | The LVAP to monitor. | True | - | EtherAddress
+sta | The LVAP to be monitored. | True | - | EtherAddress
 bins | The bins for the measurements (comma separated). | False | "8192" | String
 every | The control loop period (in ms). | False | 2000 | UUID
 
