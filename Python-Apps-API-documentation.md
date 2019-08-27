@@ -1,7 +1,7 @@
 # Table of Contents  
 1. [Writing a Hello, World! App](#apps)  
-2. [Starting the app](#start)
-3. [Stopping the app](#stop)
+2. [Starting the app using the CLI](#start)
+3. [Stopping the app using the CLI](#stop)
 
 <a name="apps"/>
 
@@ -24,7 +24,7 @@ def launch(service_id, project_id, every=2000):
                       every=every)
 ```
 
-The _launch_ method must return an instance of _EApp_ and must at least specify the ```service_id``` and the ```project_id``` parameters. These two parameters must be passed by name. An ```every``` parameter can also be used in order to specify how often (in ms) the ```loop``` method must be called. 
+The _launch_ method must return an instance of _EApp_ and must at least specify the ```service_id``` and the ```project_id``` parameters. These two parameters must be passed by name. A ```every``` parameter can also be used in order to specify how often (in ms) the ```loop``` method must be called. 
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: ```__init__.py``` and ```helloworld2.py```. Leave the first file empty and copy the previous script inside the second file.
 
