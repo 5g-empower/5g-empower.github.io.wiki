@@ -153,7 +153,7 @@ class HelloWorld(EApp):
 def launch(service_id, project_id, every=2000):
     return HelloWorld(service_id=service_id,
                       project_id=project_id,
-                      message="World!",
+                      message="World",
                       every=every)
 ```
 
@@ -168,9 +168,25 @@ This should produce an output like this:
 
 ```shell
 ...
-Hello! World.
-Hello! World.
-Hello! World.
+Hello! Bob.
+Hello! Bob.
+Hello! Bob.
+...
+```
+
+Apps parameters can also be modified at run time with
+
+```shell
+$ ./empower-ctl.py -n foo set-app-param 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  empower.apps.helloworld2.helloworld2 --message=Alice
+```
+This should produce an output like this:
+
+```shell
+...
+Hello! Alice.
+Hello! Alice.
+Hello! Alice.
 ...
 ```
 
