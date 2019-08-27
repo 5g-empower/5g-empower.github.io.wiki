@@ -158,24 +158,7 @@ self.blocks().filter_by_channel(6) \
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, the _first_ returns the first blocks in the list.
 
-The primitives described above can be used to implement a simple handover app:
-
-```python
-from empower.core.app import EApp
-
-class MobilityManager(EApp):
-    def loop(self):
-        for lvap in self.lvaps.values():
-            print(self.blocks().sort_by_rssi(lvap.addr).first())
-            lvap.blocks = self.blocks().sort_by_rssi(lvap.addr).first()
-
-
-def launch(service_id, project_id, every=2000):
-
-    return MobilityManager(service_id=service_id,
-                           project_id=project_id,
-                           every=every)
-```
+A basic mobility management app implemented using the primitives described above is described [here](Tutorial-Mobility-Manager-(WiFi)).
 
 # <a name="events"/> Events
 
