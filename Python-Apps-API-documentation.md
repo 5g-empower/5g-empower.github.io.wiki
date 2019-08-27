@@ -2,8 +2,8 @@
 1. [Writing a Hello, World! App](#apps)  
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
-4. [Using the app REST interface](#rest)
-5. [Adding parameter to the app](#params)
+4. [Adding parameter to the app](#params)
+5. [Using the app REST interface](#rest)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
