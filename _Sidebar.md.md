@@ -19,10 +19,6 @@
 * [Python API (WiFi)](Python-WiFi-API-documentation)
 * [Python API (LTE)](Python-LTE-API-documentation)
 
-**Tutorials**
-* [Mobility Manager (WiFi)](Tutorial-Mobility-Manager-(WiFi))
-* [Mobility Manager (LTE)](Tutorial-Mobility-Manager-(LTE))
-
 **Support**
 * [Mailing List](Mailing-List)
 
