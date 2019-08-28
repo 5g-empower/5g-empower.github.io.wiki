@@ -2,8 +2,8 @@
 1. [Overview](#overview)  
 2. [Wireless Termination Points](#wtp)
 3. [Light Virtual Access Point Abstraction](#lvap)
-3. [Handovers](#handovers)
-4. [Resource Blocks](#rbs)
+3. [Resource Blocks](#rbs)
+4. [Mobility Management](#handovers)
 5. [Events](#events)
 6. [Primitives](#primitives)
 
@@ -74,27 +74,6 @@ addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks
 
 In this case there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
 
-# <a name="handovers"/> Handovers
-
-Handovers are performed by assigning a new value to the `wtp` property of an LVAP object. The following app assigns all LVAPs in the network to a random WTP. The list of available WTPs is filtered to consider only WTPs that are in the `online` state, i.e. WTPs that are connected and that can host an LVAP.
-
-```python 
-import random
-
-from empower.core.app import EApp
-
-class TestApp(EApp):
-    def loop(self):
-        for lvap in self.lvaps.values():
-            connected = [wtp for wtp in self.wtps.values() if wtp.is_online()]
-            lvap.wtp = random.choice(connected)
-
-def launch(service_id, project_id, every=2000):
-    return TestApp(service_id=service_id, project_id=project_id, every=every)
-```
-
-Notice how a proper handover app should take into consideration also parameters like channel quality and/or load.
-
 # <a name="rbs"/> Resource Block Abstraction
 
 The resource block is essentially a Wi-Fi interface at a given WTP. A resource block is identified by three things: the WTP at which the block is available, the channel on which the block is operating, and the type of channel. At the moment there can be two types of channels: Legacy (11b/g/a), and HT20 (11n with 20 MHz channel).
@@ -123,7 +102,7 @@ The app should produce the following output on the controller shell (scroll left
 
 This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on channel 36 and the other tuned on channel 6.
 
-The `blocks()` method returns a Python set containing all the available resource blocks:
+The `blocks()` method returns a Python set containing all the available resource blocks (only resource blocks of connected WTPs are returned):
 
 ```python
 blocks = self.blocks()
@@ -154,6 +133,54 @@ self.blocks().sort_by_rssi(lvap.addr).first()
 ```
 
 The code above returns the blocks which are within range of the specified client sorted from the one with better RSSI to the worst. Finally, `first` returns the first resource block in the list.
+
+# <a name="handovers"/> Mobility Management
+
+In this section we shall illustrate how to implement a simple mobility management application. This application is required to periodically handover all the active LVAPs in the network to the WTP which has the best link quality.
+
+Handovers are performed by assigning a new value to the _blocks_ property of an LVAP object. The following app hands over all LVAPs in the network to the intrface (i.e. the resource block) with the best RSSI in the entire network. 
+
+```python 
+from empower.core.app import EApp
+
+class WiFiMobilityManager(EApp):
+
+    def loop(self):
+        for lvap in self.lvaps.values():
+            lvap.blocks = self.blocks().sort_by_rssi(lvap.addr).first()
+
+
+def launch(service_id, project_id, every=EVERY):
+    return WiFiMobilityManager(service_id=service_id,
+                               project_id=project_id,
+                               every=2000)
+```
+
+The app does so by first obtaining the list of avalable resource blocks (_blocks()_) then by sorting this list by RSSI (_sort_by_rssi()_) and finally by taking the first resource block in this list (_first()_).
+
+Handovers can also be implemented by assigning to the _wtp_ property of an LVAP object an instance of a WTP object. This operation is wrapped by the _wtp_ property setter implemented as follows:
+
+```python 
+@wtp.setter
+def wtp(self, wtp):
+    # Initialize the Resource Pool
+    pool = ResourcePool()
+
+    # Update the pool with all the available ResourseBlocks
+    for block in wtp.blocks.values():
+        pool.append(block)
+
+    # Filter blocks so we are sure to go to the same interface and band
+    blocks = pool.filter_by_channel(self.blocks[0].channel) \
+                 .filter_by_band(self.blocks[0].band) \
+                 .first()
+
+    self.blocks = blocks
+```
+
+This essentially performs a handover of the client to the resource block on another WTP which is on the same band and channel of the LVAP. 
+
+Handovers between resource blocks on different channels and/or bands are supported but must be implemented by assigning the _blocks_ property of the LVAP. 
 
 # <a name="events"/> Events
 
@@ -260,10 +287,10 @@ The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
 Primitive|Callbacks|Description
 ------------ | ------------- | ------------
-[***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes.
-<a name="LVAPBinCounter"/>
+[***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
+[***TXPBinCounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
 
-## LVAPBinCounter
+## <a name="LVAPBinCounter"/> LVAPBinCounter
 
 The LVAPBinCounter primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
 
@@ -290,6 +317,38 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'rx_packets': [11451],
  'rx_packets_per_second': [1.499811196252913],
  'sta': EtherAddress('60:F4:45:D0:3B:FC'),
+ 'tx_bytes': [1855451],
+ 'tx_bytes_per_second': [213.97306399874893],
+ 'tx_packets': [7812],
+ 'tx_packets_per_second': [0.9998741308352754]
+}
+```
+
+## <a name="TXPBinCounter"/> TXPBinCounter
+
+The TXPBinCounter primitive allows programmers to track the traffic trasnmitted to a given address to use binning in order to aggregate such information by frame length. 
+
+This primitive differs from _LVAPBinCounter_ in that it allows to track traffic transmitted to addresses that are not LVAP. For example it can be used to collect counters for broadcast and multicast addresses.
+
+### Parameters
+
+Parameter|Description|Mandatory|Default|Type
+------------ | ------------- | ------------- | ------------ | ------------
+service_id | The unique UUID of the application. | True | - | UUID
+project_id | The project on which this app must be executed. | True | - | UUID
+addr | The address to be monitored. | True | - | EtherAddress
+bins | The bins for the measurements (comma separated). | False | "8192" | String
+every | The control loop period (in ms). | False | 2000 | UUID
+
+### Callback: `counters`
+
+**Description:** Called when new measurements are available
+
+**Output:** a Python dictionary like this:
+
+```python
+{
+ 'addr': EtherAddress('60:F4:45:D0:3B:FC'),
  'tx_bytes': [1855451],
  'tx_bytes_per_second': [213.97306399874893],
  'tx_packets': [7812],
