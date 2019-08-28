@@ -292,7 +292,7 @@ Primitive|Callbacks|Description
 
 ## <a name="LVAPBinCounter"/> LVAPBinCounter
 
-The LVAPBinCounter primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
+The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
 
 ### Parameters
 
@@ -311,8 +311,7 @@ every | The control loop period (in ms). | False | 2000 | UUID
 **Output:** a Python dictionary like this:
 
 ```python
-{
- 'rx_bytes': [2273528],
+{'rx_bytes': [2273528],
  'rx_bytes_per_second': [195.47539257829635],
  'rx_packets': [11451],
  'rx_packets_per_second': [1.499811196252913],
@@ -320,13 +319,12 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_bytes': [1855451],
  'tx_bytes_per_second': [213.97306399874893],
  'tx_packets': [7812],
- 'tx_packets_per_second': [0.9998741308352754]
-}
+ 'tx_packets_per_second': [0.9998741308352754]}
 ```
 
 ## <a name="TXPBinCounter"/> TXPBinCounter
 
-The TXPBinCounter primitive allows programmers to track the traffic trasnmitted to a given address to use binning in order to aggregate such information by frame length. 
+The `TXPBinCounter` primitive allows programmers to track the traffic trasnmitted to a given address to use binning in order to aggregate such information by frame length. 
 
 This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example it can be used to collect counters for broadcast and multicast addresses.
 
@@ -347,11 +345,57 @@ every | The control loop period (in ms). | False | 2000 | UUID
 **Output:** a Python dictionary like this:
 
 ```python
-{
- 'addr': EtherAddress('60:F4:45:D0:3B:FC'),
+{'addr': EtherAddress('01-00-5E-00-00-C8'),
  'tx_bytes': [1855451],
  'tx_bytes_per_second': [213.97306399874893],
  'tx_packets': [7812],
- 'tx_packets_per_second': [0.9998741308352754]
-}
+ 'tx_packets_per_second': [0.9998741308352754]}
+```
+
+## <a name="RCStats"/> RCStats
+
+The `RCStats primitive` allows programmers to track the rate control statistics of a given LVAP.
+
+### Parameters
+
+Parameter|Description|Mandatory|Default|Type
+------------ | ------------- | ------------- | ------------ | ------------
+service_id | The unique UUID of the application. | True | - | UUID
+project_id | The project on which this app must be executed. | True | - | UUID
+sta | The LVAP to be monitored. | True | - | EtherAddress
+every | The control loop period (in ms). | False | 2000 | UUID
+
+### Callback: `rates`
+
+**Description:** Called when new measurements are available. Contains all the rate control table.
+
+**Output:** a Python dictionary like this:
+
+```python
+{0: {'cur_prob': 0.0, 'prob': 28.2},
+ 1: {'cur_prob': 0.0, 'prob': 18.75},
+ 2: {'cur_prob': 0.0, 'prob': 14.061111111111112},
+ 3: {'cur_prob': 0.0, 'prob': 0.0},
+ 4: {'cur_prob': 0.0, 'prob': 9.655555555555555},
+ 5: {'cur_prob': 0.0, 'prob': 0.0},
+ 6: {'cur_prob': 0.0, 'prob': 21.31111111111111},
+ 7: {'cur_prob': 100.0, 'prob': 41.63333333333333},
+ 8: {'cur_prob': 100.0, 'prob': 35.544444444444444},
+ 9: {'cur_prob': 0.0, 'prob': 17.394444444444446},
+ 10: {'cur_prob': 0.0, 'prob': 9.183333333333334},
+ 11: {'cur_prob': 100.0, 'prob': 43.75},
+ 12: {'cur_prob': 0.0, 'prob': 4.394444444444445},
+ 13: {'cur_prob': 0.0, 'prob': 5.8},
+ 14: {'cur_prob': 100.0, 'prob': 36.611111111111114},
+ 15: {'cur_prob': 100.0, 'prob': 64.94444444444444}}
+```
+
+### Callback: `best_prob`
+
+**Description:** Called when new measurements are available. Contains only the MCS with the best delivery probability.
+
+**Output:** the MCS with the best delivery probability:
+
+```python
+15
 ```
