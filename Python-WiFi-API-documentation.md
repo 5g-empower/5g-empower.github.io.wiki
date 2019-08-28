@@ -72,7 +72,7 @@ addr 60:F4:45:D0:3B:FC bssid 52:31:3E:D0:3B:FC ssid EmPOWER networks
 ...
 ```
 
-In this case there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
+In this case, there is a single Wi-Fi client with MAC address `60:F4:45:D0:3B:FC` attached to the LVAP `52:31:3E:D0:3B:FC` and associated to the SSID `EmPOWER`.
 
 # <a name="rbs"/> Resource Block Abstraction
 
@@ -136,9 +136,9 @@ The code above returns the blocks which are within range of the specified client
 
 # <a name="handovers"/> Mobility Management
 
-In this section we shall illustrate how to implement a simple mobility management application. This application is required to periodically handover all the active LVAPs in the network to the WTP which has the best link quality.
+In this section, we shall illustrate how to implement a simple mobility management application. This application is required to periodically handover all the active LVAPs in the network to the WTP which has the best link quality.
 
-Handovers are performed by assigning a new value to the `blocks` property of an LVAP object. The following app hands over all LVAPs in the network to the intrface (i.e. the resource block) with the best RSSI in the entire network. 
+Handovers are performed by assigning a new value to the `blocks` property of an LVAP object. The following app hands over all LVAPs in the network to the interface (i.e. the resource block) with the best RSSI in the entire network. 
 
 ```python 
 from empower.core.app import EApp
@@ -156,7 +156,7 @@ def launch(service_id, project_id, every=EVERY):
                                every=2000)
 ```
 
-The app does so by first obtaining the list of avalable resource blocks (`blocks()`) then by sorting this list by RSSI (`sort_by_rssi()`) and finally by taking the first resource block in this list (`first()`).
+The app does so by first obtaining the list of available resource blocks (`blocks()`) then by sorting this list by RSSI (`sort_by_rssi()`) and finally by taking the first resource block in this list (`first()`).
 
 Handovers can also be implemented by assigning to the `wtp` property of an LVAP object an instance of a WTP object. This operation is wrapped by the `wtp` property setter implemented as follows:
 
@@ -293,7 +293,7 @@ Primitive|Callbacks|Description
 
 ## <a name="LVAPBinCounter"/> LVAPBinCounter
 
-The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning in order to aggregate such information by frame length (useful in wireless networks due to the fact that short packets incur higher transmission overheads).
+The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
 ### Parameters
 
@@ -325,9 +325,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
 
 ## <a name="TXPBinCounter"/> TXPBinCounter
 
-The `TXPBinCounter` primitive allows programmers to track the traffic trasnmitted to a given address to use binning in order to aggregate such information by frame length. 
+The `TXPBinCounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
-This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example it can be used to collect counters for broadcast and multicast addresses.
+This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example, it can be used to collect counters for broadcast and multicast addresses.
 
 ### Parameters
 
