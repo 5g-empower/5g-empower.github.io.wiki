@@ -289,6 +289,7 @@ Primitive|Callbacks|Description
 ------------ | ------------- | ------------
 [***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
 [***TXPBinCounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
+[***RCStats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
 
 ## <a name="LVAPBinCounter"/> LVAPBinCounter
 
