@@ -138,7 +138,7 @@ The code above returns the blocks which are within range of the specified client
 
 In this section we shall illustrate how to implement a simple mobility management application. This application is required to periodically handover all the active LVAPs in the network to the WTP which has the best link quality.
 
-Handovers are performed by assigning a new value to the _blocks_ property of an LVAP object. The following app hands over all LVAPs in the network to the intrface (i.e. the resource block) with the best RSSI in the entire network. 
+Handovers are performed by assigning a new value to the `blocks` property of an LVAP object. The following app hands over all LVAPs in the network to the intrface (i.e. the resource block) with the best RSSI in the entire network. 
 
 ```python 
 from empower.core.app import EApp
@@ -156,9 +156,9 @@ def launch(service_id, project_id, every=EVERY):
                                every=2000)
 ```
 
-The app does so by first obtaining the list of avalable resource blocks (_blocks()_) then by sorting this list by RSSI (_sort_by_rssi()_) and finally by taking the first resource block in this list (_first()_).
+The app does so by first obtaining the list of avalable resource blocks (`blocks()`) then by sorting this list by RSSI (`sort_by_rssi()`) and finally by taking the first resource block in this list (`first()`).
 
-Handovers can also be implemented by assigning to the _wtp_ property of an LVAP object an instance of a WTP object. This operation is wrapped by the _wtp_ property setter implemented as follows:
+Handovers can also be implemented by assigning to the `wtp` property of an LVAP object an instance of a WTP object. This operation is wrapped by the `wtp` property setter implemented as follows:
 
 ```python 
 @wtp.setter
@@ -180,7 +180,7 @@ def wtp(self, wtp):
 
 This essentially performs a handover of the client to the resource block on another WTP which is on the same band and channel of the LVAP. 
 
-Handovers between resource blocks on different channels and/or bands are supported but must be implemented by assigning the _blocks_ property of the LVAP. 
+Handovers between resource blocks on different channels and/or bands are supported but must be implemented by assigning the `blocks` property of the LVAP. 
 
 # <a name="events"/> Events
 
@@ -328,7 +328,7 @@ every | The control loop period (in ms). | False | 2000 | UUID
 
 The TXPBinCounter primitive allows programmers to track the traffic trasnmitted to a given address to use binning in order to aggregate such information by frame length. 
 
-This primitive differs from _LVAPBinCounter_ in that it allows to track traffic transmitted to addresses that are not LVAP. For example it can be used to collect counters for broadcast and multicast addresses.
+This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example it can be used to collect counters for broadcast and multicast addresses.
 
 ### Parameters
 
