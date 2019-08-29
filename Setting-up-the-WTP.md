@@ -57,7 +57,7 @@ Then create a symbolic link to the firmware configuration you want to use:
 ln -s ../empower-config/empower-files-alix2d/ files
 ```
 
-In this case, we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
+In this case we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
 
 Run the configuration application:
 
@@ -78,7 +78,7 @@ make -j 3
 Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of the PCEngines Alix platform, the image will be:
 
 ```bash
-bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img
+$TOPDIR/bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img
 ```
 
 The method of loading the image on the wireless router (flashing) changes according to the brand/model of the wireless router. You can find the flashing instruction for all the supported models [here](https://wiki.openwrt.org/toh/start).
@@ -86,7 +86,7 @@ The method of loading the image on the wireless router (flashing) changes accord
 In the case of the PCEngines Alix board you need to insert the Compact Flash card in a compact flash reader attached to your laptop and then run:
 
 ```bash
-dd if=./bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img of=/dev/sdb
+dd if=$TOPDIR/bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img of=/dev/sdb
 ```
 
 Note this assumes that the compact flash device is "/dev/sdb".
@@ -99,6 +99,6 @@ No special configuration is needed on the WTP. If everything was configured prop
 
 However, if you need to log into the WTP you may need to make a few changes to the firewall configuration to open port 22 on the WAN interface (the Ethernet port next to the power plug).
 
-If you attach a laptop to the second ethernet port you will receive automatically an IP address. Open a browser and point it to `http://192.168.250.1`.
+If you attach a laptop to the second ethernet port you will receive automatically an ip address. Open a browser and point it to `http://192.168.250.1`.
 
-After you log in, you can refer to the official OpenWRT wiki for information about how to open the SSH port on the WAN interface. Anyway, the web interface is pretty intuitive so it should be a big deal to navigate the various menu to find the firewall configuration tab.
+After you login you can refer to the official OpenWRT wiki for information about how to open the SSH port on the WAN interface. Anyway the web interface is pretty intuitive so it should be a big deal to navigate the various menu to find the firewall configuration tab.
