@@ -11,7 +11,7 @@
 
 One or more WiFi Access Points capable of running OpenWRT 19.07 with at least one Atheros-based Wireless NIC supported by the ath9k driver.
 
-One PC running a recent Linux distribution will be need to actually build the firmware. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to build the firmware.
+One PC running a recent Linux distribution will is needed to build the firmware. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to build the firmware.
 
 The reference operating system for this guide is Ubuntu 18.04.
 
@@ -45,15 +45,15 @@ cd empower-openwrt
 ./scripts/feeds install -a  
 ```
 
-5G-EmPOWER WTPs need to be connected to the Controller for all their operations. Therefore it is recommended to reserve an IP address for the Controller on the DHCP server. You can refer to the documentation of your router in order to learn how to reserve static IP addresses.
+5G-EmPOWER WTPs need to be connected to the Controller for all their operations. Therefore it is recommended to reserve an IP address for the Controller on the DHCP server. You can refer to the documentation of your router to learn how to reserve static IP addresses.
 
-In order to avoid having to configure manually all access points, you can automatically create an image with the configuration that suits your needs (note, the following configuration is for a PCEngines ALIX 2D board equipped with a single Wireless NIC). In order to do so, create a directory named "files":
+To avoid having to configure manually all access points, you can automatically create an image with the configuration that suits your needs (note, the following configuration is for a PCEngines ALIX 2D board equipped with a single Wireless NIC). To do so, create a directory named "files":
 
 ```
 mkdir files
 ```
 
-The OpenWRT buildroot will copy all the contents of the "files" directory to the files image.
+The OpenWRT buildroot will copy all the contents of the "files" directory to the final image.
 
 Create a "etc/config" directory:  
 
@@ -67,7 +67,7 @@ Then create the 5G-EmPOWER configuration file:
 touch files/etc/config/empower
 ```
 
-Open the file with your preferred text editor and copy the following text (make sure to replace 127.0.0.1 with the ip address at which the empower-runtime is reachable.)
+Open the file with your preferred text editor and copy the following text (make sure to replace 127.0.0.1 with the IP address at which the empower-runtime is reachable.)
 
 ``` 
  config empower general  
@@ -129,7 +129,7 @@ config wifi-iface empower0
         option ifname   moni0
 ```
 
-Otherwise if you want to use 11n mode you can use the following configuration:
+Otherwise, if you want to use 11n mode you can use the following configuration:
 
 ``` 
 config wifi-device  radio0
@@ -154,7 +154,7 @@ make menuconfig
 
 From the menu select the Target System (e.g. x86) and the Subtarget (e.g. AMD Geode based systems). Then select "Network -> empower-lvap-yagent" and "Network -> openvswitch". You may also want to compile the LuCI web interface by selecting "LuCI -> Collections -> luci".
 
-Save the configuration and exit, then start the compilation. If you have a multi core machine you can increase the compilation speed by increasing the number of parallel builds with the "-j" option.  
+Save the configuration and exit, then start the compilation. If you have a multi-core machine you can increase the compilation speed by increasing the number of parallels builds with the "-j" option.  
 
 ```
 make -j 3
@@ -164,7 +164,7 @@ make -j 3
 
 ## Flashing the image
 
-Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of PCEngines Alix platform, the image will be:  
+Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of the PCEngines Alix platform, the image will be:  
 
 ```
 bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img
@@ -188,7 +188,7 @@ Insert the compact flash card in your router and power it up.
 
 No special configuration is needed on the WTP. If everything was configured properly in the previous steps and if the WTP has IP connectivity to the controller everything should work out-of-the-box.
 
-However, if you need to log into the WTP you may need to make a few changes to the firewall configuration in order to open port 22 on the WAN interface (the Ethernet port next to the power plug).
+However, if you need to log into the WTP you may need to make a few changes to the firewall configuration to open port 22 on the WAN interface (the Ethernet port next to the power plug).
 
 If you attach a laptop to the second ethernet port you will receive automatically an ip address. Open a browser and point it to `http://192.168.250.1`.
 
