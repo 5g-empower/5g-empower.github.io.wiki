@@ -2,7 +2,7 @@
 1. [Writing a Hello, World! App](#apps)  
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
-4. [Adding parameter to the app](#params)
+4. [Adding parameters to the app](#params)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
@@ -129,7 +129,7 @@ If everything went fine you should see the following output:
 app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status STOPPED
 ```
 
-## <a name="params"/> App parameters
+## <a name="params"/> Adding parameters to the app
 
 Apps can have additional configuration parameters. For example, let's assume that we want to personalize the hello message. In order to do so we need to modify the app in the following way:
 
