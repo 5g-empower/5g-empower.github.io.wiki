@@ -15,6 +15,7 @@
 
 **Slicing**
 * [Wi-Fi Slicing](Wi-Fi-Slicing)
+* [LTE Slicing](LTE-Slicing)
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
