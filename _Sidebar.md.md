@@ -13,6 +13,9 @@
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
 * [Pre-built Docker Containers](Pre-built-Docker-Containers)
 
+**Slicing**
+* [Wi-Fi Slicing](Slicing-WiFi)
+
 **Developers**
 * [REST API documentation](REST-API-documentation)
 * [Python Apps API](Python-Apps-API-documentation)
