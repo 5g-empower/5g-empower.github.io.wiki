@@ -14,7 +14,7 @@
 * [Pre-built Docker Containers](Pre-built-Docker-Containers)
 
 **Slicing**
-* [Wi-Fi Slicing](Slicing-WiFi)
+* [Wi-Fi Slicing](Wi-Fi-Slicing)
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
