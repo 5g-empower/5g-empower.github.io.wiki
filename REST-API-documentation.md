@@ -5,20 +5,17 @@ The base URL for the EmPOWER REST API is the following:
 
     http{s}://{username}:{password}@{hostname}:{port}/api/v1/{resource}
 
-Of course you need to replace hostname and port with the hostname/port
+Of course, you need to replace hostname and port with the hostname/port
 combination for your controller.
 
 The current (and only) version of the API is v1.
 
-5G-EmPOWER uses HTTP basic authentication in order to control and limit access
-to RESTful resource.
+5G-EmPOWER uses HTTP basic authentication control access to RESTful resource.
 
 Notice that there are two kinds of accounts:
 
  * user accounts, which have complete CRUD access only to all the URLs that
- beging with /api/v1/projects/{project_id}, where 'project_id' is the id of a
- Project that belongs to the user making the request specified in the HTTP
- basic authentication.
+ begins with /api/v1/projects/{project_id}.
 
  * root account, which has complete CRUD access to all URLs. All the URLs that
  DO NOT start with /api/v1/projects/{project_id} require a root account to
@@ -397,24 +394,6 @@ Process logout request.
 
 # <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
 
-Access the applications catalog.
-
-### URLs
-
-    /api/v1/projects/([a-zA-Z0-9-]*)/catalog/?
-
-
-### GET
-
-List of available applications
-
-Example URLs:
-
-     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
-
-
-# <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
-
 Access the workers catalog.
 
 ### URLs
@@ -441,6 +420,24 @@ Example URLs:
             }
         }
     ]
+
+
+# <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
+
+Access the applications catalog.
+
+### URLs
+
+    /api/v1/projects/([a-zA-Z0-9-]*)/catalog/?
+
+
+### GET
+
+List of available applications
+
+Example URLs:
+
+     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
 
 
 # <a name='EnvHandler'></a>EnvHandler ([Top](#handlers))
