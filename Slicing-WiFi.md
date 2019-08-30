@@ -1,4 +1,8 @@
-# Introduction
+# Table of Contents
+1. [Introduction](#introduction)
+2. [Hypervisor](#hypervisor)
+
+## <a name="introduction"/> Introduction
 
 5G-EmPOWER WTPs build upon a programmable hypervisor. The hypervisor controls the lifecycle of the slices and is responsible for their creation, monitoring, and management.
 
@@ -10,7 +14,7 @@ Network slices are instantiated by the 5G-EmPOWER controller. Frames reaching th
 
 The null Slice ID is known as _default slice_ and is always available at all WTPs. Traffic with an unknown DSCP value and broadcast/multicast traffic is dispatched to the `default slice`.
 
-# Slice Scheduling
+## <a name="hypervisor"/> Hypervisor
 
 Slices are characterized by a set of parameters that determine the treatment given to the traffic in each slice. Such parameters include:
 
@@ -26,8 +30,8 @@ The hypervisor leverages the rate selection statistics of the APs to estimate th
 
 More details about the ADWRR scheduler can be found here
 
-     R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet Scheduling 
-     Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
+     R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet 
+     Scheduling Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
 
 
 
