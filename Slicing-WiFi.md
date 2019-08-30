@@ -1,6 +1,9 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Hypervisor](#hypervisor)
+3. [Creating a new slice using the CLI](#create)
+4. [Modifying a slice using the CLI](#modify)
+5. [Removing a slice using the CLI](#delete)
 
 ## <a name="introduction"/> Introduction
 
@@ -33,6 +36,10 @@ More details about the ADWRR scheduler can be found here
      R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet 
      Scheduling Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
 
+## <a name="create"/> Creating a new slice using the CLI
 
+## <a name="modify"/> Modifying a slice using the CLI
+
+## <a name="delete"/> Removing a slice using the CLI
 
 
