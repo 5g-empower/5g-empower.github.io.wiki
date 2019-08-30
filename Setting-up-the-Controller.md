@@ -28,19 +28,19 @@ sudo pip3 install tornado construct
 
 ## <a name="runningcontroller"/> Running the Controller
 
-Check out the 5G-EmPOWER Controller repository:
+Clone the 5G-EmPOWER Runtime repository:
 
 ```
 git clone https://github.com/5g-empower/empower-runtime.git
 ```
 
-The 5G-EmPOWER controller must be executed from a central server that can be reached from all WTPs and VBSes.
-
-By default, the controller looks for it configuration files in `/etc/empower/`. The repository you just cloned already contains a basic configuration file, you just need to create a symbolic link to the `conf` in `etc`:
+This will create a directory named `empower-runtime` which from now on will be referred to as `$TOPDIR`. By default, the controller looks for its configuration files in `/etc/empower/`. The repository you just cloned already contains some basic configuration files, you just need to create a symbolic link to the `conf` directory in `etc`:
 
 ```bash
-sudo ln -sf ./empower-runtime/conf/ /etc/empower
+sudo ln -sf $TOPDIR/conf/ /etc/empower
 ```
+
+Make sure to replace $TOPDIR with the **full path** to the directory where you cloned the 5G-EmPOWER runtime.
 
 Change to the controller directory:
 
