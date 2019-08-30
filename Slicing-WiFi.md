@@ -26,7 +26,8 @@ The hypervisor leverages the rate selection statistics of the APs to estimate th
 
 More details about the ADWRR scheduler can be found here
 
-     R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet Scheduling Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
+     R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet Scheduling 
+     Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
 
 
 
