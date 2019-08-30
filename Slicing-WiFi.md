@@ -11,6 +11,8 @@
 
 The high-level architecture of the hypervisor is shown in the figure below. Each AP can support a variable number of slices. Conversely, each slice can handle several Wi-Fi clients.
 
+![5G-EmPOWER Wi-Fi Hypervisor](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/WiFiSlicing.png)
+
 Each slice is identified by the tuple (SSID, Slice ID). The SSID is the name of the Wi-Fi network, while the Slice ID is an identifier used to distinguish between different traffic types. For reasons of backward compatibility, we use the IP DSCP field as Slice ID.
 
 Network slices are instantiated by the 5G-EmPOWER controller. Frames reaching the WTP is classified according to its L2 destination (which identifies the SSID) address and the IP DSCP field (which maps to the Slice ID).
