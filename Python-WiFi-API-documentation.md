@@ -222,27 +222,29 @@ All primitives are non–blocking and, as such, they immediately return control 
 
 Most primitives are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
-The following app starts the LVAPBinCounter primitive every time a new LVAP joins the network:
+The following app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
 
 ```python
-import uuid
+import pprint
 
 from empower.core.app import EApp
-from empower.primitives.lvapbincounter.lvapbincounter import LVAPBinCounter
+from empower.core.app import EVERY
 
 
-class Primitives(EApp):
+class TutorialPrimitives(EApp):
 
-    def __init__(self, service_id, project_id, message, every):
+    def __init__(self, service_id, project_id, every=EVERY):
 
         super().__init__(service_id=service_id,
                          project_id=project_id,
                          every=every)
 
-        self.cnts = {}
+        self.counters = {}
 
-    def counter_callback(self, counters):
+    def counters_callback(self, counters):
 
+
+        pprint.pprint(counters)
         accum = []
 
         accum.append("sta %s " % counters['sta'])
@@ -256,30 +258,26 @@ class Primitives(EApp):
 
     def lvap_join(self, lvap):
 
-        self.cnts[lvap.addr] = \
-            LVAPBinCounter(service_id=uuid.uuid4(), project_id=self.project_id,
-                           sta=lvap.addr, every=2000)
+        name = "empower.primitives.lvapbincounter.lvapbincounter"
+        params = {"sta": lvap.addr}
 
-        self.cnts[lvap.addr].start(False)
+        app = self.context.get_service(name, params)
+        app.add_callback("counters", self.counters_callback)
 
-        self.cnts[lvap.addr].add_callback("counters", self.counter_callback)
-
-    def lvap_leave(self, lvap):
-
-        if lvap.addr not in self.cnts:
-            return
-
-        self.cnts[lvap.addr].stop(False)
-        del self.cnts[lvap.addr]
+        self.counters[lvap.addr] = app
 
 
-def launch(service_id, project_id, every=2000):
-    return Primitives(service_id=service_id, project_id=project_id, every=every)
+def launch(service_id, project_id, every=EVERY):
+   return TutorialPrimitives(service_id=service_id,
+                              project_id=project_id,
+                              every=every)
 ```
 
-The `LVAPBinCounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available.
+Primitives are loaded using the `get_service()` method. This accepts two parameters: the name of the primitive and a dictionary containing all the parameters to be passed to the primitive. In this example we are passing to the primitive the address of the station that just joined the network.
 
-Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
+The `get_service()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+
+The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
 
 Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
 
