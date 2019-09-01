@@ -2,6 +2,7 @@
 1. [Basics](#basics)
 2. [Commands](#commands)
 3. [List Devices](#devices)
+4. [List Projects](#projects)
 
 ## <a name="basics"/> Basics
 
@@ -86,7 +87,7 @@ optional arguments:
 
 ## <a name="devices"/> List Devices
 
-You can list the devices currently registered in the controller you can use the command `list-wtps`:
+You can list the currently registered devices with `list-wtps` command:
 
 ```bash
 $ ./empower-ctl.py -n list-wtps
@@ -103,4 +104,22 @@ addr 00:0D:B9:2F:56:48 desc "PC Engines ALIX 2D"
 addr 60:E3:27:B8:35:A5 desc "Netgear WNDR 4300"
 addr C0:A0:BB:ED:84:81 desc "D-Link DIR505"
 addr C0:A0:BB:ED:86:77 desc "D-Link DIR505"
+```
+
+## <a name="projects"/> List Projects
+
+You can list the currently defined projects with `list-projects` command:
+
+```bash
+$ ./empower-ctl.py -n list-projects
+project_id 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+  desc: 5G-EmPOWER Wi-Fi Network
+  wi-fi properties
+    ssid: EmPOWER
+    bssid Type: unique
+project_id 52313ecb-9d00-4b7d-b873-b55d3d9ada36
+  desc: 5G-EmPOWER Wi-Fi Network (Shared)
+  wi-fi properties
+    ssid: SharedEmPOWER
+    bssid Type: shared
 ```
