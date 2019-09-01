@@ -35,10 +35,9 @@ The hypervisor leverages the rate selection statistics of the APs to estimate th
 
 More details about the ADWRR scheduler can be found here
 
-    Estefanıa Coronado, Roberto Riggio, Jose Villalon, and Antonio 
-    Garrido, "Lasagna: Programming Abstractions for End–to–End Slicing 
-    in Software-Defined WLANs" (PDF), in Proc. of IEEE WoWMoM 2018, 
-    Chania, Greece.
+    Estefanıa Coronado, Roberto Riggio, Jose Villalon, and Antonio Garrido, 
+    "Lasagna: Programming Abstractions for End–to–End Slicing in Software-Defined WLANs", 
+    in Proc. of IEEE WoWMoM 2018, Chania, Greece.
 
 ## <a name="create"/> Creating a new slice using the CLI
 
