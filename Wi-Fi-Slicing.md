@@ -17,7 +17,7 @@ Each slice is identified by the tuple (SSID, Slice ID). The SSID is the name of 
 
 Network slices are instantiated by the 5G-EmPOWER controller. Frames reaching the WTP is classified according to its L2 destination (which identifies the SSID) address and the IP DSCP field (which maps to the Slice ID).
 
-The null Slice ID is known as _default slice_ and is always available at all WTPs. Traffic with an unknown DSCP value and broadcast/multicast traffic is dispatched to the `default slice`.
+The Slice ID 0 (zero) is known as _default slice_ and is always available at all WTPs. Traffic with an unknown DSCP value and broadcast/multicast traffic is dispatched to the `default slice`.
 
 ## <a name="hypervisor"/> Hypervisor
 
@@ -41,13 +41,13 @@ More details about the ADWRR scheduler can be found here
 
 ## <a name="list"/> Listing slices using the CLI
 
-The list of the currently defined slices can be obtained with the following command (make sure to replace the project id with the one in your deployment):
+The list of the currently defined slices can be obtained with:
 
 ```bash
 ./empower-ctl.py list-wifi-slices 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
-This should produce an output similar to the following:
+The first parameter is the project id. This will produce an output similar to the following:
 
 ```bash
 project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
@@ -65,7 +65,7 @@ A new slice can be created with the following command:
 ./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80
 ```
 
-In this case, the second parameter is the slice id (an integer between 1 and 255). This should produce an output similar to the following:
+The first parameter is the project id while the second parameter is the slice id (an integer between 1 and 255). This will produce an output similar to the following:
 
 ```bash
 project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
@@ -75,13 +75,15 @@ Slice ID: 80
     sta_scheduler: 0
 ```
 
-If the slice does not exist, then it will be created, otherwise, the slice parameters will be updated:
+You can use the same command to update the parameters of the slice:
+
 
 ```bash
-./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 --quantum=5000
+./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 \
+  --quantum=5000
 ```
 
-This will produce:
+This will produce an output similar to the following:
 
 ```bash
 project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
@@ -99,7 +101,7 @@ You can delete a slice with the following command:
 ./empower-ctl.py delete-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 
 ```
 
-Which will produce the following output:
+Notice that default slice cannot be removed. This will produce an output similar to the following:
 
 ```bash
 slice id 80 status DELETED
