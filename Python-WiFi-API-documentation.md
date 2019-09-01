@@ -289,9 +289,9 @@ Primitive|Callbacks|Description
 [***txpbincounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
 [***wifircstats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
 
-## <a name="LVAPBinCounter"/> lvapbincounter
+## <a name="LVAPBinCounter"/> Primitive: lvapbincounter
 
-The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
+The `lvapbincounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
 ### Parameters
 
@@ -321,9 +321,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="TXPBinCounter"/> txpbincounter
+## <a name="TXPBinCounter"/> Primitive: txpbincounter
 
-The `TXPBinCounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
+The `txpbincounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
 This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example, it can be used to collect counters for broadcast and multicast addresses.
 
@@ -351,9 +351,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="RCStats"/> wifircstats
+## <a name="RCStats"/> Primitive: wifircstats
 
-The `RCStats primitive` allows programmers to track the rate control statistics of a given LVAP.
+The `wifircstats` primitive allows programmers to track the rate control statistics of a given LVAP.
 
 ### Parameters
 
