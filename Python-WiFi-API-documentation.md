@@ -257,11 +257,9 @@ class TutorialPrimitives(EApp):
         self.log.info("New counters: %s", "".join(accum))
 
     def lvap_join(self, lvap):
+        """Called when an LVAP joins."""
 
-        name = "empower.primitives.lvapbincounter.lvapbincounter"
-        params = {"sta": lvap.addr}
-
-        app = self.context.get_service(name, params)
+        app = self.primitive("lvapbincounter", sta=lvap.addr)
         app.add_callback("counters", self.counters_callback)
 
         self.counters[lvap.addr] = app
@@ -273,9 +271,9 @@ def launch(service_id, project_id, every=EVERY):
                               every=every)
 ```
 
-Primitives are loaded using the `get_service()` method. This accepts two parameters: the name of the primitive and a dictionary containing all the parameters to be passed to the primitive. In this example we are passing to the primitive the address of the station that just joined the network.
+Primitives are loaded using the `primitives()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing to the primitive the address of the station that just joined the network.
 
-The `get_service()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
 
 The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
 
