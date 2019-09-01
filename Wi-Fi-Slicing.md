@@ -35,8 +35,10 @@ The hypervisor leverages the rate selection statistics of the APs to estimate th
 
 More details about the ADWRR scheduler can be found here
 
-     R. Riggio, D. Miorandi, and I. Chlamtac, “Airtime Deficit Round Robin Packet 
-     Scheduling Algorithm,” in Proc. IEEE MASS, Atlanta, Georgia, 2008.
+    Estefanıa Coronado, Roberto Riggio, Jose Villalon, and Antonio 
+    Garrido, "Lasagna: Programming Abstractions for End–to–End Slicing 
+    in Software-Defined WLANs" (PDF), in Proc. of IEEE WoWMoM 2018, 
+    Chania, Greece.
 
 ## <a name="create"/> Creating a new slice using the CLI
 
