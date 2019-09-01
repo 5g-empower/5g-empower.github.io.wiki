@@ -3,8 +3,7 @@
 2. [Hypervisor](#hypervisor)
 3. [Listing slices using the CLI](#list)
 4. [Creating a new slice using the CLI](#create)
-5. [Modifying a slice using the CLI](#modify)
-6. [Removing a slice using the CLI](#delete)
+5. [Removing a slice using the CLI](#delete)
 
 ## <a name="introduction"/> Introduction
 
