@@ -1,6 +1,7 @@
 # Table of Contents
 1. [Basics](#basics)
-2. [Listing devices](#devices)
+2. [Commands](#commands)
+3. [List Devices](#devices)
 
 ## <a name="basics"/> Basics
 
@@ -57,12 +58,38 @@ $ ./empower-ctl.py  --host=127.0.0.1 --port=8888
 
 By default, the CLI tries to execute the commands as `root` prompting the user for the password. You can specify another user using the `--user`. You can also prevent the CLI to prompt for the password using the `--no-passwd` options. This last option can be used if you know that the command will not require write rights.
  
-## <a name="devices"/> Listing devices
+## <a name="commands"/> Commands
 
-You can list the devices currently registered in the controller with the following command:
+Each of the various commands supported by the CLI has its help. For example, the `list-wtps` does not have any additional parameter:
 
 ```bash
-Robertos-MBP:empower-runtime rriggio$ ./empower-ctl.py -n list-wtps
+$ ./empower-ctl.py help list-wtps
+usage: empower-ctl.py list-wtps
+
+List WTPs.
+
+optional arguments:
+  -h, --help  show this help message and exit
+``` 
+
+Conversely, the `list-apps` command requires the user to specify the project id:
+
+```bash
+$ ./empower-ctl.py help list-apps
+usage: empower-ctl.py list-apps <project_id>
+
+List active apps.
+
+optional arguments:
+  -h, --help  show this help message and exit
+``` 
+
+## <a name="devices"/> List Devices
+
+You can list the devices currently registered in the controller you can use the command `list-wtps`:
+
+```bash
+$ ./empower-ctl.py -n list-wtps
 addr 00:0D:B9:2F:56:64 desc "PC Engines ALIX 2D"
 addr 00:0D:B9:2F:56:58 desc "PC Engines ALIX 2D"
 addr 00:0D:B9:2F:56:5C desc "PC Engines ALIX 2D"
@@ -70,10 +97,10 @@ addr 00:0D:B9:2F:56:B4 desc "PC Engines ALIX 2D"
 addr 00:0D:B9:2F:55:CC desc "PC Engines ALIX 2D"
 addr 00:0D:B9:2F:63:78 desc "PC Engines ALIX 2D"
 addr 00:0D:B9:30:3E:04 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:30:3E:18 desc "PC Engines ALIX 2D" seq 102706 ip 1 ifaces {(36, HT20), (6, HT20)}
+addr 00:0D:B9:30:3E:18 desc "PC Engines ALIX 2D" seq 106658 ip 1 ifaces {(36, HT20), (6, HT20)}
 addr 00:0D:B9:2F:56:BC desc "PC Engines ALIX 2D"
 addr 00:0D:B9:2F:56:48 desc "PC Engines ALIX 2D"
 addr 60:E3:27:B8:35:A5 desc "Netgear WNDR 4300"
 addr C0:A0:BB:ED:84:81 desc "D-Link DIR505"
 addr C0:A0:BB:ED:86:77 desc "D-Link DIR505"
-``` 
+```
