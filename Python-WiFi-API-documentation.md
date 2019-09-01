@@ -285,11 +285,11 @@ The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
 Primitive|Callbacks|Description
 ------------ | ------------- | ------------
-[***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
-[***TXPBinCounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
-[***RCStats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
+[***lvapbincounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
+[***txpbincounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
+[***wifircstats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
 
-## <a name="LVAPBinCounter"/> LVAPBinCounter
+## <a name="LVAPBinCounter"/> lvapbincounter
 
 The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
@@ -321,7 +321,7 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="TXPBinCounter"/> TXPBinCounter
+## <a name="TXPBinCounter"/> txpbincounter
 
 The `TXPBinCounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
@@ -351,7 +351,7 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="RCStats"/> RCStats
+## <a name="RCStats"/> wifircstats
 
 The `RCStats primitive` allows programmers to track the rate control statistics of a given LVAP.
 
