@@ -222,27 +222,29 @@ All primitives are non–blocking and, as such, they immediately return control 
 
 Most primitives are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
-The following app starts the LVAPBinCounter primitive every time a new LVAP joins the network:
+The following app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
 
 ```python
-import uuid
+import pprint
 
 from empower.core.app import EApp
-from empower.primitives.lvapbincounter.lvapbincounter import LVAPBinCounter
+from empower.core.app import EVERY
 
 
-class Primitives(EApp):
+class TutorialPrimitives(EApp):
 
-    def __init__(self, service_id, project_id, message, every):
+    def __init__(self, service_id, project_id, every=EVERY):
 
         super().__init__(service_id=service_id,
                          project_id=project_id,
                          every=every)
 
-        self.cnts = {}
+        self.counters = {}
 
-    def counter_callback(self, counters):
+    def counters_callback(self, counters):
 
+
+        pprint.pprint(counters)
         accum = []
 
         accum.append("sta %s " % counters['sta'])
@@ -255,31 +257,25 @@ class Primitives(EApp):
         self.log.info("New counters: %s", "".join(accum))
 
     def lvap_join(self, lvap):
+        """Called when an LVAP joins."""
 
-        self.cnts[lvap.addr] = \
-            LVAPBinCounter(service_id=uuid.uuid4(), project_id=self.project_id,
-                           sta=lvap.addr, every=2000)
+        app = self.primitive("lvapbincounter", sta=lvap.addr)
+        app.add_callback("counters", self.counters_callback)
 
-        self.cnts[lvap.addr].start(False)
-
-        self.cnts[lvap.addr].add_callback("counters", self.counter_callback)
-
-    def lvap_leave(self, lvap):
-
-        if lvap.addr not in self.cnts:
-            return
-
-        self.cnts[lvap.addr].stop(False)
-        del self.cnts[lvap.addr]
+        self.counters[lvap.addr] = app
 
 
-def launch(service_id, project_id, every=2000):
-    return Primitives(service_id=service_id, project_id=project_id, every=every)
+def launch(service_id, project_id, every=EVERY):
+   return TutorialPrimitives(service_id=service_id,
+                              project_id=project_id,
+                              every=every)
 ```
 
-The `LVAPBinCounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available.
+Primitives are loaded using the `primitives()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing to the primitive the address of the station that just joined the network.
 
-Primitives must be explicitly started calling their `start()` method. Likewise, to properly free up resource, primitives must also be shut down when not needed using the `stop()` method. In this example, we use the `cnts` property of the app to track the primitives that have been started. This allows us to correctly stop the primitives when they are not needed anymore (in this example when the LVAP leaves the network).
+The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+
+The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
 
 Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
 
@@ -287,13 +283,13 @@ The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
 Primitive|Callbacks|Description
 ------------ | ------------- | ------------
-[***LVAPBinCounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
-[***TXPBinCounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
-[***RCStats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
+[***lvapbincounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
+[***txpbincounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
+[***wifircstats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
 
-## <a name="LVAPBinCounter"/> LVAPBinCounter
+## <a name="LVAPBinCounter"/> Primitive: lvapbincounter
 
-The `LVAPBinCounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
+The `lvapbincounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
 ### Parameters
 
@@ -323,9 +319,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="TXPBinCounter"/> TXPBinCounter
+## <a name="TXPBinCounter"/> Primitive: txpbincounter
 
-The `TXPBinCounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
+The `txpbincounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
 This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example, it can be used to collect counters for broadcast and multicast addresses.
 
@@ -353,9 +349,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="RCStats"/> RCStats
+## <a name="RCStats"/> Primitive: wifircstats
 
-The `RCStats primitive` allows programmers to track the rate control statistics of a given LVAP.
+The `wifircstats` primitive allows programmers to track the rate control statistics of a given LVAP.
 
 ### Parameters
 
