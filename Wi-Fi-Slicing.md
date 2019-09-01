@@ -1,9 +1,10 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Hypervisor](#hypervisor)
-3. [Creating a new slice using the CLI](#create)
-4. [Modifying a slice using the CLI](#modify)
-5. [Removing a slice using the CLI](#delete)
+3. [Listing slices using the CLI](#list)
+4. [Creating a new slice using the CLI](#create)
+5. [Modifying a slice using the CLI](#modify)
+6. [Removing a slice using the CLI](#delete)
 
 ## <a name="introduction"/> Introduction
 
@@ -39,10 +40,69 @@ More details about the ADWRR scheduler can be found here
     "Lasagna: Programming Abstractions for End–to–End Slicing in Software-Defined WLANs", 
     in Proc. of IEEE WoWMoM 2018, Chania, Greece.
 
-## <a name="create"/> Creating a new slice using the CLI
+## <a name="list"/> Listing slices using the CLI
 
-## <a name="modify"/> Modifying a slice using the CLI
+The list of the currently defined slices can be obtained with the following command (make sure to replace the project id with the one in your deployment):
+
+```bash
+./empower-ctl.py list-wifi-slices 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+This should produce an output similar to the following:
+
+```bash
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+Slice ID: 0
+    amsdu_aggregation: False
+    quantum: 12000
+    sta_scheduler: 0
+```
+
+## <a name="create"/> Creating/updating a slice using the CLI
+
+A new slice can be created with the following command:
+
+```bash
+./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80
+```
+
+In this case, the second parameter is the slice id (an integer between 1 and 255). This should produce an output similar to the following:
+
+```bash
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+Slice ID: 80
+    amsdu_aggregation: False
+    quantum: 12000
+    sta_scheduler: 0
+```
+
+If the slice does not exist, then it will be created, otherwise, the slice parameters will be updated:
+
+```bash
+./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 --quantum=5000
+```
+
+This will produce:
+
+```bash
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+Slice ID: 80
+    amsdu_aggregation: False
+    quantum: 5000
+    sta_scheduler: 0
+```
 
 ## <a name="delete"/> Removing a slice using the CLI
 
+You can delete a slice with the following command:
+
+```bash
+./empower-ctl.py delete-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 
+```
+
+Which will produce the following output:
+
+```bash
+slice id 80 status DELETED
+```
 
