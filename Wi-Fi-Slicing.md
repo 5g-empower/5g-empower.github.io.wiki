@@ -104,4 +104,3 @@ Which will produce the following output:
 ```bash
 slice id 80 status DELETED
 ```
-
