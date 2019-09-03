@@ -11,7 +11,7 @@ The 5G-EmPOWER Mobile Network Operating System consists of the following compone
 * empower-enb-agent, the 5G-EmPOWER LTE agent library. This agent allows controlling LTE eNBs using the empower-runtime. The agent can be integrated with any LTE stack however for the moment we officially support only [srsLTE](https://www.srslte.com/).
 * empower-srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
 * empower-openwrt-packages, the 'empower-lvap-agent' package for OpenWRT 19.07.
-* empower-openwrt, a branch of OpenWRT 19.07 including some Kernel patches necessary for the correct operation of the 'empower-enb-agent'.
+* empower-openwrt, a branch of OpenWRT 19.07 including some Kernel patches necessary for the correct operation of the 'empower-lvap-agent'.
 * empower-config, the configuration files for the Wi-Fi WTPs.
 
 5G-EmPOWER has been created by Roberto Riggio and is being developed by the Wireless and Networked Systems ([WiN](http://create-net.fbk.eu/win)) research unit at [FBK](http://www.fbk.eu/).
