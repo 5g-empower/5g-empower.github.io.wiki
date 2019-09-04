@@ -17,7 +17,7 @@ Each slice is identified by the tuple (SSID, Slice ID). The SSID is the name of 
 
 Network slices are instantiated by the 5G-EmPOWER controller. Frames reaching the WTP is classified according to its L2 destination (which identifies the SSID) address and the IP DSCP field (which maps to the Slice ID).
 
-The Slice ID 0 (zero) is known as _default slice_ and is always available at all WTPs. Traffic with an unknown DSCP value and broadcast/multicast traffic is dispatched to the `default slice`.
+The Slice ID 0x0 (zero) is known as _default slice_ and is always available at all WTPs. Traffic with an unknown DSCP value and broadcast/multicast traffic is dispatched to the `default slice`.
 
 ## <a name="hypervisor"/> Hypervisor
 
@@ -101,7 +101,7 @@ You can delete a slice with the following command:
 ./empower-ctl.py delete-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 
 ```
 
-Notice that default slice cannot be removed. This will produce an output similar to the following:
+This will produce an output similar to the following:
 
 ```bash
 slice id 80 status DELETED
