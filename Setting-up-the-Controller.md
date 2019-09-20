@@ -12,6 +12,8 @@ The reference operating system for this guide is Ubuntu 18.04.
 
 ## <a name="requiredpackages"/> Software Requirements
 
+The controller requires **Python 3.7**.
+
 The following commands will update the package repository and install some dependencies:
 
 ```bash
