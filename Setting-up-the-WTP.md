@@ -36,10 +36,10 @@ This will create a directory named `empower-openwrt` which from now on will be r
 Then clone the 5G-EmPOWER config repository:
 
 ```bash
-git clone https://github.com/5g-empower/empower-config.git
+git clone https://github.com/5g-empower/empower-configs.git
 ```
 
-This respository contains the default configuration for all the officially supported device. The officially supported devices are the ones you can find in the [Pre built WTP Firmwares](Pre-built-WTP-Firmwares) page.
+This repository contains the default configuration for all the officially supported device. The officially supported devices are the ones you can find in the [Pre built WTP Firmwares](Pre-built-WTP-Firmwares) page.
 
 Change into the `$TOPDIR` directory, update, and install all feeds:
 
