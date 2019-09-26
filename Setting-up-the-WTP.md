@@ -54,7 +54,7 @@ cd $TOPDIR
 Then create a symbolic link to the firmware configuration you want to use:
 
 ```bash
-ln -s ../empower-config/empower-files-alix2d/ files
+ln -s ../empower-configs/empower-files-alix2d/ files
 ```
 
 In this case we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
