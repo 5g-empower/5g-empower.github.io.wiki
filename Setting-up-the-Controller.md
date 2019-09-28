@@ -28,6 +28,24 @@ We recommend to use pip to install the python dependencies:
 sudo pip3 install tornado construct
 ```
 
+The controller depends uses MongoDB to store its configuration and on InfluxDB to store time series. Both software must be installed. The easiest way to install them is by using Docker. This guide assumes that you have docker installed and configured in your system.
+
+Before starting the two container it is strongly recommended to create some directories that can be mounted as volumes in the container:
+
+```bash
+mkdir ~/mongodb_data
+mkdir ~/influxdb_data
+```
+
+You can install and run both MongoDB and InfluxDB by running:
+
+```bash
+docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db mongo
+docker run -d -p 8086:8086 -v ~/influxdb_data:/var/lib/influxdb influxdb
+``` 
+
+This will download and run as daemons both MongoDB and InfluxDB. The commands above will also expose the default port of the two services and will mount the specified directories.
+
 ## <a name="runningcontroller"/> Running the Controller
 
 Clone the 5G-EmPOWER Runtime repository:
