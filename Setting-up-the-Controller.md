@@ -103,7 +103,7 @@ If all the python dependencies are satisfied you should the following output:
 2019-09-28 11:31:55,802 - root - INFO - Registering service: empower.managers.ranmanager.vbsp.vbspmanager
 2019-09-28 11:31:55,803 - root - INFO - Registering service: empower.managers.timeseriesmanager.timeseriesmanager
 2019-09-28 11:31:55,804 - root - INFO - Starting service: empower.managers.persistencymanager.persistencymanager
-2019-09-28 11:31:55,805 - empower.managers.persistencymanager.persistencymanager - INFO - Connected to MongoDB: mongodb://localhost:27017/empower2
+2019-09-28 11:31:55,805 - empower.managers.persistencymanager.persistencymanager - INFO - Connected to MongoDB: mongodb://localhost:27017/empower
 2019-09-28 11:31:55,805 - root - INFO - Starting service: empower.managers.envmanager.envmanager
 2019-09-28 11:31:55,805 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/?
 2019-09-28 11:31:55,805 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/([a-zA-Z0-9-]*)/?
