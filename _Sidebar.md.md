@@ -3,7 +3,7 @@
 * [Terminology](Terminology)
 * [Reference Network Setup](Reference-Network-setup)
 * [Setting up the WTP](Setting-up-the-WTP)
-* [Setting up the VBS](Setting-up-the-VBS)
+<!-- * [Setting up the VBS](Setting-up-the-VBS) -->
 * [Setting up the Controller](Setting-up-the-Controller)
 * [Command Line Interface](Command-Line-Interface)
 
