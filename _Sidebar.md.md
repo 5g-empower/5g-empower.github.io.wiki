@@ -12,17 +12,17 @@
 
 **Downloads**
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
-* [Pre-built Docker Containers](Pre-built-Docker-Containers)
+<!-- * [Pre-built Docker Containers](Pre-built-Docker-Containers) -->
 
 **Slicing**
 * [Wi-Fi Slicing](Wi-Fi-Slicing)
-* [LTE Slicing](LTE-Slicing)
+<!-- * [LTE Slicing](LTE-Slicing) -->
 
 **Developers**
 * [REST API documentation](REST-API-documentation)
 * [Python Apps API](Python-Apps-API-documentation)
 * [Python API (WiFi)](Python-WiFi-API-documentation)
-* [Python API (LTE)](Python-LTE-API-documentation)
+<!-- * [Python API (LTE)](Python-LTE-API-documentation) -->
 
 **Support**
 * [Mailing List](Mailing-List)
