@@ -25,7 +25,7 @@ sudo apt-get install python3-pip git
 We recommend to use pip to install the python dependencies:
 
 ```bash
-sudo pip3 install tornado construct
+sudo pip3 install tornado construct pymodm
 ```
 
 The controller depends uses MongoDB to store its configuration and on InfluxDB to store time series. Both software must be installed. The easiest way to install them is by using Docker. This guide assumes that you have docker installed and configured in your system.
