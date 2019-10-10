@@ -55,7 +55,7 @@ def launch(service_id, project_id, every=EVERY):
                               every=every)
 ```
 
-Primitives are loaded using the `primitives()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing to the primitive the address of the station that just joined the network.
+Primitives are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing the address of the station that just joined the network.
 
 The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
 
