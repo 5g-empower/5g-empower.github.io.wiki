@@ -23,6 +23,7 @@
 * [Python Apps API](Python-Apps-API-documentation)
 * [Python WiFi API](Python-WiFi-API-documentation)
 * [Python WiFi Primitives](Python-WiFi-Primitives-documentation)
+* [Python WiFi Workers](Python-WiFi-Workers-documentation)
 <!-- * [Python API (LTE)](Python-LTE-API-documentation) -->
 
 **Support**
