@@ -1,3 +1,4 @@
+# Introduction
 
 A primitive is a 5G-EmPOWER app that can be used in stand-alone mode or within another app. The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
 
@@ -61,6 +62,8 @@ The `primitives()` method is idempotent, meaning that, if called with the same p
 The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
 
 Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
+
+# List of primitives
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
