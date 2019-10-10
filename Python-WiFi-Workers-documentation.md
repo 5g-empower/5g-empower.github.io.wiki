@@ -84,7 +84,7 @@ worker id b79f90d7-ef03-4811-bb54-a5552f9e2c05 status STOPPED
 The following table lists the 5G-EmPOWER Wi-Fi workers.
 
 Primitive|Description
------------- | ------------- | ------------
+------------ | ------------
 [***wifichannelqualitymap***](#ChannelQualityMap) | Build an RSSI Map of the environment.
 [***wifichannelstats***](#ChannelStats) | Tracks the time spend by WiFI interface in TX, RX, ED, and Idle mode.
 
