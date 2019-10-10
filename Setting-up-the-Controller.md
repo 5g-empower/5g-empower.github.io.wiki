@@ -28,9 +28,9 @@ We recommend to use pip to install the python dependencies:
 sudo pip3 install tornado construct pymodm influxdb
 ```
 
-The controller depends uses MongoDB to store its configuration and on InfluxDB to store time series. Both software must be installed. The easiest way to install them is by using Docker. This guide assumes that you have docker installed and configured in your system.
+The controller depends on MongoDB to store its configuration and on InfluxDB to store time series. This guide assumes that you have Docker installed and configured in your system.
 
-Before starting the two container it is strongly recommended to create some directories that can be mounted as volumes in the container:
+Before starting the two containers it is strongly recommended to create some directories that can be mounted as volumes in the containers:
 
 ```bash
 mkdir ~/mongodb_data
