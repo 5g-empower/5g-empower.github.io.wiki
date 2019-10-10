@@ -90,7 +90,17 @@ Primitive|Description
 
 ## <a name="ChannelQualityMap"/> Channel Quality Map
 
-The `wifichannelqualitymap` worker builds an RSSI map of the enviroment. The map distinguishes between station and access points. For each device several RSSI measurements are reported.
+The `wifichannelqualitymap` worker builds an RSSI map of the environment. The map distinguishes between stations and access points. For each device, several RSSI measurements are reported.
+
+**Parameters**
+
+Parameter|Description|Mandatory|Default|Type
+------------ | ------------- | ------------- | ------------ | ------------
+every | The control loop period (in ms). | False | 2000 | Int
+
+## <a name="ChannelStats"/> Channel Stats
+
+The `wifichannelstats` worker tracks the time spent by each WTP in transmission, reception, energy detection, and idle mode.
 
 **Parameters**
 
