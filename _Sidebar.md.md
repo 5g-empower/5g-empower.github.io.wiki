@@ -19,8 +19,8 @@
 <!-- * [LTE Slicing](LTE-Slicing) -->
 
 **Developers**
-* [REST API documentation](REST-API-documentation)
-* [Python Apps API documentation](Python-Apps-API-documentation)
+* [REST API](REST-API-documentation)
+* [Python Apps API](Python-Apps-API-documentation)
 * [Python API](Python-WiFi-API-documentation)
 * [Python Primitives](Python-Primitives-documentation)
 <!-- * [Python API (LTE)](Python-LTE-API-documentation) -->
