@@ -2,6 +2,7 @@
 1. [Introduction](#introduction)  
 2. [Starting workers using the CLI](#start)
 3. [Stopping workers using the CLI](#stop)
+3. [List of workers](#workers)
 
 # <a name="introduction"/> Introduction
 
@@ -79,7 +80,7 @@ If everything went fine you should see the following output:
 worker id b79f90d7-ef03-4811-bb54-a5552f9e2c05 status STOPPED
 ```
 
-# List of workers
+# <a name="workers"/> List of workers
 
 The following table lists the 5G-EmPOWER Wi-Fi workers.
 
@@ -100,7 +101,7 @@ every | The control loop period (in ms). | False | 2000 | Int
 
 ## <a name="ChannelStats"/> Channel Stats
 
-The `wifichannelstats` worker tracks the time spent by each WTP in transmission, reception, energy detection, and idle mode.
+The `wifichannelstats` tracks the time spent by each WTP in transmission, reception, energy detection, and idle mode.
 
 **Parameters**
 
