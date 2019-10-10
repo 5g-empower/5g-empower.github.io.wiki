@@ -21,8 +21,8 @@
 **Developers**
 * [REST API](REST-API-documentation)
 * [Python Apps API](Python-Apps-API-documentation)
-* [Python API](Python-WiFi-API-documentation)
-* [Python Primitives](Python-Primitives-documentation)
+* [Python WiFi API](Python-WiFi-API-documentation)
+* [Python WiFi Primitives](Python-WiFi-Primitives-documentation)
 <!-- * [Python API (LTE)](Python-LTE-API-documentation) -->
 
 **Support**
