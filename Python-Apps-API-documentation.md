@@ -1,12 +1,12 @@
-# Table of Contents  
-1. [Writing a Hello, World! App](#apps)  
+# Table of Contents
+1. [Writing a Hello, World! App](#apps)
 2. [Starting the app using the CLI](#start)
 3. [Stopping the app using the CLI](#stop)
 4. [Adding parameters to the app](#params)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
-Apps are Python modules running on top of the 5G-EmPOWER controller. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
+Apps are Python services executed within a certain project. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
 A 5G-EmPOWER App typically consists of a single Python class and a `launch` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
@@ -23,7 +23,7 @@ def launch(service_id, project_id, every=2000):
                       every=every)
 ```
 
-The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called. 
+The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called.
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: `__init__.py` and `helloworld2.py`. Leave the first file empty and copy the previous script inside the second file.
 
@@ -31,24 +31,26 @@ Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. 
 
 You can load an app with the following command:
 
-```shell
-$ ./empower-ctl.py load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  empower.apps.helloworld2.helloworld2
+```bash
+$ ./empower-ctl.py load-app \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --name=empower.apps.helloworld2.helloworld2
 ```
 
-This assumes that the 5G-EmPOWER controller is running and that a project with id `52313ecb-9d00-4b7d-b873-b55d3d9ada26` has already been created. 
+This assumes that the 5G-EmPOWER controller is running and that a project with id `52313ecb-9d00-4b7d-b873-b55d3d9ada26` has already been created.
 
 By default, the `empower-ctl.py` CLI will try to run the command as root, prompting the user for the password. If you want to execute the command as a normal user you can specify the username using the parameter `-n`:
 
-```shell
-$ ./empower-ctl.py -n foo load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  empower.apps.helloworld2.helloworld2
+```bash
+$ ./empower-ctl.py -n foo load-app \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --name=empower.apps.helloworld2.helloworld2
 ```
 
-If everything went fine you should see the following output:
+In both cases, the output should be something like this:
 
-```shell
-app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status RUNNING 
+```bash
+app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
   name: empower.apps.helloworld.helloworld
   params:
     every: 2000
@@ -59,74 +61,12 @@ app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status RUNNING
 
 In the controller shell you should start seeing the following output:
 
-```shell
+```bash
 ...
 Hello! World.
 Hello! World.
 Hello! World.
 ...
-```
-
-You can list the apps that can be loaded in each project with:
-
-```shell
-$ ./empower-ctl.py -n \
-  list-apps-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-```
-
-The output should be something like this:
-
-```shell
-name empower.apps.events.events
-  desc: App to test events.
-  params:
-name empower.apps.helloworld.helloworld
-  desc: Hello, World!.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-name empower.apps.lvapbincounter.lvapbincounter
-  desc: LVAP Bin Counter App.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-    sta: The LVAP to monitor (EtherAddress). Type: EtherAddress. Mandatory: True.
-name empower.apps.wifimobilitymanager.wifimobilitymanager
-  desc: A simple Wi-Fi mobility manager.
-  params:
-    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
-```
-
-Likewise, you can list the apps that are currently running with:
-
-```shell
-$ ./empower-ctl.py -n \
-  list-apps-catalog 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-```
-
-The output should be something like this:
-
-```shell
-app id edf7639e-60c3-4f39-9e00-242147105600 status RUNNING
-  name: empower.apps.helloworld.helloworld
-  params:
-    every: 2000
-    message: World!
-    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-    service_id: edf7639e-60c3-4f39-9e00-242147105600
-```
-
-## <a name="stop"/> Stopping the app
-
-You can unload an app with the following command:
-
-```shell
-$ ./empower-ctl.py unload-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  1ecf2979-b286-4f9d-a792-288ea183fce6
-```
-
-If everything went fine you should see the following output:
-
-```shell
-app id 1ecf2979-b286-4f9d-a792-288ea183fce6 status STOPPED
 ```
 
 ## <a name="params"/> Adding parameters to the app
@@ -158,14 +98,16 @@ def launch(service_id, project_id, every=2000):
 
 Notice how we added a parameter called `message` to the app. The default value of this parameter is "World". However, we can change the message at run time by launching the app in the following way:
 
-```shell
-$ ./empower-ctl.py -n foo load-app 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  empower.apps.helloworld2.helloworld2 --message=Bob
+```bash
+$ ./empower-ctl.py -n foo load-app \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --name=empower.apps.helloworld2.helloworld2 \
+  --message=Bob
 ```
 
 This should produce an output like this:
 
-```shell
+```bash
 ...
 Hello! Bob.
 Hello! Bob.
@@ -175,10 +117,13 @@ Hello! Bob.
 
 Apps parameters can also be modified at run time with
 
-```shell
-$ ./empower-ctl.py -n foo set-app-param 52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  empower.apps.helloworld2.helloworld2 --message=Alice
+```bash
+$ ./empower-ctl.py -n foo set-app-param \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --app_id=5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d \
+  --message=Bob
 ```
+
 This should produce an output like this:
 
 ```shell
