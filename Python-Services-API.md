@@ -19,7 +19,7 @@ Most services are executed periodically with the period set by the `every` param
 
 ## <a name="apps"/> Writing a Hello, World! App
 
-The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
+The listing below shows a simple App which periodically prints the "Hello! World." message.
 
 ```python
 from empower.core.app import EApp
