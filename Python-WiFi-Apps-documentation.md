@@ -1,8 +1,8 @@
 # Introduction
 
-A primitive is a 5G-EmPOWER app that can be used in stand-alone mode or within another app. The main purpose of primitives is to encapsulate and abstract the access to the 5G-EmPOWER SBi which can be too low-level for most apps.
+This section describes a set of Wi-Fi specific apps bundled with the controller. The main purpose of this set of apps is to abstract the 5G-EmPOWER SBi which can be too low-level for most apps.
 
-All primitives are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occur.
+All apps described in this section are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occur.
 
 Most primitives are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
 
