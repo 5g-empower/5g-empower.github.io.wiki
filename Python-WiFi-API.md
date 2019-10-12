@@ -219,13 +219,13 @@ This will simply print
 WTP 00:0D:B9:30:3E:18 connected!
 ```
 
-## <a name="sbi"/> Promitives and Workers
+## <a name="sbi"/> Primitives and Workers
 
-This section describes a set of Wi-Fi specific services bundled with the controller. 
-
-The main purpose of this set of services is to abstract the access to the 5G-EmPOWER SBi which can be too low-level for most general purpose apps.
+This section describes a set of Wi-Fi specific services bundled with the controller. The main purpose of this set of services is to abstract the access to the 5G-EmPOWER SBi which can be too low-level for most general purpose apps.
 
 In order to avoid confusion with general purpose apps, in the rest of this section we will use the term `primitive` to refer to an app that uses the 5G-EmPOWER SBi.
+
+### <a name="sbi"/> Primitives
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
@@ -236,7 +236,7 @@ Primitive|Description
 [***wifircstats***](#RCStats) | Monitor rate control statistics.
 [***wifislicestats***](#SliceStats) | Monitor slice statistics.
 
-### <a name="LVAPBinCounter"/> Primitive: lvapbincounter
+#### <a name="LVAPBinCounter"/> Primitive: lvapbincounter
 
 The `lvapbincounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
@@ -262,11 +262,11 @@ An object of type `LVAPBinCounter` is passed as single parameter to all register
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="TXPBinCounter"/> Primitive: txpbincounter
+#### <a name="TXPBinCounter"/> Primitive: txpbincounter
 
 The `txpbincounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
-This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAP. For example, it can be used to collect counters for broadcast and multicast addresses.
+This primitive differs from `LVAPBinCounter` in that it allows to track traffic transmitted to addresses that are not LVAPs. For example, it can be used to collect counters for broadcast and multicast addresses.
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
@@ -286,9 +286,9 @@ An object of type `TXPBinCounter` is passed as single parameter to all registere
  'tx_packets_per_second': [0.9998741308352754]}
 ```
 
-## <a name="RCStats"/> Primitive: wifircstats
+#### <a name="RCStats"/> Primitive: wifircstats
 
-The `wifircstats` primitive allows programmers to track the rate control statistics of a given LVAP.
+The `wifircstats` primitive allows programmers to track the rate control statistics for a given LVAP.
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
@@ -318,6 +318,39 @@ An object of type `TXPBinCounter` is passed as single parameter to all registere
  15: {'cur_prob': 100.0, 'prob': 64.94444444444444}}
 ```
 
+#### <a name="SliceStats"/> Primitive: slicestats
+
+The `slicestats` primitive allows programmers to track the statistics for a given slice.
+
+Parameter|Description|Mandatory|Default|Type
+------------ | ------------- | ------------- | ------------ | ------------
+service_id | The unique UUID of the application. | True | - | UUID
+project_id | The project on which this app must be executed. | True | - | UUID
+slice_id | The slice to be monitored. | True | - | int
+every | The control loop period (in ms). | False | 2000 | UUID
+
+An object of type `SliceStats` is passed as single parameter to all registered callbacks. An sample dict representation of such object is reported below:
+
+```python
+{0: {'cur_prob': 0.0, 'prob': 28.2},
+ 1: {'cur_prob': 0.0, 'prob': 18.75},
+ 2: {'cur_prob': 0.0, 'prob': 14.061111111111112},
+ 3: {'cur_prob': 0.0, 'prob': 0.0},
+ 4: {'cur_prob': 0.0, 'prob': 9.655555555555555},
+ 5: {'cur_prob': 0.0, 'prob': 0.0},
+ 6: {'cur_prob': 0.0, 'prob': 21.31111111111111},
+ 7: {'cur_prob': 100.0, 'prob': 41.63333333333333},
+ 8: {'cur_prob': 100.0, 'prob': 35.544444444444444},
+ 9: {'cur_prob': 0.0, 'prob': 17.394444444444446},
+ 10: {'cur_prob': 0.0, 'prob': 9.183333333333334},
+ 11: {'cur_prob': 100.0, 'prob': 43.75},
+ 12: {'cur_prob': 0.0, 'prob': 4.394444444444445},
+ 13: {'cur_prob': 0.0, 'prob': 5.8},
+ 14: {'cur_prob': 100.0, 'prob': 36.611111111111114},
+ 15: {'cur_prob': 100.0, 'prob': 64.94444444444444}}
+```
+
+### <a name="sbi"/> Workers
 
 The following table lists the 5G-EmPOWER Wi-Fi workers.
 
@@ -326,21 +359,17 @@ Primitive|Description
 [***wifichannelqualitymap***](#ChannelQualityMap) | Build an RSSI Map of the environment.
 [***wifichannelstats***](#ChannelStats) | Tracks the time spend by WiFI interface in TX, RX, ED, and Idle mode.
 
-## <a name="ChannelQualityMap"/> Channel Quality Map
+#### <a name="ChannelQualityMap"/> Channel Quality Map
 
 The `wifichannelqualitymap` worker builds an RSSI map of the environment. The map distinguishes between stations and access points. For each device, several RSSI measurements are reported.
-
-**Parameters**
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
 every | The control loop period (in ms). | False | 2000 | Int
 
-## <a name="ChannelStats"/> Channel Stats
+#### <a name="ChannelStats"/> Channel Stats
 
 The `wifichannelstats` worker tracks the time spent by each WTP in transmission, reception, energy detection, and idle mode.
-
-**Parameters**
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
