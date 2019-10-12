@@ -1,8 +1,10 @@
 # Table of Contents
 1. [Basics](#basics)
 2. [Commands](#commands)
-3. [List Devices](#devices)
-4. [List Projects](#projects)
+3. [Add Devices](#add_devices)
+4. [List Devices](#list_devices)
+5. [Add Projects](#add_projects)
+6. [List Projects](#list_projects)
 
 ## <a name="basics"/> Basics
 
@@ -26,7 +28,11 @@ optional arguments:
                         The transport (http/https); default='http'
 
 Available commands are:
+   add-vbs                       Add a new VBS.
+   add-wtp                       Add a new WTP.
+   create-project                Create a new project.
    delete-lte-slice              Delete a LTE slice
+   delete-project                Delete a project.
    delete-wifi-slice             Delete a Wi-Fi slice
    list-apps                     List active apps.
    list-apps-catalog             List available apps.
@@ -39,7 +45,8 @@ Available commands are:
    list-wtps                     List WTPs.
    load-app                      Load an application
    load-worker                   Load a worker
-   set-app-params                Set application parameter
+   set-app-attribute             Set an attribute of an app
+   set-app-params                Set application parameters
    set-worker-params             Set worker parameter
    unload-all-apps               Unload all applications
    unload-all-workers            Unload all workers
@@ -54,11 +61,11 @@ See './empower-ctl.py help <command>' for more info.
 The CLI used the controller REST interface to execute the commands. By the default, the CLI tries to connect to `localhost:8888`. You can change this using the `--host` and `--port` options:
 
 ```bash
-$ ./empower-ctl.py  --host=127.0.0.1 --port=8888
+$ ./empower-ctl.py --host=127.0.0.1 --port=8888
 ```
 
-By default, the CLI tries to execute the commands as `root` prompting the user for the password. You can specify another user using the `--user`. You can also prevent the CLI to prompt for the password using the `--no-passwd` options. This last option can be used if you know that the command will not require write rights.
- 
+By default, the CLI tries to execute the commands as `root` prompting the user for the password. You can specify another user using the `--user`. You can also prevent the CLI to prompt for the password using the `--no-passwd` options. This last option can be used if you know that the command will not require a password (e.g. read-only commands do not require password).
+
 ## <a name="commands"/> Commands
 
 Each of the various commands supported by the CLI has its help. For example, the `list-wtps` does not have any additional parameter:
@@ -71,55 +78,316 @@ List WTPs.
 
 optional arguments:
   -h, --help  show this help message and exit
-``` 
+```
 
 Conversely, the `list-apps` command requires the user to specify the project id:
 
 ```bash
 $ ./empower-ctl.py help list-apps
-usage: empower-ctl.py list-apps <project_id>
+usage: empower-ctl.py list-apps <options>
 
 List active apps.
 
 optional arguments:
-  -h, --help  show this help message and exit
-``` 
+  -h, --help            show this help message and exit
 
-## <a name="devices"/> List Devices
+required named arguments:
+  -p PROJECT_ID, --project_id PROJECT_ID
+                        The project id
+```
 
-You can list the currently registered devices with `list-wtps` command:
+## <a name="add_devices"/> Add devices
+
+You can add a new WTP/VBS using `add-wtp`/`add-vbs` command:
+
+```bash
+usage: empower-ctl.py add-wtp <options>
+
+Add a new WTP.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DESC, --desc DESC  A humand readable description of the device
+
+required named arguments:
+  -a ADDR, --addr ADDR  The device address
+```
+
+For example, the following command add a new WTP with a generic description:
+
+```bash
+$ ./empower-ctl.py add-wtp --addr="00:0D:B9:2F:56:88"
+addr 00:0D:B9:2F:56:88 desc "Generic device" ADDED
+```
+
+It is also possible to specify a custom description:
+
+```bash
+$ ./empower-ctl.py add-wtp --addr="00:0D:B9:2F:56:89" \
+  --desc="Access Point Second Floor East"
+addr 00:0D:B9:2F:56:89 desc "Access Point Second Floor East" ADDED
+```
+
+## <a name="list_devices"/> List Devices
+
+You can list the currently registered WTPs/VBSes with `list-wtps`/`list-vbses` command:
 
 ```bash
 $ ./empower-ctl.py -n list-wtps
-addr 00:0D:B9:2F:56:64 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:56:58 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:56:5C desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:56:B4 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:55:CC desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:63:78 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:30:3E:04 desc "PC Engines ALIX 2D"
-addr 00:0D:B9:30:3E:18 desc "PC Engines ALIX 2D" seq 106658 ip 1 ifaces {(36, HT20), (6, HT20)}
-addr 00:0D:B9:2F:56:BC desc "PC Engines ALIX 2D"
-addr 00:0D:B9:2F:56:48 desc "PC Engines ALIX 2D"
-addr 60:E3:27:B8:35:A5 desc "Netgear WNDR 4300"
-addr C0:A0:BB:ED:84:81 desc "D-Link DIR505"
-addr C0:A0:BB:ED:86:77 desc "D-Link DIR505"
+addr 00:0D:B9:2F:56:88 desc "Generic device"
+addr 00:0D:B9:2F:56:89 desc "Access Point Second Floor East"
 ```
 
-## <a name="projects"/> List Projects
+## <a name="add_devices"/> Create a new project
+
+You can create a new project using `create-project` command:
+
+```bash
+$ ./empower-ctl.py help create-project
+usage: empower-ctl.py create-project <options>
+
+Create a new project.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PLMNID, --plmnid PLMNID
+                        The network PLMNID; default=None
+  -s SSID, --ssid SSID  The network SSID; default=None
+  -t {unique,shared}, --ssid_type {unique,shared}
+                        The network SSID type; default=unique
+
+required named arguments:
+  -d DESC, --desc DESC  The project description
+  -o OWNER, --owner OWNER
+                        The project owner
+```
+
+Most probably you want to specify either the `ssid` or the `plmnid` option. Specifying only `ssid` or `plmnid` will make this, respectivelly, a Wi-Fi only or an LTE only project. It is possible to specify both options at the same time. It is also reccomended to specify at least one of them at the creation time since those options cannot be modified at a later stage.
+
+For example, the following command creates a new Wi-Fo project with SSID set to "5GEmPOWER" and assigns the user `foo` as its manager:
+
+```bash
+$ ./empower-ctl.py create-project --desc="My Project" --owner="foo" --ssid="EmPOWER"
+project_id 0af0483e-960f-4dc3-b997-d6380f3db6b1
+  desc: My Project
+  wi-fi properties
+    ssid: EmPOWER
+    bssid Type: unique
+```
+
+## <a name="list_projects"/> List Projects
 
 You can list the currently defined projects with `list-projects` command:
 
 ```bash
 $ ./empower-ctl.py -n list-projects
-project_id 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-  desc: 5G-EmPOWER Wi-Fi Network
+project_id 0af0483e-960f-4dc3-b997-d6380f3db6b1
+  desc: My Project
   wi-fi properties
     ssid: EmPOWER
     bssid Type: unique
-project_id 52313ecb-9d00-4b7d-b873-b55d3d9ada36
-  desc: 5G-EmPOWER Wi-Fi Network (Shared)
-  wi-fi properties
-    ssid: SharedEmPOWER
-    bssid Type: shared
+```
+
+## <a name="start"/> Starting apps and workers
+
+Apps are Python services executed within a certain project. Conversely workers are system-wide services. You can think of workers as system daemons performing a certain task in background. Apps are instead the equivalent of an application executed by a certain user of a system.
+
+The Developers section of this Wiki explains how to write new [apps] and [workers] in this section we will how to list, start, and stop them using the CLI.
+
+You can list the apps that can be loaded using the `list-apps-catalog` command:
+
+```shell
+$ ./empower-ctl.py -n list-apps-catalog
+name empower.apps.mcast.mcast
+  desc: SDN@Play Multicast Manager.
+  params:
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.apps.wifimobilitymanager.wifimobilitymanager
+  desc: A simple Wi-Fi mobility manager.
+  params:
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.primitives.lvapbincounter.lvapbincounter
+  desc: LVAP Bin Counter Primitive.
+  params:
+    sta: The LVAP to monitor. Type: EtherAddress. Mandatory: True.
+    bins: The bins for the measurements (comma separated). Default: 8192. Type: list. Mandatory: False.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.primitives.txpbincounter.txpbincounter
+  desc: TXP Bin Counter Primitive.
+  params:
+    iface_id: The Wi-Fi interface. Type: int. Mandatory: True.
+    addr: The address to monitor. Type: EtherAddress. Mandatory: True.
+    bins: The bins for the measurements (comma separated). Default: 8192. Type: list. Mandatory: False.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.primitives.wifircstats.wifircstats
+  desc: WiFi Rate Control Statistics Primitive.
+  params:
+    sta: The LVAP to monitor. Type: EtherAddress. Mandatory: True.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.primitives.wifislicestats.wifislicestats
+  desc: WiFi Rate Control Statistics Primitive.
+  params:
+    slice_id: The slice to monitor. Default: 0. Type: int. Mandatory: False.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.tutorials.events.events
+  desc: Tutorial: Events.
+  params:
+name empower.tutorials.helloworld.helloworld
+  desc: Tutorial: Hello! World.
+  params:
+    message: The message to be printed. Default: World. Type: string. Mandatory: False.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+name empower.tutorials.primitives.primitives
+  desc: Tutorial: Primitives.
+  params:
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+```
+
+Similarly, you can list the workers that can be loaded using the `list-workers-catalog` command:
+
+```shell
+$ ./empower-ctl.py -n list-workers-catalog
+name empower.workers.wifichannelqualitymap.wifichannelqualitymap
+  desc: WiFi Channel Quality Map Worker.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
+name empower.workers.wifichannelstats.wifichannelstats
+  desc: WiFi Channel Statistics Worker.
+  params:
+    every: The control loop period (in ms). Default: 5000. Type: int. Mandatory: False.
+```
+
+You can load an app with the following command:
+
+```shell
+$ ./empower-ctl.py load-app --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  empower.tutorials.helloworld.helloworld
+```
+
+If everything went fine you should see the following output:
+
+```shell
+app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
+  name: empower.tutorials.helloworld.helloworld
+  params:
+    message: World
+    every: 2000
+    service_id: 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d
+    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+You can load a worker with the following command (notice how the project_id option is not needed in this case):
+
+```shell
+$ ./empower-ctl.py load-worker empower.workers.wifichannelstats.wifichannelstats
+```
+
+If everything went fine you should see the following output:
+
+```shell
+worker id 9d75fddd-9fec-47f8-bd5e-0cb36b1579d6 status RUNNING
+  name: empower.workers.wifichannelstats.wifichannelstats
+  params:
+    every: 2000
+    service_id: 9d75fddd-9fec-47f8-bd5e-0cb36b1579d6
+    project_id: 3a4fc897-c548-4e07-ad6d-ffc23bbe27c7
+```
+
+You can list the apps that are currently running within a certain project using the `list-apps` command:
+
+```shell
+$ ./empower-ctl.py list-apps --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+The output should be something like this:
+
+```shell
+app id 480a9843-8b38-434b-9a9c-ad5deb2de263 status RUNNING
+  name: empower.tutorials.helloworld.helloworld
+  params:
+    message: World
+    every: 2000
+    service_id: 480a9843-8b38-434b-9a9c-ad5deb2de263
+    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+```
+
+Likewise you can list the active workers using the `list-workers` command:
+
+```shell
+$ ./empower-ctl.py list-workers
+```
+
+The output should be something like this:
+
+```shell
+worker id 9d75fddd-9fec-47f8-bd5e-0cb36b1579d6 status RUNNING
+  name: empower.workers.wifichannelstats.wifichannelstats
+  params:
+    every: 2000
+    service_id: 9d75fddd-9fec-47f8-bd5e-0cb36b1579d6
+    project_id: 3a4fc897-c548-4e07-ad6d-ffc23bbe27c7
+```
+
+## <a name="stop"/> Stopping an app
+
+You can unload an app with the following command:
+
+```shell
+$ ./empower-ctl.py unload-app \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --app_id=11092084-bdd4-4358-b2cf-bc2dea67888f
+```
+
+The output should be something like this:
+
+```shell
+app id 11092084-bdd4-4358-b2cf-bc2dea67888f status STOPPED
+```
+
+Likewise, you can unload a worker with the following command:
+
+```shell
+$ ./empower-ctl.py unload-worker \
+  --worker_id=11092084-bdd4-4358-b2cf-bc2dea67888f
+```
+
+The output should be something like this:
+
+```shell
+worker id 11092084-bdd4-4358-b2cf-bc2dea67888f status STOPPED
+```
+
+## <a name="params"/> Specifyng apps/workers parameters
+
+Apps and worker can have additional configuration parameters. For example, the `helloworld` app has an option parameter that can be used to customze the hello message.
+
+The list of parameters supported by and app or a worker can be seen using the `list-apps-catalog`/`list-workers-catalog` commands. For example:
+
+```bash
+./empower-ctl.py list-apps-catalog
+...
+name empower.tutorials.helloworld.helloworld
+  desc: Tutorial: Hello! World.
+  params:
+    message: The message to be printed. Default: World. Type: string. Mandatory: False.
+    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
+...
+```
+
+App/workers parameters are specified after the name of the app/worker. For example, you can change the hello message by launching the app in the following way:
+
+```shell
+$ ./empower-ctl.py load-app \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --name=empower.tutorials.helloworld.helloworld \
+  --message=Bob
+```
+
+Apps parameters can also be modified at run time with
+
+```shell
+$ ./empower-ctl.py set-app-params \
+  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
+  --app_id=a51ca7a7-87ef-4fda-b652-b400599af304 \
+  --message=Alice
 ```
