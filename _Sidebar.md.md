@@ -19,11 +19,11 @@
 
 **Developers**
 * [REST API](REST-API-documentation)
-* [Python Services API](Python-Services-API)
-* [Python WiFi API](Python-WiFi-API-documentation)
+* [Python API](Python-API)
+* [Python WiFi API](Python-WiFi-API)
 * [Python WiFi Apps](Python-WiFi-Apps)
 * [Python WiFi Workers](Python-WiFi-Workers)
-<!-- * [Python API (LTE)](Python-LTE-API-documentation) -->
+<!-- * [Python API (LTE)](Python-LTE-API) -->
 
 **Support**
 * [Mailing List](Mailing-List)
