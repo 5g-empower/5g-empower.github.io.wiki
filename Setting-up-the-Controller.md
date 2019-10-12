@@ -8,7 +8,7 @@
 
 One PC running a recent Linux distribution. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to run the controller.
 
-The reference operating system for this guide is Ubuntu 18.04.
+The reference operating system for this guide is Ubuntu Server 19.10.
 
 ## <a name="requiredpackages"/> Software Requirements
 
@@ -17,9 +17,7 @@ The controller requires **Python 3.7**.
 The following commands will update the package repository and install some dependencies:
 
 ```bash
-sudo add-apt-repository universe
-sudo apt-get update
-sudo apt-get install python3-pip git
+sudo apt-get install python3-pip
 ```
 
 We recommend to use pip to install the python dependencies:
@@ -33,18 +31,18 @@ The controller depends on MongoDB to store its configuration and on InfluxDB to 
 Before starting the two containers it is strongly recommended to create some directories that can be mounted as volumes in the containers:
 
 ```bash
-mkdir ~/mongodb_data
-mkdir ~/influxdb_data
+mkdir -p ~/Docker/mongodb_data
+mkdir -p ~/Docker/influxdb_data
 ```
 
 You can install and run both MongoDB and InfluxDB by running:
 
 ```bash
-docker run -d -p 27017:27017 -v ~/mongodb_data:/data/db mongo
-docker run -d -p 8086:8086 -v ~/influxdb_data:/var/lib/influxdb influxdb
+docker run -d -p 27017:27017 -v ~/Docker/mongodb_data:/data/db mongo
+docker run -d -p 8086:8086 -v ~/Docker/influxdb_data:/var/lib/influxdb influxdb
 ``` 
 
-This will download and run as daemons both MongoDB and InfluxDB. The commands above will also expose the default port of the two services and will mount the specified directories.
+This will download and run as daemons both MongoDB and InfluxDB. The commands above will also expose the default ports of the two services and will mount the specified directories.
 
 ## <a name="runningcontroller"/> Running the Controller
 
