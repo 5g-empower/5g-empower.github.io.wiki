@@ -7,6 +7,7 @@
 5. [Mobility Management](#handovers)
 6. [Events](#events)
 7. [Primitives and Workers](#sbi)
+8. [Tutorial](#tutorial)
 
 # <a name="overview"/>Overview
 
@@ -374,3 +375,61 @@ The `wifichannelstats` worker tracks the time spent by each WTP in transmission,
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
 every | The control loop period (in ms). | False | 2000 | Int
+
+# <a name="tutorial"/> Tutorial
+
+The following sample app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
+
+```python
+import pprint
+
+from empower.core.app import EApp
+from empower.core.app import EVERY
+
+
+class TestApp(EApp):
+
+    def __init__(self, service_id, project_id, every=EVERY):
+
+        super().__init__(service_id=service_id,
+                         project_id=project_id,
+                         every=every)
+
+        self.counters = {}
+
+    def counters_callback(self, counters):
+
+        pprint.pprint(counters.to_dict())
+
+        accum = []
+
+        accum.append("sta %s " % counters['sta'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("rx_packets %s " % counters['rx_packets'])
+        accum.append("rx_bytes %s " % counters['rx_bytes'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+
+        self.log.info("New counters: %s", "".join(accum))
+
+    def lvap_join(self, lvap):
+        """Called when an LVAP joins."""
+
+        name = "empower.primitives.lvapbincounter.lvapbincounter"
+        app = self.get_service(name, sta=lvap.addr)
+        app.add_callback(self.counters_callback)
+
+        self.counters[lvap.addr] = app
+
+
+def launch(service_id, project_id, every=EVERY):
+   return TestApp(service_id=service_id,
+                  project_id=project_id,
+                  every=every)
+```
+
+Primitives are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing the address of the station that just joined the network.
+
+The `get_service()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+
+Apps that register callback will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
