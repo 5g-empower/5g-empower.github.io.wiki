@@ -94,66 +94,67 @@ By default, the 5G-EmPOWER controller will try to reach InfluxDB on `localhost` 
 If all the python dependencies are satisfied you should the following output:
 
 ```bash
-2019-09-28 11:31:55,154 - root - INFO - Importing module: empower.managers.persistencymanager.persistencymanager
-2019-09-28 11:31:55,663 - root - INFO - Importing module: empower.managers.envmanager.envmanager
-2019-09-28 11:31:55,700 - root - INFO - Importing module: empower.managers.apimanager.apimanager
-2019-09-28 11:31:55,700 - root - INFO - Importing module: empower.managers.accountsmanager.accountsmanager
-2019-09-28 11:31:55,701 - root - INFO - Importing module: empower.managers.projectsmanager.projectsmanager
-2019-09-28 11:31:55,704 - root - INFO - Importing module: empower.managers.ranmanager.lvapp.lvappmanager
-2019-09-28 11:31:55,708 - root - INFO - Importing module: empower.managers.ranmanager.vbsp.vbspmanager
-2019-09-28 11:31:55,710 - root - INFO - Importing module: empower.managers.timeseriesmanager.timeseriesmanager
-2019-09-28 11:31:55,799 - root - INFO - Registering service: empower.managers.persistencymanager.persistencymanager
-2019-09-28 11:31:55,800 - root - INFO - Registering service: empower.managers.envmanager.envmanager
-2019-09-28 11:31:55,800 - root - INFO - Registering service: empower.managers.apimanager.apimanager
-2019-09-28 11:31:55,802 - root - INFO - Registering service: empower.managers.accountsmanager.accountsmanager
-2019-09-28 11:31:55,802 - root - INFO - Registering service: empower.managers.projectsmanager.projectsmanager
-2019-09-28 11:31:55,802 - root - INFO - Registering service: empower.managers.ranmanager.lvapp.lvappmanager
-2019-09-28 11:31:55,802 - root - INFO - Registering service: empower.managers.ranmanager.vbsp.vbspmanager
-2019-09-28 11:31:55,803 - root - INFO - Registering service: empower.managers.timeseriesmanager.timeseriesmanager
-2019-09-28 11:31:55,804 - root - INFO - Starting service: empower.managers.persistencymanager.persistencymanager
-2019-09-28 11:31:55,805 - empower.managers.persistencymanager.persistencymanager - INFO - Connected to MongoDB: mongodb://localhost:27017/empower
-2019-09-28 11:31:55,805 - root - INFO - Starting service: empower.managers.envmanager.envmanager
-2019-09-28 11:31:55,805 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/?
-2019-09-28 11:31:55,805 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/([a-zA-Z0-9-]*)/?
-2019-09-28 11:31:55,806 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
-2019-09-28 11:31:55,806 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/catalog/?
-2019-09-28 11:31:55,806 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/env/?
-2019-09-28 11:31:55,859 - root - INFO - Starting service: empower.managers.apimanager.apimanager
-2019-09-28 11:31:55,859 - empower.managers.apimanager.apimanager - INFO - Registering URL: /
-2019-09-28 11:31:55,859 - empower.managers.apimanager.apimanager - INFO - Registering URL: /index.html
-2019-09-28 11:31:55,860 - empower.managers.apimanager.apimanager - INFO - Registering URL: /auth/login
-2019-09-28 11:31:55,860 - empower.managers.apimanager.apimanager - INFO - Registering URL: /auth/logout
-2019-09-28 11:31:55,860 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/doc/?
-2019-09-28 11:31:55,865 - empower.managers.apimanager.apimanager - INFO - Listening on port 8888
-2019-09-28 11:31:55,865 - root - INFO - Starting service: empower.managers.accountsmanager.accountsmanager
-2019-09-28 11:31:55,866 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/accounts/?
-2019-09-28 11:31:55,866 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/accounts/([a-zA-Z0-9:.]*)/?
-2019-09-28 11:31:55,869 - empower.managers.accountsmanager.accountsmanager - INFO - No root user found, creating defaults!
-2019-09-28 11:31:55,897 - root - INFO - Starting service: empower.managers.projectsmanager.projectsmanager
-2019-09-28 11:31:55,897 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/catalog/?
-2019-09-28 11:31:55,898 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/?
-2019-09-28 11:31:55,898 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/?
-2019-09-28 11:31:55,899 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
-2019-09-28 11:31:55,899 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/?
-2019-09-28 11:31:55,899 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/?
-2019-09-28 11:31:55,900 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/?
-2019-09-28 11:31:55,900 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/([0-9]*)/?
-2019-09-28 11:31:55,901 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/?
-2019-09-28 11:31:55,901 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
-2019-09-28 11:31:55,901 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/?
-2019-09-28 11:31:55,902 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
-2019-09-28 11:31:55,914 - root - INFO - Starting service: empower.managers.ranmanager.lvapp.lvappmanager
-2019-09-28 11:31:55,914 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/lvaps/?
-2019-09-28 11:31:55,914 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/lvaps/([a-zA-Z0-9:]*)/?
-2019-09-28 11:31:55,915 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/wtps/?
-2019-09-28 11:31:55,915 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/wtps/([a-zA-Z0-9:]*)/?
-2019-09-28 11:31:55,917 - empower.managers.ranmanager.lvapp.lvappmanager - INFO - Listening on port 4433
-2019-09-28 11:31:55,917 - root - INFO - Starting service: empower.managers.ranmanager.vbsp.vbspmanager
-2019-09-28 11:31:55,917 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/vbses/?
-2019-09-28 11:31:55,918 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/vbses/([a-zA-Z0-9:]*)/?
-2019-09-28 11:31:55,920 - empower.managers.ranmanager.vbsp.vbspmanager - INFO - Listening on port 5533
-2019-09-28 11:31:55,920 - root - INFO - Starting service: empower.managers.timeseriesmanager.timeseriesmanager
-2019-09-28 11:31:55,932 - empower.managers.timeseriesmanager.timeseriesmanager - INFO - Connected to InfluxDB database empower
+2019-10-12 17:25:50,192 - root - INFO - Importing module: empower.managers.persistencymanager.persistencymanager
+2019-10-12 17:25:50,413 - root - INFO - Importing module: empower.managers.envmanager.envmanager
+2019-10-12 17:25:50,595 - root - INFO - Importing module: empower.managers.apimanager.apimanager
+2019-10-12 17:25:50,595 - root - INFO - Importing module: empower.managers.accountsmanager.accountsmanager
+2019-10-12 17:25:50,596 - root - INFO - Importing module: empower.managers.projectsmanager.projectsmanager
+2019-10-12 17:25:50,606 - root - INFO - Importing module: empower.managers.ranmanager.lvapp.lvappmanager
+2019-10-12 17:25:50,616 - root - INFO - Importing module: empower.managers.ranmanager.vbsp.vbspmanager
+2019-10-12 17:25:50,620 - root - INFO - Importing module: empower.managers.timeseriesmanager.timeseriesmanager
+2019-10-12 17:25:50,860 - root - INFO - Registering service: empower.managers.persistencymanager.persistencymanager
+2019-10-12 17:25:50,860 - root - INFO - Registering service: empower.managers.envmanager.envmanager
+2019-10-12 17:25:50,860 - root - INFO - Registering service: empower.managers.apimanager.apimanager
+2019-10-12 17:25:50,865 - root - INFO - Registering service: empower.managers.accountsmanager.accountsmanager
+2019-10-12 17:25:50,866 - root - INFO - Registering service: empower.managers.projectsmanager.projectsmanager
+2019-10-12 17:25:50,866 - root - INFO - Registering service: empower.managers.ranmanager.lvapp.lvappmanager
+2019-10-12 17:25:50,866 - root - INFO - Registering service: empower.managers.ranmanager.vbsp.vbspmanager
+2019-10-12 17:25:50,866 - root - INFO - Registering service: empower.managers.timeseriesmanager.timeseriesmanager
+2019-10-12 17:25:50,867 - root - INFO - Starting service: empower.managers.persistencymanager.persistencymanager
+2019-10-12 17:25:50,869 - empower.managers.persistencymanager.persistencymanager - INFO - Connected to MongoDB: mongodb://localhost:27017/empower
+2019-10-12 17:25:50,869 - root - INFO - Starting service: empower.managers.envmanager.envmanager
+2019-10-12 17:25:50,870 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/?
+2019-10-12 17:25:50,870 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/([a-zA-Z0-9-]*)/?
+2019-10-12 17:25:50,871 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/workers/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
+2019-10-12 17:25:50,872 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/catalog/?
+2019-10-12 17:25:50,872 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/env/?
+2019-10-12 17:25:50,894 - root - INFO - Starting service: empower.managers.apimanager.apimanager
+2019-10-12 17:25:50,894 - empower.managers.apimanager.apimanager - INFO - Registering URL: /
+2019-10-12 17:25:50,894 - empower.managers.apimanager.apimanager - INFO - Registering URL: /index.html
+2019-10-12 17:25:50,895 - empower.managers.apimanager.apimanager - INFO - Registering URL: /auth/login
+2019-10-12 17:25:50,895 - empower.managers.apimanager.apimanager - INFO - Registering URL: /auth/logout
+2019-10-12 17:25:50,895 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/doc/?
+2019-10-12 17:25:50,897 - empower.managers.apimanager.apimanager - INFO - Listening on port 8888
+2019-10-12 17:25:50,897 - root - INFO - Starting service: empower.managers.accountsmanager.accountsmanager
+2019-10-12 17:25:50,897 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/accounts/?
+2019-10-12 17:25:50,897 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/accounts/([a-zA-Z0-9:.]*)/?
+2019-10-12 17:25:50,900 - root - INFO - Starting service: empower.managers.projectsmanager.projectsmanager
+2019-10-12 17:25:50,900 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/catalog/?
+2019-10-12 17:25:50,901 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/?
+2019-10-12 17:25:50,901 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/?
+2019-10-12 17:25:50,902 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
+2019-10-12 17:25:50,903 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/?
+2019-10-12 17:25:50,903 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/?
+2019-10-12 17:25:50,903 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_acl/?
+2019-10-12 17:25:50,904 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_acl/([a-zA-Z0-9:]*)/?
+2019-10-12 17:25:50,905 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/?
+2019-10-12 17:25:50,905 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/wifi_slices/([0-9]*)/?
+2019-10-12 17:25:50,906 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/?
+2019-10-12 17:25:50,906 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
+2019-10-12 17:25:50,906 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/?
+2019-10-12 17:25:50,907 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/projects/([a-zA-Z0-9-]*)/lvaps/([a-zA-Z0-9:]*)/?
+2019-10-12 17:25:50,915 - root - INFO - Starting service: empower.managers.ranmanager.lvapp.lvappmanager
+2019-10-12 17:25:50,915 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/lvaps/?
+2019-10-12 17:25:50,915 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/lvaps/([a-zA-Z0-9:]*)/?
+2019-10-12 17:25:50,916 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/wtps/?
+2019-10-12 17:25:50,916 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/wtps/([a-zA-Z0-9:]*)/?
+2019-10-12 17:25:50,922 - empower.managers.ranmanager.lvapp.lvappmanager - INFO - Listening on port 4433
+2019-10-12 17:25:50,922 - root - INFO - Starting service: empower.managers.ranmanager.vbsp.vbspmanager
+2019-10-12 17:25:50,922 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/vbses/?
+2019-10-12 17:25:50,923 - empower.managers.apimanager.apimanager - INFO - Registering URL: /api/v1/vbses/([a-zA-Z0-9:]*)/?
+2019-10-12 17:25:50,926 - empower.managers.ranmanager.vbsp.vbspmanager - INFO - Listening on port 5533
+2019-10-12 17:25:50,926 - root - INFO - Starting service: empower.managers.timeseriesmanager.timeseriesmanager
+2019-10-12 17:25:50,940 - empower.managers.timeseriesmanager.timeseriesmanager - INFO - Connected to InfluxDB database empower
 ...
 ```
 
