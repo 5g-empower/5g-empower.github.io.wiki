@@ -17,6 +17,7 @@ Primitive|Callbacks|Description
 [***lvapbincounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
 [***txpbincounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
 [***wifircstats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
+[***wifislicestats***](#SliceStats) | `stats` | Monitor statistics for a given slice.
 
 ## <a name="LVAPBinCounter"/> Primitive: lvapbincounter
 
