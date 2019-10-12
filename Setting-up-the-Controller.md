@@ -40,9 +40,9 @@ You can install and run both MongoDB and InfluxDB by running:
 ```bash
 docker run -d -p 27017:27017 -v ~/Docker/mongodb_data:/data/db mongo
 docker run -d -p 8086:8086 -v ~/Docker/influxdb_data:/var/lib/influxdb influxdb
-``` 
+```
 
-This will download and run as daemons both MongoDB and InfluxDB. The commands above will also expose the default ports of the two services and will mount the specified directories.
+This will download and run MongoDB and InfluxDB as daemons. The commands above will also expose the default ports of the two services to the host and will mount the specified directories as volumes inside the containers. This last operation is needed to ensure persistency.
 
 ## <a name="runningcontroller"/> Running the Controller
 
@@ -74,11 +74,21 @@ and start the controller:
 
 5G-EmPOWER uses MongoDB as the persistence layer. If you followed the instructions above you will have an instance of MongoDB running on your machine.
 
-By default the 5G-EmPOWER controller will try to the URL `mongodb://localhost:27017/empower`. If you want to use a different URL and/or login credintials you can do so by using the `--mongodb_uri` option:
+By default the 5G-EmPOWER controller will try to connect to the URL `mongodb://localhost:27017/empower`. If you want to use a different URL and/or login credentials you can do so by using the `--mongodb_uri` option:
 
 ```bash
 ./empower-runtime.py managers.persistencymanager.persistencymanager \
     --uri="mongodb://localhost:27017/empower"
+```
+
+5G-EmPOWER uses InfluxDB to store time series. If you followed the instructions above you will have an instance of InfluxDB running on your machine.
+
+By default, the 5G-EmPOWER controller will try to reach InfluxDB on `localhost` port `8086` using as `root/password` as username and password respectively. The default name for the database to be created will be `empower`. If you want to use different parameters you can do so using one or more of the following options:
+
+```bash
+./empower-runtime.py managers.timeseriesmanager.timeseriesmanager \
+    --host="localhost" --port=8086 --username="root" --password="password" \
+    --database="empower"
 ```
 
 If all the python dependencies are satisfied you should the following output:
