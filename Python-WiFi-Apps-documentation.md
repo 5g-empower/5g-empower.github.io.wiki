@@ -12,12 +12,12 @@ This section describes a set of Wi-Fi specific apps bundled with the controller.
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
-Primitive|Callbacks|Description
------------- | ------------- | ------------
-[***lvapbincounter***](#LVAPBinCounter) | `counters` | Monitor TX/RX packets/bytes to/from a given LVAP.
-[***txpbincounter***](#TXPBinCounter) | `counters` | Monitor TX packets/bytes to a given address.
-[***wifircstats***](#RCStats) | `stats`, `best_prob` | Monitor rate control statistics for a given LVAP.
-[***wifislicestats***](#SliceStats) | `stats` | Monitor statistics for a given slice.
+Primitive|Description
+------------ | ------------
+[***lvapbincounter***](#LVAPBinCounter) | Monitor TX/RX packets/bytes.
+[***txpbincounter***](#TXPBinCounter) | Monitor TX packets/bytes.
+[***wifircstats***](#RCStats) | Monitor rate control statistics.
+[***wifislicestats***](#SliceStats) | Monitor slice statistics.
 
 ## <a name="LVAPBinCounter"/> Primitive: lvapbincounter
 
@@ -33,11 +33,9 @@ sta | The LVAP to be monitored. | True | - | EtherAddress
 bins | The bins for the measurements (comma separated). | False | "8192" | String
 every | The control loop period (in ms). | False | 2000 | UUID
 
-### Callback: `counters`
+### Callback
 
-**Description:** Called when new measurements are available
-
-**Output:** a Python dictionary like this:
+An object of type `LVAPBinCounter` is passed as single parameter to all registered callback. An sample dict representation of such object is reported below:
 
 ```python
 {'rx_bytes': [2273528],
@@ -67,11 +65,9 @@ addr | The address to be monitored. | True | - | EtherAddress
 bins | The bins for the measurements (comma separated). | False | "8192" | String
 every | The control loop period (in ms). | False | 2000 | UUID
 
-### Callback: `counters`
+### Callback
 
-**Description:** Called when new measurements are available
-
-**Output:** a Python dictionary like this:
+An object of type `TXPBinCounter` is passed as single parameter to all registered callback. An sample dict representation of such object is reported below:
 
 ```python
 {'addr': EtherAddress('01-00-5E-00-00-C8'),
@@ -94,11 +90,9 @@ project_id | The project on which this app must be executed. | True | - | UUID
 sta | The LVAP to be monitored. | True | - | EtherAddress
 every | The control loop period (in ms). | False | 2000 | UUID
 
-### Callback: `rates`
+### Callback: 
 
-**Description:** Called when new measurements are available. Contains all the rate control table.
-
-**Output:** a Python dictionary like this:
+An object of type `TXPBinCounter` is passed as single parameter to all registered callback. An sample dict representation of such object is reported below:
 
 ```python
 {0: {'cur_prob': 0.0, 'prob': 28.2},
@@ -119,20 +113,9 @@ every | The control loop period (in ms). | False | 2000 | UUID
  15: {'cur_prob': 100.0, 'prob': 64.94444444444444}}
 ```
 
-### Callback: `best_prob`
+# <a name="dev"/> Using the primitives
 
-**Description:** Called when new measurements are available. Contains only the MCS with the best delivery probability.
-
-**Output:** the MCS with the best delivery probability:
-
-```python
-15
-```
-
-
-
-
-The following app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
+The following sample app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
 
 ```python
 import pprint
@@ -153,7 +136,8 @@ class TutorialPrimitives(EApp):
 
     def counters_callback(self, counters):
 
-        pprint.pprint(counters)
+        pprint.pprint(counters.to_dict())
+
         accum = []
 
         accum.append("sta %s " % counters['sta'])
@@ -170,7 +154,7 @@ class TutorialPrimitives(EApp):
 
         name = "empower.primitives.lvapbincounter.lvapbincounter"
         app = self.get_service(name, sta=lvap.addr)
-        app.add_callback("counters", self.counters_callback)
+        app.add_callback(self.counters_callback)
 
         self.counters[lvap.addr] = app
 
@@ -183,8 +167,6 @@ def launch(service_id, project_id, every=EVERY):
 
 Primitives are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing the address of the station that just joined the network.
 
-The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+The `get_service()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
 
-The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
-
-Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
+Apps that register callback will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
