@@ -1,8 +1,7 @@
 # Table of Contents
 1. [Writing a Hello, World! App](#apps)
-2. [Starting the app using the CLI](#start)
-3. [Stopping the app using the CLI](#stop)
-4. [Adding parameters to the app](#params)
+2. [Starting the app](#start)
+3. [Adding parameters to the app](#params)
 
 ## <a name="apps"/> Writing a Hello, World! App
 
