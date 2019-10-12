@@ -1,7 +1,7 @@
 # Table of Contents
 
 1. [Introduction](#introduction)
-2. [Writing a Hello, World! App](#apps)
+2. [Writing an app](#apps)
 3. [Starting the app](#start)
 4. [Adding parameters to the app](#params)
 
