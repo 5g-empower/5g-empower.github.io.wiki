@@ -37,6 +37,7 @@ Notice that there are two kinds of accounts:
  * [ProjectLVAPsHandler](#ProjectLVAPsHandler)
  * [ProjectsHandler](#ProjectsHandler)
  * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
+ * [ProjectsWiFiACLHandler](#ProjectsWiFiACLHandler)
  * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
  * [VBSHandler](#VBSHandler)
  * [WTPHandler](#WTPHandler)
@@ -428,7 +429,7 @@ Access the applications catalog.
 
 ### URLs
 
-    /api/v1/projects/([a-zA-Z0-9-]*)/catalog/?
+    /api/v1/projects/catalog/?
 
 
 ### GET
@@ -437,7 +438,34 @@ List of available applications
 
 Example URLs:
 
-     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/catalog
+     GET /api/v1/projects/catalog
+
+    {
+        empower.apps.wifimobilitymanager.wifimobilitymanager: {
+            params: {
+                service_id: {
+                    desc: "The unique UUID of the application.",
+                    mandatory: true,
+                    type: "UUID"
+                },
+                project_id: {
+                    desc: "The project on which this app must
+                        be executed.",
+                    mandatory: true,
+                    type: "UUID"
+                },
+                every: {
+                    desc: "The control loop period (in ms).",
+                    mandatory: false,
+                    default: 2000,
+                    type: "int"
+                }
+            },
+            name:
+                "empower.apps.wifimobilitymanager.wifimobilitymanager",
+            desc: "A simple Wi-Fi mobility manager."
+        }
+    }
 
 
 # <a name='EnvHandler'></a>EnvHandler ([Top](#handlers))
@@ -458,8 +486,8 @@ Example URLs:
      GET /api/v1/env
 
     {
-        "empower.services.envmanager.envmanager": {
-            "name": "empower.services.envmanager.envmanager",
+        "empower.managers.envmanager.envmanager": {
+            "name": "empower.managers.envmanager.envmanager",
             "params": {
                 "service_id": "b7d872a2-fee1-442e-b6d9-f33e5ce9fca1",
                 "every": -1
@@ -1023,6 +1051,36 @@ Example URLs:
 
     DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
         lte_slices/80
+
+
+# <a name='ProjectsWiFiACLHandler'></a>ProjectsWiFiACLHandler ([Top](#handlers))
+
+Wi-Fi ACL handler
+
+### URLs
+
+    /api/v1/projects/([a-zA-Z0-9-]*)/wifi_acl/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/wifi_acl/([a-zA-Z0-9:]*)/?
+
+
+### GET
+
+Lists all clients in the ACL.
+
+Args:
+
+    [0], the project id (mandatory)
+
+Example URLs:
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_acl/
+
+    [
+        "60:57:18:B1:A4:B8",
+        "18:5E:0F:E3:B8:68",
+        "60:F4:45:D0:3B:FC"
+    ]
 
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
@@ -1611,3 +1669,4 @@ Args:
 Example URLs:
 
     DELETE /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
+
