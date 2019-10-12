@@ -50,15 +50,7 @@ $ ./empower-ctl.py load-app \
 
 This assumes that the 5G-EmPOWER controller is running and that a project with id `52313ecb-9d00-4b7d-b873-b55d3d9ada26` has already been created.
 
-By default, the `empower-ctl.py` CLI will try to run the command as root, prompting the user for the password. If you want to execute the command as a normal user you can specify the username using the parameter `-n`:
-
-```bash
-$ ./empower-ctl.py -n foo load-app \
-  --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  --name=empower.apps.helloworld2.helloworld2
-```
-
-In both cases, the output should be something like this:
+The output should be something like this:
 
 ```bash
 app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
