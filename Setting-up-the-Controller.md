@@ -157,7 +157,7 @@ If all the python dependencies are satisfied you should the following output:
 ...
 ```
 
-If some packages are missing you should install them using either the Python package manager (pip) or your distribution package manager. Make sure to install the Python3 version of the missing package.
+If some packages are missing you should install them using either the Python package manager (pip) or your distribution package manager. 
 
 The controller web interface can be reached at: http://127.0.0.1:8888/
 
