@@ -298,17 +298,10 @@ name empower.primitives.wifislicestats.wifislicestats
   params:
     slice_id: The slice to monitor. Default: 0. Type: int. Mandatory: False.
     every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
-name empower.tutorials.events.events
-  desc: Tutorial: Events.
-  params:
-name empower.tutorials.helloworld.helloworld
-  desc: Tutorial: Hello! World.
+name empower.apps.helloworld.helloworld
+  desc: Hello! World app.
   params:
     message: The message to be printed. Default: World. Type: string. Mandatory: False.
-    every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
-name empower.tutorials.primitives.primitives
-  desc: Tutorial: Primitives.
-  params:
     every: The control loop period (in ms). Default: 2000. Type: int. Mandatory: False.
 ```
 
@@ -336,14 +329,14 @@ You can load an app with the following command:
 ```bash
 $ ./empower-ctl.py load-app
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  --name=empower.tutorials.helloworld.helloworld
+  --name=empower.apps.helloworld.helloworld
 ```
 
 The output should be something like this:
 
 ```bash
 app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
-  name: empower.tutorials.helloworld.helloworld
+  name: empower.apps.helloworld.helloworld
   params:
     message: World
     every: 2000
@@ -380,7 +373,7 @@ The output should be something like this:
 
 ```bash
 app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
-  name: empower.tutorials.helloworld.helloworld
+  name: empower.apps.helloworld.helloworld
   params:
     message: World
     every: 2000
@@ -445,7 +438,7 @@ App/workers' parameters are specified after the name of the app/worker. For exam
 ```bash
 $ ./empower-ctl.py load-app \
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
-  --name=empower.tutorials.helloworld.helloworld \
+  --name=empower.apps.helloworld.helloworld \
   --message=Bob
 ```
 
