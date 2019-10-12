@@ -254,7 +254,7 @@ project id 0af0483e-960f-4dc3-b997-d6380f3db6b1 DELETED
 
 ## <a name="start_apps_workers"/> Starting apps and workers
 
-Apps are Python services executed within a certain project. Conversely, workers are system-wide services. You can think of workers as system daemons performing a certain task in the background. Apps are instead the equivalent of an application executed by a certain user of a system.
+Apps are services executed within a certain project. Conversely, workers are controller-wide services. You can think of workers as system daemons performing a certain task in the background and apps as general-purpose applications executed by a certain user of a system.
 
 The Developers section of this Wiki explains how to write new [apps](Python-WiFi-Apps-documentation) and [workers](Python-WiFi-Workers-documentation) in this section we will show how to list, start, and stop them using the CLI.
 
