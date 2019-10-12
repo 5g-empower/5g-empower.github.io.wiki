@@ -1,69 +1,14 @@
-# Introduction
+# Table of Contents
 
-This section describes a set of Wi-Fi specific apps bundled with the controller. The main purpose of this set of apps is to abstract the 5G-EmPOWER SBi which can be too low-level for most apps.
+1. [Introduction](#introduction)
+2. [List of primitives](#primitives)
+3. [Using the primitives](#dev)
 
-All apps described in this section are non–blocking and, as such, they immediately return control to the calling app. Primitives may support callbacks allowing programmers to be notified when certain events occur.
+# <a name="introduction"/> Introduction
 
-Most primitives are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the primitive being scheduled only once.
+This section describes a set of Wi-Fi specific apps bundled with the controller. The main purpose of this set of apps is to abstract the 5G-EmPOWER SBi which can be too low-level for most apps. We will refer to these apps as `primitives` in the rest of this section.
 
-The following app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
-
-```python
-import pprint
-
-from empower.core.app import EApp
-from empower.core.app import EVERY
-
-
-class TutorialPrimitives(EApp):
-
-    def __init__(self, service_id, project_id, every=EVERY):
-
-        super().__init__(service_id=service_id,
-                         project_id=project_id,
-                         every=every)
-
-        self.counters = {}
-
-    def counters_callback(self, counters):
-
-        pprint.pprint(counters)
-        accum = []
-
-        accum.append("sta %s " % counters['sta'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-        accum.append("rx_packets %s " % counters['rx_packets'])
-        accum.append("rx_bytes %s " % counters['rx_bytes'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-
-        self.log.info("New counters: %s", "".join(accum))
-
-    def lvap_join(self, lvap):
-        """Called when an LVAP joins."""
-
-        name = "empower.primitives.lvapbincounter.lvapbincounter"
-        app = self.get_service(name, sta=lvap.addr)
-        app.add_callback("counters", self.counters_callback)
-
-        self.counters[lvap.addr] = app
-
-
-def launch(service_id, project_id, every=EVERY):
-   return TutorialPrimitives(service_id=service_id,
-                              project_id=project_id,
-                              every=every)
-```
-
-Primitives are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing the address of the station that just joined the network.
-
-The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
-
-The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
-
-Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
-
-# List of primitives
+# <a name="primitives"/> List of primitives
 
 The following table lists the 5G-EmPOWER Wi-Fi primitives.
 
@@ -182,3 +127,63 @@ every | The control loop period (in ms). | False | 2000 | UUID
 ```python
 15
 ```
+
+
+
+
+The following app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
+
+```python
+import pprint
+
+from empower.core.app import EApp
+from empower.core.app import EVERY
+
+
+class TutorialPrimitives(EApp):
+
+    def __init__(self, service_id, project_id, every=EVERY):
+
+        super().__init__(service_id=service_id,
+                         project_id=project_id,
+                         every=every)
+
+        self.counters = {}
+
+    def counters_callback(self, counters):
+
+        pprint.pprint(counters)
+        accum = []
+
+        accum.append("sta %s " % counters['sta'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("rx_packets %s " % counters['rx_packets'])
+        accum.append("rx_bytes %s " % counters['rx_bytes'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+        accum.append("tx_packets %s " % counters['tx_packets'])
+
+        self.log.info("New counters: %s", "".join(accum))
+
+    def lvap_join(self, lvap):
+        """Called when an LVAP joins."""
+
+        name = "empower.primitives.lvapbincounter.lvapbincounter"
+        app = self.get_service(name, sta=lvap.addr)
+        app.add_callback("counters", self.counters_callback)
+
+        self.counters[lvap.addr] = app
+
+
+def launch(service_id, project_id, every=EVERY):
+   return TutorialPrimitives(service_id=service_id,
+                              project_id=project_id,
+                              every=every)
+```
+
+Primitives are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive, followed by all the parameters required by the primitive itself passed by _name_. In this example, we are passing the address of the station that just joined the network.
+
+The `primitives()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
+
+The `lvapbincounter` primitive supports the `counters` callback. Apps that register to this callback using the `add_callback()` method will be notified every time a new measurement is available. Also the `add_callback()` is idempotent.
+
+Give a look at [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/primitives/primitives.py) app for more examples about how to use primitives.
