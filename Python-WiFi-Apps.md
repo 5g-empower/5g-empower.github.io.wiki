@@ -6,7 +6,9 @@
 
 # <a name="introduction"/> Introduction
 
-This section describes a set of Wi-Fi specific apps bundled with the controller. The main purpose of this set of apps is to abstract the 5G-EmPOWER SBi which can be too low-level for most apps. We will refer to these apps as `primitives` in the rest of this section.
+This section describes a set of Wi-Fi specific apps bundled with the controller. We remind the reader that an app is a 5G-EmPOWER service that is bound to a specific project.
+
+The main purpose of this set of apps is to abstract the 5G-EmPOWER SBi which can be too low-level for most apps. We will refer to these apps as `primitives` in the rest of this section.
 
 # <a name="primitives"/> List of primitives
 
