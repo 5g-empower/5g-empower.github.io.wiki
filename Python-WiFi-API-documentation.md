@@ -211,5 +211,3 @@ This will simply print
 ```shell
 WTP 00:0D:B9:30:3E:18 connected!
 ```
-
-Give a look at the [this](https://github.com/5g-empower/empower-runtime/blob/master/empower/tutorials/events/events.py) app for more examples about how to use events.
