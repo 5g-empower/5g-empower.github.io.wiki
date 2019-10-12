@@ -1,8 +1,8 @@
 # Table of Contents
 1. [Hardware Requirements](#requiredhardware)
 2. [Software Requirements](#requiredpackages)
-3. [Running Controller](#runningcontroller)
-4. [Configuration Process](#configuration)
+3. [Running the Controller](#runningcontroller)
+4. [Configuring the Controller](#configuration)
 
 ## <a name="requiredhardware"/> Hardware Requirements
 
@@ -159,11 +159,11 @@ If all the python dependencies are satisfied you should the following output:
 
 If some packages are missing you should install them using either the Python package manager (pip) or your distribution package manager. 
 
+## <a name="configuration"/> Configuring the Controller
+
 The controller web interface can be reached at: http://127.0.0.1:8888/
 
 ![5G-EmPOWER Web GUI](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerMainPage.png)
-
-## <a name="configuration"/> Configuration Process
 
 The first time the controller is initialized, three accounts are automatically created:
 
@@ -214,11 +214,11 @@ Click on the (+) icon and specify a human-readable description of this project a
 
 ![Create a new Project](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerAddNewTenant.png)
 
-Notice how from this form you can also specify a PLMN id. This is necessary if you plan to use LTE features of the platform. Otherwise, this field can be left empty. If specified the PLMN id must be the same of the one specified in the EPC configuration.
+Notice how from this form you can also specify a PLMN id. This is necessary if you plan to use LTE features of the platform. Otherwise, this field can be left empty. If specified the PLMN id must be the same as the one specified in the EPC configuration.
 
-### Access control
+### Access control (only for Wi-Fi networks)
 
-The open-source version of 5G-EmPOWER does not support WPA authentication, so you must specify the list of MAC address that can connect to any of slices defined in the controller (by default nobody can associate). To do so click on the "ACL" tab of the project and specify the clients MAC addresses that are allowed to use the network.
+The open-source version of 5G-EmPOWER does not support WPA authentication, so you must specify the list of MAC addresses that can connect to each of the projects (by default nobody can associate). To do so click on the "ACL" tab of the project and specify the clients MAC addresses that are allowed to use the network.
 
 ![Access control](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerAddACL.png)
 
