@@ -9,7 +9,7 @@
 
 All sub-components of the 5G-EmPOWER controller are written as services. A 5G-EmPOWER service typically consists of a single Python class and a `launch` method. Within the 5G-EmPOWER terminology, two types of services can exist: apps and workers.
 
-Apps are services executed within a certain project. Conversely, workers are controller-wide services. You can think of workers as system daemons performing a certain task in the background and apps as general-purpose applications executed by a certain user of a system.
+Apps are services bound to a certain project. Conversely, workers are services that are not bound to any project. You can think of workers as system daemons performing a certain task in the background and apps as general-purpose applications executed by a certain user of a system.
 
 All services are non–blocking and, as such, once launched immediately return control to the calling process. 
 
