@@ -1,7 +1,7 @@
 # Table of Contents
 
 1. [Introduction](#introduction)
-2. [Writing an app](#apps)
+2. [Writing an app](#app)
 3. [Starting the app](#start)
 4. [Adding parameters to the app](#params)
 
@@ -17,7 +17,7 @@ Services support callbacks allowing programmers to be notified when certain even
 
 Most services are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the service being scheduled only once.
 
-## <a name="apps"/> Writing a Hello, World! App
+## <a name="app"/> Writing an app
 
 The listing below shows a simple App which periodically prints the "Hello! World." message.
 
