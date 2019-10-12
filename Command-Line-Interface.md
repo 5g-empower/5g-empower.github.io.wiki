@@ -9,7 +9,7 @@
 7. [Delete projects](#delete_projects)
 8. [Starting apps and workers](#start_apps_workers)
 9. [Stopping app and workers](#stop_apps_workers)
-10. [Configuring apps and workers parameters](#configure_apps_workers)
+10. [Configuring apps and workers](#configure_apps_workers)
 
 ## <a name="basics"/> Basics
 
@@ -427,7 +427,7 @@ The output should be something like this:
 worker id 9d75fddd-9fec-47f8-bd5e-0cb36b1579d6 status STOPPED
 ```
 
-## <a name="configure_apps_workers"/> Configuring apps and workers parameters
+## <a name="configure_apps_workers"/> Configuring apps and workers
 
 Apps and workers can have additional configuration parameters. For example, the `helloworld` app has an optional parameter that can be used to customize the hello message.
 
