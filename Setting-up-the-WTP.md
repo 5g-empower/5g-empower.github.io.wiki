@@ -11,7 +11,7 @@ One or more WiFi Access Points capable of running OpenWRT 19.07 with at least on
 
 One PC running a recent Linux distribution will is needed to build the firmware. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to build the firmware.
 
-The reference operating system for this guide is Ubuntu 18.04 Server or newer.
+The reference operating system for this guide is Ubuntu 19.10.
 
 ## <a name="requiredpackages"/> Software Requirements
 
