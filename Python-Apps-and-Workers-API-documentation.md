@@ -1,11 +1,21 @@
 # Table of Contents
-1. [Writing a Hello, World! App](#apps)
-2. [Starting the app](#start)
-3. [Adding parameters to the app](#params)
+
+1. [Introduction](#introduction)
+2. [Writing a Hello, World! App](#apps)
+3. [Starting the app](#start)
+4. [Adding parameters to the app](#params)
+
+## <a name="introduction"/> Introduction
+
+Apps are services executed within a certain project. Conversely, workers are controller-wide services. You can think of workers as system daemons performing a certain task in the background and apps as general-purpose applications executed by a certain user of a system.
+
+Services are non–blocking and, as such, once launched immediately return control to the calling process. 
+
+Services support callbacks allowing programmers to be notified when certain events occur.
+
+Most services are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the service being scheduled only once.
 
 ## <a name="apps"/> Writing a Hello, World! App
-
-Apps are Python services executed within a certain project. Apps can be loaded using the controller REST interface, the Web GUI, or using the CLI.
 
 A 5G-EmPOWER App typically consists of a single Python class and a `launch` method. The listing below shows a simple EmPOWER App which periodically prints the "Hello! World." message.
 
