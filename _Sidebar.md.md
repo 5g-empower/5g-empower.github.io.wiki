@@ -19,7 +19,7 @@
 
 **Developers**
 * [REST API](REST-API-documentation)
-* [Python Apps API](Python-Apps-API-documentation)
+* [Python Apps/Workers API](Python-Apps-Workers-API-documentation)
 * [Python WiFi API](Python-WiFi-API-documentation)
 * [Python WiFi Primitives](Python-WiFi-Primitives-documentation)
 * [Python WiFi Workers](Python-WiFi-Workers-documentation)
