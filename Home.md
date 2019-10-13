@@ -2,7 +2,7 @@
 
 **Please use the sidebar on the right to navigate through this WIKI.**
 
-5G-EmPOWER is an open Mobile Network Operating System. Its flexible architecture and the high-level programming APIs allow for fast prototyping of novel services and applications.
+5G-EmPOWER is a Software-Defined Networking Platform for 5G Radio Access Networks. 5G-EmPOWER provides an open ecosystem where new 5G services can be tested in realistic conditions. 5G-EmPOWER is released under an APACHE 2.0 License.
 
 The 5G-EmPOWER Mobile Network Operating System consists of the following components:
 
