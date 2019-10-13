@@ -11,16 +11,10 @@ This guide assumes that you have Docker installed and correctly configured on yo
 You can start the `empower-runtime` and all its dependencies with the following commands:
 
 ```bash
-docker run -d -p 27017:27017 --name=mongo -v ~/Docker/mongodb:/data/db mongo
-
-docker run -d -p 8086:8086 --name=influxdb -v ~/Docker/influxdb:/var/lib/influxdb \
-influxdb
-
-docker run -d -p 3000:3000 --name=grafana --user 1000:1000 \
--v ~/Docker/grafana:/var/lib/grafana grafana/grafana
-
-docker run -d -p 8888:8888 -p 5533:5533 -p 4433:4433 --name=runtime \
-winlab/empower-runtime
+docker run -d --net host -v ~/Docker/mongodb:/data/db mongo
+docker run -d --net host -v ~/Docker/influxdb:/var/lib/influxdb influxdb
+docker run -d --net host --user 1000:1000 -v ~/Docker/grafana:/var/lib/grafana grafana/grafana
+docker run -d --net host --name=runtime winlab/empower-runtime
 ```
 
 The commands above will start the `empower-runtime` together with some dependencies. We are also starting `grafana` in that it is a useful tool to visualize the time series stored in `influxdb`.
