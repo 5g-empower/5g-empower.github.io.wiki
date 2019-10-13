@@ -7,7 +7,6 @@
 5. [Mobility Management](#handovers)
 6. [Events](#events)
 7. [Primitives and Workers](#sbi)
-8. [Tutorial](#tutorial)
 
 # <a name="overview"/>Overview
 
@@ -17,7 +16,6 @@ In this section:
 * we illustrate how to write a simple mobility management application
 * we introduce the events supported by the controller
 * we introduce a set of applications and workers bundled with the controller
-* we illustrate how to use events and services 
 
 <a name="wtp"/>
 
@@ -482,9 +480,9 @@ An object of type `TXPBinCounter` is passed as single parameter to all registere
  'sta': EtherAddress('60:F4:45:D0:3B:FC')}
 ```
 
-#### <a name="SliceStats"/> Primitive: slicestats
+#### <a name="SliceStats"/> Primitive: wifislicestats
 
-The `slicestats` primitive allows programmers to track the statistics for a given slice.
+The `wifislicestats` primitive allows programmers to track the statistics for a given slice.
 
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
@@ -496,22 +494,20 @@ every | The control loop period (in ms). | False | 2000 | UUID
 An object of type `SliceStats` is passed as single parameter to all registered callbacks. An sample dict representation of such object is reported below:
 
 ```python
-{0: {'cur_prob': 0.0, 'prob': 28.2},
- 1: {'cur_prob': 0.0, 'prob': 18.75},
- 2: {'cur_prob': 0.0, 'prob': 14.061111111111112},
- 3: {'cur_prob': 0.0, 'prob': 0.0},
- 4: {'cur_prob': 0.0, 'prob': 9.655555555555555},
- 5: {'cur_prob': 0.0, 'prob': 0.0},
- 6: {'cur_prob': 0.0, 'prob': 21.31111111111111},
- 7: {'cur_prob': 100.0, 'prob': 41.63333333333333},
- 8: {'cur_prob': 100.0, 'prob': 35.544444444444444},
- 9: {'cur_prob': 0.0, 'prob': 17.394444444444446},
- 10: {'cur_prob': 0.0, 'prob': 9.183333333333334},
- 11: {'cur_prob': 100.0, 'prob': 43.75},
- 12: {'cur_prob': 0.0, 'prob': 4.394444444444445},
- 13: {'cur_prob': 0.0, 'prob': 5.8},
- 14: {'cur_prob': 100.0, 'prob': 36.611111111111114},
- 15: {'cur_prob': 100.0, 'prob': 64.94444444444444}}
+{'name': 'empower.primitives.wifislicestats.wifislicestats',
+ 'params': {'every': 2000,
+            'project_id': UUID('52313ecb-9d00-4b7d-b873-b55d3d9ada26'),
+            'service_id': UUID('6db449a9-08a1-4a18-98d4-3b242c2270bf'),
+            'slice_id': 0},
+ 'slice_id': 0,
+ 'stats': {EtherAddress('00:0D:B9:30:3E:18'): {0: {'deficit_used': 0,
+                                                   'max_queue_length': 0,
+                                                   'tx_bytes': 0,
+                                                   'tx_packets': 0},
+                                               1: {'deficit_used': 14262152,
+                                                   'max_queue_length': 39,
+                                                   'tx_bytes': 2153602,
+                                                   'tx_packets': 5346}}}}
 ```
 
 ### <a name="sbi"/> Workers
@@ -538,56 +534,3 @@ The `wifichannelstats` worker tracks the time spent by each WTP in transmission,
 Parameter|Description|Mandatory|Default|Type
 ------------ | ------------- | ------------- | ------------ | ------------
 every | The control loop period (in ms). | False | 2000 | Int
-
-# <a name="tutorial"/> Tutorial
-
-The following sample app starts the `lvapbincounter` primitive every time a new LVAP joins the network:
-
-```python
-import pprint
-
-from empower.core.app import EApp
-from empower.core.app import EVERY
-
-
-class TestApp(EApp):
-
-    def __init__(self, service_id, project_id, every=EVERY):
-
-        super().__init__(service_id=service_id,
-                         project_id=project_id,
-                         every=every)
-
-        self.counters = {}
-
-    def counters_callback(self, counters):
-
-        pprint.pprint(counters.to_dict())
-
-        accum = []
-
-        accum.append("sta %s " % counters['sta'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-        accum.append("rx_packets %s " % counters['rx_packets'])
-        accum.append("rx_bytes %s " % counters['rx_bytes'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-        accum.append("tx_packets %s " % counters['tx_packets'])
-
-        self.log.info("New counters: %s", "".join(accum))
-
-    def lvap_join(self, lvap):
-        """Called when an LVAP joins."""
-
-        name = "empower.primitives.lvapbincounter.lvapbincounter"
-        app = self.get_service(name, sta=lvap.addr)
-        app.add_callback(self.counters_callback)
-
-        self.counters[lvap.addr] = app
-
-
-def launch(service_id, project_id, every=EVERY):
-   return TestApp(service_id=service_id,
-                  project_id=project_id,
-                  every=every)
-```
-
