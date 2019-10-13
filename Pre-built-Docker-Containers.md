@@ -19,9 +19,7 @@ influxdb
 docker run -d -p 3000:3000 --name=grafana --user 1000:1000 \
 -v ~/Docker/grafana:/var/lib/grafana grafana/grafana
 
-sleep 2
-
-docker run -d -p 8888:888 -p 5533:5533 -p 4433:4433 --name=runtime \
+docker run -d -p 8888:8888 -p 5533:5533 -p 4433:4433 --name=runtime \
 winlab/empower-runtime
 ```
 
