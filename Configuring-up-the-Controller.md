@@ -1,3 +1,8 @@
+# Table of Contents
+1. [Web GUI](#gui)
+2. [Adding the WTPs/VBSes](#devices)
+
+## <a name="gui"/> Web GUI
 
 The controller web interface can be reached at: http://127.0.0.1:8888/
 
@@ -13,7 +18,7 @@ The first time the controller is initialized, three accounts are automatically c
 
 The first account has administrator privileges, while the other two are user accounts.
 
-### Adding the WTPs/VBSes
+## <a name="devices"/> Adding the WTPs/VBSes
 
 Log in as root and click on the Device menu entry and then on WTPs or VBSes.
 
