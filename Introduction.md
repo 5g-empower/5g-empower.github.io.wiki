@@ -23,19 +23,19 @@ The figure below sketches the 5G-EmPOWER system architecture.
 
 ![5G-EmPOWER Architecture](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/empower_arch.png)
 
-Here follow some of the main features of the 5G-EmPOWER Controller:
+Here follow some of the main features of the Controller:
 
-**Soft State.** All the state is kept within the network in a distributed fashion and is synchronized when WTPs and VBSes connect to the 5G-EmPOWER Controller. As a result, the 5G-EmPOWER Controller can be hot-swapped with another instance without affecting the active clients. Moreover, the network itself can still function at its last known state even if the 5G-EmPOWER Controller becomes unavailable.
+* **Soft State.** All the state is kept within the network in a distributed fashion and is synchronized when WTPs and VBSes connect to the Controller. As a result, the Controller can be hot-swapped with another instance without affecting the active clients. Moreover, the network itself can still function at its last known state even if the Controller becomes unavailable.
 
-**Modular Architecture.** Except for the logging subsystem, every other task supported by the 5G-EmPOWER Controller is implemented as a plugin (i.e., a Python module) that can be loaded at runtime. 
+* **Modular Architecture.** Except for the logging subsystem, every other task supported by the 5G-EmPOWER Controller is implemented as a plugin (i.e., a Python module) that can be loaded at runtime. 
 
-**Slicing.** Multiple logical virtual networks, or slices, can be instantiated on top of the same physical infrastructure. A slice is a virtual network with its radio resources. Applications are instantiated in one or more virtual networks and can only affect the state of the wireless clients associated with that network.
+* **Slicing.** Multiple logical virtual networks, or slices, can be instantiated on top of the same physical infrastructure. A slice is a virtual network with its radio resources. Applications are instantiated in one or more virtual networks and can only affect the state of the wireless clients associated with that network.
 
 <a name="openempower"/>
 
 ## OpenEmpower protocol
 
-To connect to the 5G-EmPOWER controller, WTPs and VBSes must implement the vendor-neutral OpenEmpower. The actual implementation of the OpenEmpower protocol is data-path-dependent. More information about the protocol can be found here:
+To connect to the controller, WTPs and VBSes must implement the vendor-neutral OpenEmpower. The actual implementation of the OpenEmpower protocol is data-path-dependent. More information about the protocol can be found here:
 
     Estefania Coronado, Shah Nawaz Khan, and Roberto Riggio, "5G-EmPOWER: A 
     Software-Defined Networking Platform for 5G Radio Access Networks", in 
