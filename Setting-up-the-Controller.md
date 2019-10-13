@@ -46,7 +46,7 @@ This will download and run MongoDB and InfluxDB as daemons. The commands above w
 
 ## <a name="runningcontroller"/> Running the Controller
 
-Clone the 5G-EmPOWER Runtime repository:
+Clone the `empower-runtime` repository:
 
 ```
 git clone https://github.com/5g-empower/empower-runtime.git
@@ -58,7 +58,7 @@ This will create a directory named `empower-runtime` which from now on will be r
 sudo ln -sf $TOPDIR/conf/ /etc/empower
 ```
 
-Make sure to replace $TOPDIR with the **full path** to the directory where you cloned the 5G-EmPOWER runtime.
+Make sure to replace $TOPDIR with the **full path** to the directory where you cloned the `empower-runtime` repository.
 
 Change to the controller directory:
 
