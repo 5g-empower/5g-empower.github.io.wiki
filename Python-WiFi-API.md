@@ -12,10 +12,10 @@
 
 In this section:
 
-* we introduce the `WTPs`, `LVAPs`, and `Resource Blocks` concepts
-* we illustrate how to write a simple mobility management application
-* we introduce the events supported by the controller
-* we introduce a set of applications and workers bundled with the controller
+* We introduce the `WTPs`, `LVAPs`, and `Resource Blocks` concepts
+* We illustrate how to write a simple mobility management application
+* We introduce the events supported by the controller
+* We introduce a set of applications and workers bundled with the controller
 
 <a name="wtp"/>
 
@@ -48,7 +48,7 @@ In this case, there are two WTPs available, one connected and the other disconne
 
 # <a name="lvap"/> Light Virtual Access Point Abstraction
 
-The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network will trigger the creation of a new LVAP. An LVAP is a per-client virtual access point which simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
+The LVAP abstraction provides a high–level interface for wireless clients state management. A client attempting to join the network will trigger the creation of a new LVAP. An LVAP is a per-client virtual access point that simplifies network management and introduces seamless mobility support, i.e., the LVAP abstraction captures the complexities of the IEEE 802.11 protocol stack such as handling of client associations, authentication, and handovers. 
 
 More specifically, every newly received probe request frame from a client at a WTP is forwarded to the controller which may trigger the generation of a probe response frame through the creation of an LVAP at the requesting WTP. The LVAP will thus become a potential candidate AP for the client to perform an association. 
 
@@ -233,7 +233,7 @@ WTP 00:0D:B9:30:3E:18 connected!
 
 ## <a name="sbi"/> Primitives and Workers
 
-This section describes a set of Wi-Fi specific services bundled with the controller. The main purpose of this set of services is to abstract the access to the 5G-EmPOWER SBi which can be too low-level for most general-purpose apps. In order to avoid confusion with general-purpose apps, in the rest of this section, we will use the term `primitive` to refer to an app that uses the 5G-EmPOWER SBi.
+This section describes a set of Wi-Fi specific services bundled with the controller. The main purpose of this set of services is to abstract the access to the 5G-EmPOWER SBi which can be too low-level for most general-purpose apps. To avoid confusion with general-purpose apps, in the rest of this section, we will use the term `primitive` to refer to an app that uses the 5G-EmPOWER SBi.
 
 Both primitives and workers are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive or of the worker, followed by all the parameters required by the primitive/worker itself passed by _name_. 
 
@@ -265,7 +265,7 @@ def TestApp(service_id, project_id, every=-1):
 
 The `get_service()` method is idempotent, meaning that, if called with the same parameters, it will always return the same instance of the primitive. As a result, if the same station leaves and joins the network several times there will be only one instance of the `lvapbincounter` primitive.
 
-Apps can register callbacks in order to be notified when a certain event happens. For example, the `lvapbincounter` primitive generates a callback every time a new measurement is available. Also the `add_callback()` method is idempotent.
+Apps can register callbacks to be notified when a certain event happens. For example, the `lvapbincounter` primitive generates a callback every time a new measurement is available. Also the `add_callback()` method is idempotent.
 
 ### <a name="sbi"/> Primitives
 
@@ -278,7 +278,7 @@ Primitive|Description
 [***wifircstats***](#RCStats) | Monitor rate control statistics.
 [***wifislicestats***](#SliceStats) | Monitor slice statistics.
 
-#### <a name="LVAPBinCounter"/> Primitive: lvapbincounter
+#### <a name="LVAPBinCounter"/> LVAP Bin Counter
 
 The `lvapbincounter` primitive allows programmers to track the traffic exchanged by a certain LVAP and to use binning to aggregate such information by frame length (useful in wireless networks since short packets incur higher transmission overheads).
 
@@ -311,7 +311,7 @@ An object of type `LVAPBinCounter` is passed as single parameter to all register
  'sta': EtherAddress('60:F4:45:D0:3B:FC')}
 ```
 
-#### <a name="TXPBinCounter"/> Primitive: txpbincounter
+#### <a name="TXPBinCounter"/> TXP Bin Counter
 
 The `txpbincounter` primitive allows programmers to track the traffic transmitted to a given address to use binning to aggregate such information by frame length. 
 
@@ -344,7 +344,7 @@ An object of type `TXPBinCounter` is passed as single parameter to all registere
             'service_id': UUID('941a6362-8b74-4421-89b9-86ba35c7f138')}}
 ```
 
-#### <a name="RCStats"/> Primitive: wifircstats
+#### <a name="RCStats"/> Wi-Fi Rate Control Stats
 
 The `wifircstats` primitive allows programmers to track the rate control statistics for a given LVAP.
 
@@ -480,7 +480,7 @@ An object of type `TXPBinCounter` is passed as single parameter to all registere
  'sta': EtherAddress('60:F4:45:D0:3B:FC')}
 ```
 
-#### <a name="SliceStats"/> Primitive: wifislicestats
+#### <a name="SliceStats"/> Wi-Fi Slice Stats
 
 The `wifislicestats` primitive allows programmers to track the statistics for a given slice.
 
