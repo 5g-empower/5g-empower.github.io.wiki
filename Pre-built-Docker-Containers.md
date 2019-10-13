@@ -4,7 +4,7 @@ The following containers are available:
 
 * [empower-runtime](#runtime) ([DockerHub](https://cloud.docker.com/u/winlab/repository/docker/winlab/empower-runtime))
 
-This guide assume that you have Docker installed and correctely configured on your machine.
+This guide assumes that you have Docker installed and correctly configured on your machine.
 
 ## <a name="runtime"/> empower-runtime
 
@@ -22,4 +22,4 @@ sleep 2
 docker run -d -p 8888:888 -p 5533:5533 -p 4433:4433 --name=runtime winlab/empower-runtime
 ```
 
-The commands above will start the `empower-runtime` together with some dependencies. We are also start `grafana` in that it is a useful tool to visualize the time series stored in `influxdb`.
+The commands above will start the `empower-runtime` together with some dependencies. We are also starting `grafana` in that it is a useful tool to visualize the time series stored in `influxdb`.
