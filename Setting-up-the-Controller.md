@@ -28,18 +28,18 @@ sudo pip3 install tornado construct pymodm influxdb
 
 The controller depends on MongoDB to store its configuration and on InfluxDB to store time series. This guide assumes that you have Docker installed and configured in your system.
 
-Before starting the two containers it is strongly recommended to create some directories that can be mounted as volumes in the containers:
+Before starting the containers you must create the directories to be mounted as volumes:
 
 ```bash
-mkdir -p ~/Docker/mongodb_data
-mkdir -p ~/Docker/influxdb_data
+mkdir -p ~/Docker/mongodb
+mkdir -p ~/Docker/influxdb
 ```
 
 You can install and run both MongoDB and InfluxDB by running:
 
 ```bash
-docker run -d -p 27017:27017 -v ~/Docker/mongodb_data:/data/db mongo
-docker run -d -p 8086:8086 -v ~/Docker/influxdb_data:/var/lib/influxdb influxdb
+docker run -d -p 27017:27017 -v ~/Docker/mongodb:/data/db mongo
+docker run -d -p 8086:8086 -v ~/Docker/influxdb:/var/lib/influxdb influxdb
 ```
 
 This will download and run MongoDB and InfluxDB as daemons. The commands above will also expose the default ports of the two services to the host and will mount the specified directories as volumes inside the containers. This last operation is needed to ensure persistency.
