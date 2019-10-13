@@ -8,6 +8,14 @@ This guide assumes that you have Docker installed and correctly configured on yo
 
 ## <a name="runtime"/> empower-runtime
 
+Before starting the containers you must create the directories to be mounted as volumes:
+
+```bash
+mkdir -p ~/Docker/mongodb
+mkdir -p ~/Docker/influxdb
+mkdir -p ~/Docker/grafana
+```
+
 You can start the `empower-runtime` and all its dependencies with the following commands:
 
 ```bash
