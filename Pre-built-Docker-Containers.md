@@ -26,3 +26,8 @@ docker run -d --net host winlab/empower-runtime
 ```
 
 The commands above will start the `empower-runtime` together with some dependencies. We are also starting `grafana` in that it is a useful tool to visualize the time series stored in `influxdb`.
+
+For the configuration of the controller you can refer to [this](Configuring-up-the-Controller) page.
+
+
+
