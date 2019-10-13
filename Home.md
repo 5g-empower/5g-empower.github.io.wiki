@@ -6,7 +6,7 @@
 
 The 5G-EmPOWER Mobile Network Operating System consists of the following components:
 
-* empower-runtime, the Python-based 5G-EmPOWER SD-RAN controller. This allows network apps to control Wi-Fi APs and LTE eNBs using either the controller [REST](https://github.com/5g-empower/5g-empower.github.io/wiki/REST-API-documentation) interface or the [Python](https://github.com/5g-empower/5g-empower.github.io/wiki/Python-API-documentation) SDK.
+* empower-runtime, the Python-based 5G-EmPOWER SD-RAN controller. This allows network apps to control Wi-Fi APs and LTE eNBs using either the controller [REST](REST-API) interface or the [Python](Python-API) SDK.
 * empower-lvap-agent, the 5G-EmPOWER Wi-Fi agent. This agent allows controlling Wi-Fi access points using the empower-runtime. While in principle it is possible to install this agent on any Linux box you will avoid a lot of pain if you use our OpenWRT branch which includes all the necessary Kernel patches.
 * empower-enb-agent, the 5G-EmPOWER LTE agent library. This agent allows controlling LTE eNBs using the empower-runtime. The agent can be integrated with any LTE stack however for the moment we officially support only [srsLTE](https://www.srslte.com/).
 * empower-srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
