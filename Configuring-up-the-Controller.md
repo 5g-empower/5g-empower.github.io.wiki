@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Web GUI](#gui)
 2. [Adding the WTPs/VBSes](#devices)
-3. [Creating a new project](#create)
+3. [Creating a new project](#project)
 4. [Access control (only for Wi-Fi networks)](#acl)
 
 ## <a name="gui"/> Web GUI
