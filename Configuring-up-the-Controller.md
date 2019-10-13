@@ -1,6 +1,8 @@
 # Table of Contents
 1. [Web GUI](#gui)
 2. [Adding the WTPs/VBSes](#devices)
+3. [Creating a new project](#create)
+4. [Access control (only for Wi-Fi networks)](#acl)
 
 ## <a name="gui"/> Web GUI
 
@@ -43,7 +45,7 @@ The device identifiers are the following
 - WTPs: the MAC address of the OpenVSwitch bridge (br-ovs).
 - VBSes: the eNodeB id represented as a MAC address, for example, if the eNodeB id is 0xe21 then its MAC address representation will be 00:00:00:00:0E:21.
 
-### Creating a new project
+## <a name="project"/> Creating a new project
 
 The 5G-EmPOWER Controller can run multiple virtual networks on top of the same physical infrastructure. Each virtual network is called `Project` in 5G-EmPOWER terminology.
 
@@ -59,7 +61,7 @@ Click on the (+) icon and specify a human-readable description of this project a
 
 Notice how from this form you can also specify a PLMN id. This is necessary if you plan to use LTE features of the platform. Otherwise, this field can be left empty. If specified the PLMN id must be the same as the one specified in the EPC configuration.
 
-### Access control (only for Wi-Fi networks)
+## <a name="acl"/> Access control (only for Wi-Fi networks)
 
 The open-source version of 5G-EmPOWER does not support WPA authentication, so you must specify the list of MAC addresses that can connect to each of the projects (by default nobody can associate). To do so click on the "ACL" tab of the project and specify the clients MAC addresses that are allowed to use the network.
 
