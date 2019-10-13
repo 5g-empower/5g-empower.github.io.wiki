@@ -10,7 +10,7 @@
 
 **Downloads**
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
-<!-- * [Pre-built Docker Containers](Pre-built-Docker-Containers) -->
+* [Pre-built Docker Containers](Pre-built-Docker-Containers)
 
 **Slicing**
 * [Wi-Fi Slicing](Wi-Fi-Slicing)
