@@ -4,7 +4,7 @@
 
 5G-EmPOWER is a Software-Defined Networking Platform for 5G Radio Access Networks. Its flexible architecture provides an open ecosystem where new 5G services can be tested in realistic conditions. 5G-EmPOWER is released under an APACHE 2.0 License.
 
-The 5G-EmPOWER Mobile Network Operating System consists of the following components:
+The 5G-EmPOWER Operating System consists of the following components (notice how in this wiki we use the term Operating System to refer to the suite of 5G-EmPOWER components):
 
 * empower-runtime, the Python-based 5G-EmPOWER SD-RAN controller. This allows network apps to control Wi-Fi APs and LTE eNBs using either the controller [REST](REST-API) interface or the [Python](Python-API) SDK.
 * empower-lvap-agent, the 5G-EmPOWER Wi-Fi agent. This agent allows controlling Wi-Fi access points using the empower-runtime. While in principle it is possible to install this agent on any Linux box you will avoid a lot of pain if you use our OpenWRT branch which includes all the necessary Kernel patches.
