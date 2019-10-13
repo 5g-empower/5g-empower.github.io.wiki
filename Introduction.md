@@ -12,7 +12,7 @@ This section introduces some basic terminology about 5G-EmPOWER.
 * [Network Setup](Network-setup), describes the basic network setups that can be used with 5G-EmPOWER.
 * [Setting up the WTP](Setting-up-the-WTP), explains how to build a WTP (which is a Wi-Fi access point).
 * [Setting up the VBS](Setting-up-the-VBS), explains how to build a VBS (which is an LTE eNodeB).
-* [Setting up the 5G-EmPOWER Controller](Setting-up-the-EmPOWER-Runtime), explains how to set up the 5G-EmPOWER Controller.
+* [Setting up the Controller](Setting-up-the-EmPOWER-Runtime), explains how to install and configure the 5G-EmPOWER Controller.
 * [Command-Line-Interface](Command-Line-Interface), explains how to use the 5G-EmPOWER Command Line Interface).
 
 For more information about the Wi-Fi API, you can check [here](Python-WiFi-API), if you want more information about the LTE API you can check [here](Python-WiFi-API).
