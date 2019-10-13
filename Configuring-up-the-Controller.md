@@ -1,10 +1,10 @@
 # Table of Contents
-1. [Web GUI](#gui)
+1. [Introduction](#gui)
 2. [Adding the WTPs/VBSes](#devices)
 3. [Creating a new project](#project)
 4. [Access control (only for Wi-Fi networks)](#acl)
 
-## <a name="gui"/> Web GUI
+## <a name="gui"/> Introduction
 
 The controller web interface can be reached at: http://127.0.0.1:8888/
 
