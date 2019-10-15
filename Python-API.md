@@ -7,15 +7,11 @@
 
 ## <a name="introduction"/> Introduction
 
-All sub-components of the 5G-EmPOWER controller are written as services. A 5G-EmPOWER service typically consists of a single Python class and a `launch` method. Within the 5G-EmPOWER terminology, two types of services can exist: apps and workers.
+All sub-components of the 5G-EmPOWER controller are written as services. A 5G-EmPOWER service typically consists of a single Python class and a `launch` method.
 
-Apps are services bound to a certain project. Conversely, workers are services that are not bound to any project. You can think of workers as system daemons performing a certain task in the background and apps as general-purpose applications executed by a certain user of a system.
+Two types of services can be found: apps and workers. Apps are services bound to a certain project. Workers are services that are not bound to any project.
 
-All services are non–blocking and, as such, once launched immediately return control to the calling process. 
-
-Services support callbacks allowing programmers to be notified when certain events occur.
-
-Most services are executed periodically with the period set by the `every` parameter (in ms). Specifying `every = −1` will result in the service being scheduled only once.
+You can think of workers as system daemons performing a certain task in the background and apps as applications executed by a certain user.
 
 ## <a name="app"/> Writing an app
 
@@ -23,6 +19,7 @@ The listing below shows a simple App which periodically prints the "Hello! World
 
 ```python
 from empower.core.app import EApp
+from empower.core.app import EVERY
 
 class HelloWorld(EApp):
     def loop(self):
@@ -30,10 +27,12 @@ class HelloWorld(EApp):
 
 def launch(context, service_id, message="World", every=EVERY):
     return HelloWorld(context=context, service_id=service_id,
-                      message=message, every=every)
+                      every=every)
 ```
 
-The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called.
+The _launch_ method must return an instance of `EApp` and must at least specify the `context` and the `service_id` parameters. These two parameters must be passed by name.
+
+An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called. Specifying `every = −1` will result in the service being scheduled only once.
 
 Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. Inside create two files: `__init__.py` and `helloworld2.py`. Leave the first file empty and copy the previous script inside the second file.
 
@@ -77,6 +76,7 @@ Apps can have additional configuration parameters. For example, let's assume tha
 
 ```python
 from empower.core.app import EApp
+from empower.core.app import EVERY
 
 class HelloWorld(EApp):
 
@@ -91,11 +91,9 @@ class HelloWorld(EApp):
     def loop(self):
         print("Hello! %s." % self.message)
 
-def launch(service_id, project_id, every=2000):
-    return HelloWorld(service_id=service_id,
-                      project_id=project_id,
-                      message="World",
-                      every=every)
+def launch(context, service_id, message="World", every=EVERY):
+    return HelloWorld(context=context, service_id=service_id,
+                      message=message, every=every)
 ```
 
 Notice how we added a parameter called `message` to the app. The default value of this parameter is "World". However, we can change the message at run time by launching the app in the following way:
