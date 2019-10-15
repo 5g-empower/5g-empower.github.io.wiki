@@ -28,10 +28,9 @@ class HelloWorld(EApp):
     def loop(self):
         print("Hello! World.")
 
-def launch(service_id, project_id, every=2000):
-    return HelloWorld(service_id=service_id,
-                      project_id=project_id,
-                      every=every)
+def launch(context, service_id, message="World", every=EVERY):
+    return HelloWorld(context=context, service_id=service_id,
+                      message=message, every=every)
 ```
 
 The _launch_ method must return an instance of `EApp` and must at least specify the `service_id` and the `project_id` parameters. These two parameters must be passed by name. An `every` parameter can also be used to specify how often (in ms) the `loop` method must be called.
