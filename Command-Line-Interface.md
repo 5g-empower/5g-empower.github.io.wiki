@@ -19,7 +19,7 @@ Running the command without parameters will print the help:
 
 ```bash
 $ ./empower-ctl.py
-usage: ./empower-ctl.py [options] command [command_args]
+usage: ./empower-ctl.py [options] command [command options]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -36,6 +36,8 @@ Available commands are:
    add-vbs                       Add a new VBS.
    add-wtp                       Add a new WTP.
    create-project                Create a new project.
+   del-vbs                       Del a new VBS.
+   del-wtp                       Del a new WTP.
    delete-lte-slice              Delete a LTE slice
    delete-project                Delete a project.
    delete-wifi-slice             Delete a Wi-Fi slice
@@ -50,7 +52,6 @@ Available commands are:
    list-wtps                     List WTPs.
    load-app                      Load an application
    load-worker                   Load a worker
-   set-app-attribute             Set an attribute of an app
    set-app-params                Set application parameters
    set-worker-params             Set worker parameter
    unload-all-apps               Unload all applications
@@ -163,7 +164,8 @@ addr 00:0D:B9:2F:56:89 desc "Access Point Second Floor East"
 You can remove a WTPs/VBSes with `del-wtp`/`del-vbs` command:
 
 ```bash
-$ ./empower-ctl.py del-wtp --addr=00:0D:B9:2F:56:88
+$ ./empower-ctl.py del-wtp \
+  --addr=00:0D:B9:2F:56:88 \
   --desc="Access Point Second Floor East"
 ```
 
@@ -327,7 +329,7 @@ name empower.workers.wifichannelstats.wifichannelstats
 You can load an app with the following command:
 
 ```bash
-$ ./empower-ctl.py load-app
+$ ./empower-ctl.py load-app \
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   --name=empower.apps.helloworld.helloworld
 ```
@@ -347,7 +349,7 @@ app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
 You can load a worker with the following command (notice how the project_id option is not needed in this case):
 
 ```bash
-$ ./empower-ctl.py load-worker
+$ ./empower-ctl.py load-worker \
   --name=empower.workers.wifichannelstats.wifichannelstats
 ```
 
