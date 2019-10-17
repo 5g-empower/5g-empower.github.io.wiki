@@ -19,7 +19,7 @@ These are the requirements for the machine you will use to build the firmware. M
 
 ```
 sudo apt-get update
-sudo apt-get install build-essential libncurses5-dev unzip python2.7
+sudo apt-get install build-essential libncurses5-dev unzip python2.7 gawk wget
 ```
 
 ## <a name="compilationconfiguration"/> Compilation/Configuration Process
