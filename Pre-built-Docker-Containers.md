@@ -43,4 +43,4 @@ services:
       - influxdb
 ```
 
-For the configuration of the controller you can refer to [this](Configuring-up-the-Controller) page.
+For the configuration of the controller, you can refer to [this](Configuring-up-the-Controller) page.
