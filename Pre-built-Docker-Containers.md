@@ -6,7 +6,7 @@
 
 We release the following set of Docker containers on Docker Hub:
 
-* empower-runtime: ([DockerHub](https://hub.docker.com/r/winlab/empower-runtime))
+* empower-runtime ([DockerHub](https://hub.docker.com/r/winlab/empower-runtime))
 
 ## <a name="wifi"/> WiFi Reference Setup
 
