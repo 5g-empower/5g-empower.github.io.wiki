@@ -1,12 +1,16 @@
-We release a set of pre-built Docker containers on Docker Hub.
+# Table of Contents
+1. [List of containers](#containers)
+2. [WiFi Reference Setup](#wifi)
 
-The following containers are available:
+## <a name="containers"/> List of containers
 
-* [empower-runtime](runtime): ([DockerHub](https://hub.docker.com/r/winlab/empower-runtime))
+We release the following set of Docker containers on Docker Hub:
 
-## <a name="runtime"/> empower-runtime
+* empower-runtime: ([DockerHub](https://hub.docker.com/r/winlab/empower-runtime))
 
-You can use the following Docker Compose file to run the controller and all its dependencies:
+## <a name="wifi"/> WiFi Reference Setup
+
+If you are running setup similar to [this](Reference-Network-setup#wtps) you can use the following Docker Compose file to run the controller and all its dependencies:
 
 ```yaml
 
