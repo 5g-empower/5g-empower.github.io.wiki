@@ -1,7 +1,8 @@
 # Table of Contents
 1. [Hardware Requirements](#requiredhardware)
 2. [Software Requirements](#requiredpackages)
-3. [Running the Controller](#runningcontroller)
+3. [Software Dependencies](#dependencies)
+4. [Running the Controller](#runningcontroller)
 
 ## <a name="requiredhardware"/> Hardware Requirements
 
@@ -24,24 +25,29 @@ We recommend to use pip to install the python dependencies:
 ```bash
 sudo pip3 install tornado construct pymodm influxdb
 ```
+## <a name="dependencies"/> Software Dependencies
 
-The controller depends on MongoDB to store its configuration and on InfluxDB to store time series. This guide assumes that you have Docker installed and configured in your system.
+The controller depends on MongoDB to store its configuration and on InfluxDB to store network monitoring information. Moreover, if you want to visualize the various network monitoring information stored in InfluxDB you may want also to install Grafana.
+
+You can install those dependencies any way you like and the controller will try by default to reach them on localhost on their default ports. However, the easiest way to install and run them is by using [Docker](https://www.docker.com/). This guide assumes that you have Docker installed and configured in your system.
 
 Before starting the containers you must create the directories to be mounted as volumes:
 
 ```bash
 mkdir -p ~/Docker/mongodb
 mkdir -p ~/Docker/influxdb
+mkdir -p ~/Docker/grafana
 ```
 
 You can install and run both MongoDB and InfluxDB by running:
 
 ```bash
-docker run -d -p 27017:27017 -v ~/Docker/mongodb:/data/db mongo
-docker run -d -p 8086:8086 -v ~/Docker/influxdb:/var/lib/influxdb influxdb
+docker run -d --restart always -p 27017:27017 --name=mongo -v ~/Docker/mongodb:/data/db mongo
+docker run -d --restart always -p 8086:8086 --name=influxdb -v ~/Docker/influxdb:/var/lib/influxdb influxdb
+docker run -d --restart always -p 3000:3000 --name=grafana --user 1000:1000 -v ~/Docker/grafana:/var/lib/grafana grafana/grafana
 ```
 
-This will download and run MongoDB and InfluxDB as daemons. The commands above will also expose the default ports of the two services to the host and will mount the specified directories as volumes inside the containers. This last operation is needed to ensure persistency.
+This will download and run MongoDB, InfluxDB, and Grafana as daemons. The commands above will also expose the default ports of the two services to the host and will mount the specified directories as volumes inside the containers. This last operation is needed to ensure persistency.
 
 ## <a name="runningcontroller"/> Running the Controller
 
