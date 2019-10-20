@@ -39,7 +39,7 @@ mkdir -p ~/Docker/influxdb
 mkdir -p ~/Docker/grafana
 ```
 
-You can install and run both MongoDB and InfluxDB by running:
+You can install and ru MongoDB, InfluxDB, and Grafana with the following commands:
 
 ```bash
 docker run -d --restart always -p 27017:27017 --name=mongo -v ~/Docker/mongodb:/data/db mongo
