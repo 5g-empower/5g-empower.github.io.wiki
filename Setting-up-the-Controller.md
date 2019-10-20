@@ -1,8 +1,7 @@
 # Table of Contents
 1. [Hardware Requirements](#requiredhardware)
 2. [Software Requirements](#requiredpackages)
-3. [Software Dependencies](#dependencies)
-4. [Running the Controller](#runningcontroller)
+3. [Running the Controller from the command line](#runningcontrollercli)
 
 ## <a name="requiredhardware"/> Hardware Requirements
 
@@ -25,7 +24,8 @@ We recommend to use pip to install the python dependencies:
 ```bash
 sudo pip3 install tornado construct pymodm influxdb
 ```
-## <a name="dependencies"/> Software Dependencies
+
+## <a name="runningcontrollercli"/> Running the Controller from the command line
 
 The controller depends on MongoDB to store its configuration and on InfluxDB to store network monitoring information. Moreover, if you want to visualize the various network monitoring information stored in InfluxDB you may want also to install Grafana.
 
@@ -48,8 +48,6 @@ docker run -d --restart always -p 3000:3000 --name=grafana --user 1000:1000 -v ~
 ```
 
 This will download and run MongoDB, InfluxDB, and Grafana as daemons. The commands above will also expose the default ports of the two services to the host and will mount the specified directories as volumes inside the containers. This last operation is needed to ensure persistency.
-
-## <a name="runningcontroller"/> Running the Controller
 
 Clone the `empower-runtime` repository:
 
@@ -79,7 +77,7 @@ and start the controller:
 
 5G-EmPOWER uses MongoDB as the persistence layer. If you followed the instructions above you will have an instance of MongoDB running on your machine.
 
-By default the 5G-EmPOWER controller will try to connect to the URL `mongodb://localhost:27017/empower`. If you want to use a different URL and/or login credentials you can do so by using the `--mongodb_uri` option:
+By default, the 5G-EmPOWER controller will try to connect to the URL `mongodb://localhost:27017/empower`. If you want to use a different URL and/or login credentials you can do so by using the `--mongodb_uri` option:
 
 ```bash
 ./empower-runtime.py managers.persistencymanager.persistencymanager \
