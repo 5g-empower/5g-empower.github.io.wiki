@@ -27,7 +27,7 @@ sudo pip3 install tornado construct pymodm influxdb
 
 ## <a name="runningcontrollercli"/> Running the Controller from the command line
 
-The controller depends on MongoDB to store its configuration and on InfluxDB to store network monitoring information. Moreover, if you want to visualize the various network monitoring information stored in InfluxDB you may want also to install Grafana.
+The controller depends on MongoDB to store its configuration and on InfluxDB to store network monitoring information. Moreover, if you want to visualize the various network monitoring information stored in InfluxDB you may also want to install Grafana.
 
 You can install those dependencies any way you like and the controller will try by default to reach them on localhost on their default ports. However, the easiest way to install and run them is by using [Docker](https://www.docker.com/). This guide assumes that you have Docker installed and configured in your system.
 
