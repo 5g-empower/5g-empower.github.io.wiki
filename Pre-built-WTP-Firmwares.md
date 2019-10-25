@@ -21,7 +21,7 @@ A picture of one of the Alix WTPs in our lab is reported below. Notice how they 
 
 The EmPOWER firmware downloaded from the releases section:
 
-* [openwrt-x86-geode-combined-squashfs.img](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-x86-geode-combined-squashfs.img)
+* [openwrt-x86-geode-combined-squashfs.img](https://github.com/5g-empower/empower-openwrt/releases/download/v20191025/openwrt-x86-geode-combined-squashfs.img)
 
 The easiest method of installation for ALIX boards is to use the `dd` command. Notice that after you do this the first time you can also update the firmware using the router web interface. Attach a USB CompactFlash reader/writer to the flashing machine and insert the CompactFlash card.
 
@@ -49,7 +49,7 @@ A picture of one of the APU WTPs in our lab is reported below. Notice how they a
 
 The EmPOWER firmware downloaded from the releases section:
 
-* [openwrt-x86-64-combined-squashfs.img](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-x86-64-combined-squashfs.img)
+* [openwrt-x86-64-combined-squashfs](https://github.com/5g-empower/empower-openwrt/releases/download/v20191025/openwrt-x86-64-combined-squashfs.img)
 
 The easiest method of installation for ALIX boards is to use the `dd` command. Notice that after you do this the first time you can also update the firmware using the router web interface. Please refer to the flashing procedure for ALIX boards for the detailed instructions.
 
@@ -63,10 +63,9 @@ A picture of one of the WDR4300 WTPs in our lab is reported below.
 
 ![TP-Link WDR4300 WTP](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/wtp_wdr4300.jpg)
 
-The EmPOWER firmware can be uploaded directly from the router web interface. Notice that two different firmwares are available in our releases section:
+The EmPOWER firmware can be uploaded directly from the router web interface. 
 
-* [openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin), this must be used only for upgrading from the stock firmware to the empower firmware.
-* [openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin), this can be used to re-flash a router that is already using the EmPOWER firmware, for example, because you were to reset to the initial configuration or because a new version of the firmware has been released.
+* [openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://github.com/5g-empower/empower-openwrt/releases/download/v20191025/openwrt-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin), this can be used to re-flash a router that is already using the EmPOWER firmware, for example, because you were to reset to the initial configuration or because a new version of the firmware has been released.
 
 ## <a name="wndr4300"/> Netgear WNDR 4300
 
@@ -76,7 +75,6 @@ A picture of one of the WNDR 4300 WTPs in our lab is reported below.
 
 ![Netgear WNDR 4300](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/wtp_wndr4300.jpg)
 
-The EmPOWER firmware can be uploaded directly from the router web interface. Notice that two different firmwares are available in our releases section:
+The EmPOWER firmware can be uploaded directly from the router web interface.
 
-* [openwrt-ar71xx-nand-wndr4300-ubi-factory.img](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-ar71xx-nand-wndr4300-ubi-factory.img), this must be used only for upgrading from the stock firmware to the empower firmware.
-* [openwrt-ar71xx-nand-wndr4300-squashfs-sysupgrade.tar](https://github.com/5g-empower/empower-openwrt-15.05/releases/download/v20170803/openwrt-ar71xx-nand-wndr4300-squashfs-sysupgrade.tar), this can be used to re-flash a router that is already using the EmPOWER firmware, for example, because you were to reset to the initial configuration or because a new version of the firmware has been released.
+* [openwrt-ar71xx-nand-wndr4300-squashfs-sysupgrade.tar](https://github.com/5g-empower/empower-openwrt/releases/download/v20191025/openwrt-ar71xx-nand-wndr4300-squashfs-sysupgrade.tar), this can be used to re-flash a router that is already using the EmPOWER firmware, for example, because you were to reset to the initial configuration or because a new version of the firmware has been released.
