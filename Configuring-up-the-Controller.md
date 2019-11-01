@@ -6,9 +6,9 @@
 
 ## <a name="gui"/> Introduction
 
-The controller web interface can be reached at: http://127.0.0.1:8888/
+The controller web interface can be reached at http://127.0.0.1:8888/.
 
-![5G-EmPOWER Web GUI](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerMainPage.png)
+![5G-EmPOWER Web GUI Login Page](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerLogin.png)
 
 The first time the controller is initialized, three accounts are automatically created:
 
@@ -20,13 +20,17 @@ The first time the controller is initialized, three accounts are automatically c
 
 The first account has administrator privileges, while the other two are user accounts.
 
+Login as `root` and you will be presented the following page:
+
+![5G-EmPOWER Web GUI](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerMainPage.png)
+
 ## <a name="devices"/> Adding the WTPs/VBSes
 
-Log in as root and click on the Device menu entry and then on WTPs or VBSes.
+Click on the `Devices` menu entry and then on `WTPs` or `VBSes`.
 
 ![Adding a WTP Main Menu](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerWTPsMainPage.png)
 
-Click on the (+) icon and specify the MAC address of the device that is authorized to connect to this controller. Notice how you can also add a human-readable description of the device, e.g. "First Floor, Meeting Room"
+Click on the `Add` icon and specify the MAC address of the device that is authorized to connect to this controller. Notice how you can also add a human-readable description of the device, e.g. "First Floor, Meeting Room"
 
 ![Adding a WTP](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerAddNewWTP.png)
 
