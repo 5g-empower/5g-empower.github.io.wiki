@@ -55,10 +55,24 @@ Clone the `empower-runtime` repository:
 git clone https://github.com/5g-empower/empower-runtime.git
 ```
 
-This will create a directory named `empower-runtime` which from now on will be referred to as `$TOPDIR`. By default, the controller looks for its configuration files in `/etc/empower/`. The repository you just cloned already contains some basic configuration files, you just need to create a symbolic link to the `conf` directory in `etc`:
+This will create a directory named `empower-runtime` which from now on will be referred to as `$TOPDIR`. By default, the controller looks for its configuration files in `/etc/empower/`. 
+
+The repository you just cloned already contains some basic configuration files, you just need to create a symbolic link to the `conf` directory in `etc`:
 
 ```bash
 sudo ln -sf $TOPDIR/conf/ /etc/empower
+```
+
+If you plan using the Web UI you need also to link it under `/www/empower/`. In order to do so first create the `/www/` directory (if it does not exists already):
+
+```bash
+sudo mkdir -r /www/
+```
+
+Then create a symbolic link to the `webui` directory in `www`:
+
+```bash
+sudo ln -s $TOPDIR/webui/ /www/empower
 ```
 
 Make sure to replace $TOPDIR with the **full path** to the directory where you cloned the `empower-runtime` repository.
