@@ -30,7 +30,7 @@ Click on the `Devices` menu entry and then on `WTPs` or `VBSes`.
 
 ![Adding a WTP Main Menu](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerWTPsMainPage.png)
 
-Click on the `Add` icon and specify the MAC address of the device that is authorized to connect to this controller. Notice how you can also add a human-readable description of the device, e.g. "First Floor, Meeting Room"
+Click on the `Add` icon and specify the MAC address of the device that is authorized to connect to the controller. Notice how you can also add a human-readable description of the device, e.g. "First Floor, Meeting Room"
 
 ![Adding a WTP](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerAddNewWTP.png)
 
@@ -57,13 +57,15 @@ Projects can be created and deleted only by administrators.
 
 Log in as root and click on the Admin menu entry and then on Projects.
 
-![List of virtual projects](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerTenantsMainPage.png)
+![List of virtual projects](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerMainPage.png)
 
-Click on the (+) icon and specify a human-readable description of this project and select the owner of this project from the drop-down list. In the Wi-Fi properties section specify the SSID and the BSSID type set to "Unique". Then click on the button "Save".
+Click on the `Add project` icon and specify a human-readable description of this project and select the owner of this project from the drop-down list. 
+
+In the Wi-Fi properties section you can specify the SSID (leave BSSID type set to "Unique"). In the LTE properties section you can instead specify the PMNID using the MCC and MNC fields. Make sure to use the same PLMNID as the one specified in your EPC configuration.
+
+Finally, click on the button "Save".
 
 ![Create a new Project](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerAddNewTenant.png)
-
-Notice how from this form you can also specify a PLMN id. This is necessary if you plan to use LTE features of the platform. Otherwise, this field can be left empty. If specified the PLMN id must be the same as the one specified in the EPC configuration.
 
 ## <a name="acl"/> Access control (only for Wi-Fi networks)
 
