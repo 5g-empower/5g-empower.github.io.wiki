@@ -59,7 +59,7 @@ Log in as root and click on the Admin menu entry and then on Projects.
 
 ![List of virtual projects](https://raw.githubusercontent.com/wiki/5g-empower/5g-empower.github.io/figures/ControllerMainPage.png)
 
-Click on the `Add project` icon and specify a human-readable description of this project and select the owner of this project from the drop-down list. 
+Click on the `New project` icon and specify a human-readable description of this project and select the owner of this project from the drop-down list. 
 
 In the Wi-Fi properties section you can specify the SSID (leave BSSID type set to "Unique"). In the LTE properties section you can instead specify the PMNID using the MCC and MNC fields. Make sure to use the same PLMNID as the one specified in your EPC configuration.
 
