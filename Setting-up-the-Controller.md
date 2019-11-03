@@ -167,5 +167,3 @@ If all the python dependencies are satisfied you should the following output:
 2019-10-20 11:47:59,382 - empower.managers.timeseriesmanager.timeseriesmanager - INFO - Connected to InfluxDB database empower
 ...
 ```
-
-If some packages are missing you should install them using either the Python package manager (pip) or your distribution package manager. 
