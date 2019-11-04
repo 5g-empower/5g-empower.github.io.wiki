@@ -63,16 +63,16 @@ The repository you just cloned already contains some basic configuration files, 
 sudo ln -sf $TOPDIR/conf/ /etc/empower
 ```
 
-If you plan using the Web UI you need also to link it under `/www/empower/`. In order to do so first create the `/www/` directory (if it does not exists already):
+If you plan using the Web UI you need also to link it under `/var/www/empower/`. In order to do so first create the `/var/www/` directory (if it does not exists already):
 
 ```bash
-sudo mkdir -r /www/
+sudo mkdir -r /var/www/
 ```
 
 Then create a symbolic link to the `webui` directory in `www`:
 
 ```bash
-sudo ln -s $TOPDIR/webui/ /www/empower
+sudo ln -s $TOPDIR/webui/ /var/www/empower
 ```
 
 Make sure to replace $TOPDIR with the **full path** to the directory where you cloned the `empower-runtime` repository.
