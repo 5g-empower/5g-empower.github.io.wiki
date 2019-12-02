@@ -21,7 +21,7 @@ A picture of one of the Alix WTPs in our lab is reported below. Notice how they 
 
 The EmPOWER firmware downloaded from the releases section:
 
-* [openwrt-x86-geode-combined-squashfs.img](https://github.com/5g-empower/empower-openwrt/releases/download/v20191202/openwrt-x86-geode-combined-squashfs.img)
+* [openwrt-x86-geode-combined-squashfs.img](https://github.com/5g-empower/empower-openwrt/releases/download/v20191202/openwrt-x86-geode-combined-squashfs.img.gz)
 
 The easiest method of installation for ALIX boards is to use the `dd` command. Notice that after you do this the first time you can also update the firmware using the router web interface. Attach a USB CompactFlash reader/writer to the flashing machine and insert the CompactFlash card.
 
@@ -49,7 +49,7 @@ A picture of one of the APU WTPs in our lab is reported below. Notice how they a
 
 The EmPOWER firmware downloaded from the releases section:
 
-* [openwrt-x86-64-combined-squashfs](https://github.com/5g-empower/empower-openwrt/releases/download/v20191202/openwrt-x86-64-combined-squashfs.img)
+* [openwrt-x86-64-combined-squashfs](https://github.com/5g-empower/empower-openwrt/releases/download/v20191202/openwrt-x86-64-combined-squashfs.img.gz)
 
 The easiest method of installation for ALIX boards is to use the `dd` command. Notice that after you do this the first time you can also update the firmware using the router web interface. Please refer to the flashing procedure for ALIX boards for the detailed instructions.
 
