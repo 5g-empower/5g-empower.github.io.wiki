@@ -1,3 +1,4 @@
+
 # Table of Contents
 1. [Hardware Requirements](#requiredhardware)
 2. [Software Requirements](#requiredpackages)
@@ -9,11 +10,11 @@
 
 ## Hardware Requirements
 
-This guide assumes that you are deploying the eNodeB using our pre-patched version of the srsLTE software stack. As EPC we are currently using both nextEPC or srsEPC. BOth of them work fine with 5G-EmPOWER
+This guide assumes that you are deploying the eNodeB using our pre-patched version of the srsLTE software stack. As EPC we are currently using [Open5GS](https://open5gs.org/). 
 
-For the machine running the eNB a Quad core PC (i5 or better) with at least 8 GM RAM will be needed together with a Software Defined Radio platform supported by srsLTE (e.g. the Ettus USRP B210).
+For the machine running the eNB a Quad-core PC (i5 or better) with at least 8GB RAM will be needed together with a Software Defined Radio platform supported by srsLTE (e.g. the Ettus USRP B210).
 
-The reference operating system for this guide is Ubuntu 18.04.
+The reference operating system for this guide is Ubuntu 19.10.
 
 <a name="requiredpackages"/>
 
@@ -23,30 +24,43 @@ The following commands will update the package repository and install some depen
 
 ```shell
 sudo apt-get update
-sudo apt-get install build-essential libpthread-stubs0-dev cmake \
-                     libfftw3-dev libmbedtls-dev libboost-all-dev \
-                     libconfig++-dev libsctp-dev libuhd-dev
+sudo apt-get install cmake git libfftw3-dev libmbedtls-dev \
+                     libboost-program-options-dev libconfig++-dev \
+                     libsctp-dev libuhd-dev
 ```
 <a name="compile"/>
 
 ## Compilation process
 
-Download, compile, and install the 5G-EmPOWER eNB agent:
+Clone the 5G-EmPOWER eNB agent and protocols repository:
 
 ```
-cd ~
-git clone https://github.com/5g-empower/empower-enb-agent.git
-cd empower-enb-agent
+git@github.com:5g-empower/empower-enb-agent.git
+```
+
+This will create a directory named `empower-enb-agent` which from now on will be referred to as `$LIB_TOPDIR`.
+
+Change into the `$TOPDIR` directory, compile, and install the library:
+
+```
+cd $LIB_TOPDIR
+cmake -DCMAKE_BUILD_TYPE=Release .
 make
 sudo make install
 ```
 
-Download and compile the srsLTE code:
+Clone the  srsLTE repository:
 
 ```
-cd ~
-git clone https://github.com/5g-empower/empower-srsLTE.git
-cd empower-srsLTE
+git clone https://github.com/5g-empower/srsLTE.git
+```
+
+This will create a directory named `srsLTE` which from now on will be referred to as `$TOPDIR`.
+
+Change into the `$TOPDIR` directory and compile srsLTE:
+
+```
+cd $TOPDIR 
 mkdir build 
 cd build 
 cmake ../ 
@@ -57,12 +71,12 @@ make
 
 ## Configuration process
 
-This tutorial assumes that you have an compatible EPC at your disposal. This could be either a commercial EPC or an open-source one. Please refer to your EPC provider for information about its configuration and usage.
+This tutorial assumes that you have a compatible EPC properly ocnfigured. This could be either a commercial EPC or an open-source one. Please refer to your EPC provider for information about its configuration and usage.
 
 Copy the example configuration files into the working directory:
 
 ```
-cd ~/empower-srsLTE
+cd $TOPDIR
 cp srsenb/drb.conf.example build/srsenb/src/drb.conf
 cp srsenb/enb.conf.example build/srsenb/src/enb.conf
 cp srsenb/rr.conf.example build/srsenb/src/rr.conf
@@ -86,6 +100,6 @@ Leave all the configuration files unchanged with the exception of the `enb.conf`
 Start the srsenb:
 
 ```
-cd ~/empower-srsLTE/build/srsenb/src/
+cd $TOPDIR/build/srsenb/src/
 ./srsenb enb.conf
 ```
