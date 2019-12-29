@@ -9,7 +9,7 @@ The 5G-EmPOWER Operating System consists of the following components (notice how
 * empower-runtime, the Python-based 5G-EmPOWER Controller. This allows network apps to control Wi-Fi APs and LTE eNBs using either a [REST](REST-API) API or a [Python](Python-API) API.
 * empower-lvap-agent, the 5G-EmPOWER Wi-Fi agent. This agent allows controlling Wi-Fi access points using the empower-runtime. While in principle it is possible to install this agent on any Linux box you will avoid a lot of pain if you use our OpenWRT branch which includes all the necessary Kernel patches.
 * empower-enb-agent, the 5G-EmPOWER LTE agent library. This agent allows controlling LTE eNBs using the empower-runtime. The agent can be integrated with any LTE stack however for the moment we officially support only [srsLTE](https://www.srslte.com/).
-* empower-srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
+* srsLTE, a branch of srsLTE with the 5G-EmPOWER eNB agent.
 * empower-openwrt-packages, the 'empower-lvap-agent' package for OpenWRT 19.07.
 * empower-openwrt, a branch of OpenWRT 19.07 including some Kernel patches necessary for the correct operation of the 'empower-lvap-agent'.
 * empower-config, the configuration files for the Wi-Fi WTPs.
