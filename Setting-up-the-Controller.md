@@ -39,7 +39,7 @@ mkdir -p ~/Docker/influxdb
 mkdir -p ~/Docker/grafana
 ```
 
-You can install and ru MongoDB, InfluxDB, and Grafana with the following commands:
+You can install and run MongoDB, InfluxDB, and Grafana with the following commands:
 
 ```bash
 docker run -d --restart always -p 27017:27017 --name=mongo -v ~/Docker/mongodb:/data/db mongo
@@ -66,7 +66,7 @@ sudo ln -sf $TOPDIR/conf/ /etc/empower
 If you plan using the Web UI you need also to link it under `/var/www/empower/`. In order to do so first create the `/var/www/` directory (if it does not exists already):
 
 ```bash
-sudo mkdir -r /var/www/
+sudo mkdir -p /var/www/
 ```
 
 Then create a symbolic link to the `webui` directory in `www`:
