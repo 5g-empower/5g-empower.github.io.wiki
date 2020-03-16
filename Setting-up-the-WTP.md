@@ -56,7 +56,7 @@ Then create a symbolic link to the firmware configuration you want to use:
 ln -s ../empower-configs/empower-files-alix2d/ files
 ```
 
-In this case we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
+In this case, we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
 
 Run the configuration application:
 
@@ -96,8 +96,22 @@ Insert the compact flash card in your router and power it up.
 
 No special configuration is needed on the WTP. If everything was configured properly in the previous steps and if the WTP has IP connectivity to the controller everything should work out-of-the-box.
 
+The default WTP configuration (defined in `/etc/config/empower) is the following:
+
+```
+config empower general
+    option "master_ip" "192.168.100.158"
+    option "master_port" "4433"
+    option "network" "wan"
+    option "interface" "empower0"
+    list "ifname" "empower0"
+    list "ifname" "empower1"
+```
+
+Make sure that `master_ip` is the IP address (not the domain name, you need to specify the IP address) of the controller. The default controller port is specified by the `master_port`. If you did not modify the controller configuration you do not need to modify this parameter.
+
 However, if you need to log into the WTP you may need to make a few changes to the firewall configuration to open port 22 on the WAN interface (the Ethernet port next to the power plug).
 
-If you attach a laptop to the second ethernet port you will receive automatically an ip address. Open a browser and point it to `http://192.168.250.1`.
+If you attach a laptop to the second ethernet port you will receive automatically an IP address. Open a browser and point it to `http://192.168.250.1`.
 
-After you login you can refer to the official OpenWRT wiki for information about how to open the SSH port on the WAN interface. Anyway the web interface is pretty intuitive so it should be a big deal to navigate the various menu to find the firewall configuration tab.
+After you log in, you can refer to the official OpenWRT wiki for information about how to open the SSH port on the WAN interface. Anyway, the web interface is pretty intuitive so it should be a big deal to navigate the various menu to find the firewall configuration tab.
