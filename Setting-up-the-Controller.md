@@ -22,7 +22,7 @@ sudo apt-get install python3-pip
 We recommend to use pip to install the python dependencies:
 
 ```bash
-sudo pip3 install tornado construct pymodm influxdb python-stdnum
+sudo pip3 install empower-core tornado construct pymodm influxdb python-stdnum
 ```
 
 ## <a name="runningcontrollercli"/> Running the Controller from the command line
