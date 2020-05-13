@@ -52,7 +52,7 @@ sudo make install
 Clone the  srsLTE repository:
 
 ```
-git clone https://github.com/5g-empower/srsLTE.git
+git clone https://github.com/5g-empower/srsLTE-20.04.git
 ```
 
 This will create a directory named `srsLTE` which from now on will be referred to as `$TOPDIR`.
