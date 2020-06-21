@@ -2,20 +2,20 @@
 * [Introduction](Introduction)
 * [Reference Network Setup](Reference-Network-setup)
 
-**Getting Started: Wi-Fi**
+**Setup: Wi-Fi**
 * [Setting up the WTP](Setting-up-the-WTP)
 
-**Getting Started: LTE**
+**Setup: LTE**
 * [Setting up the VBS](Setting-up-the-VBS)
 * [Setting up the EPC](Setting-up-the-EPC)
 * [Setting up the UE](Setting-up-the-UE)
 
-**Getting Started: Controller**
+**Setup: Controller**
 * [Setting up the Controller](Setting-up-the-Controller)
 * [Configuring the Controller](Configuring-up-the-Controller)
 * [Command Line Interface](Command-Line-Interface)
 
-**Using EmPOWER**
+**People using EmPOWER**
 * [Publications](Publications)
 
 **Downloads**
