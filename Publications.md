@@ -1,6 +1,24 @@
 5G-EmPOWER has been used by over 100 different users from top research institutes, universities, and technology companies including TU Berlin, Huawei, University of Antwerp, IMEC, UPC, University of Trento, University of Bologna, etc. Below are the list of published papers from our users. If you want you paper to be added to this list please drop an email in the 5G-EmPOWER mailing list (empower@fbk.eu).
 
+**2020**
+
+* S. Bayhan, E. Coronado, R. Riggio and A. Zubow, "User-AP Association Management in Software-Defined WLANs", in IEEE Transactions on Network and Service Management, doi: 10.1109/TNSM.2020.3001869.
+
+* Estefania Coronado, Abin Thomas, and Roberto Riggio, "Adaptive ML-based Frame Length Optimisation in Enterprise SD-WLANs", in Springer Journal of Network and Systems Management manuscript, March 2020.
+
+* Estefania Coronado, Abin Thomas, Suzan Bayhan, and Roberto Riggio, "aiOS: An Intelligence Layer for SD-WLANs", in Proc. of IEEE NOMS 2020, Budapest, Hungary.
+
+* Blas Gomez, Estefania Coronado, Jose Villalon, Roberto Riggio and Antonio Garrido, "User Association in Software-Defined Wi-Fi Networks for Enhanced Resource Allocation", in Proc. of IEEE WCNC 2020, Seoul, South Korea.
+
+* Nina Slamnik-Kriještorac, Henrique Cesar Carvalho de Resende, Carlos Donato, Steven Latré, Roberto Riggio, and Johann Marquez-Barja, "Leveraging Mobile Edge Computing to Improve Vehicular Communications", in Proc. of IEEE CCNC 2020, Las Vegas, USA.
+
 **2019**
+
+* Estefanıa Coronado, Gabriel Cebrian-Marquez, and Roberto Riggio, "Enabling Computation Offloading for Autonomous and Assisted Driving in 5G Networks", in Proc. of IEEE Globecom 2019, Waikoloa, HI, USA.
+
+* Estefanıa Coronado and Roberto Riggio, "Flow-based Network Slicing: Mapping the Future Mobile Radio Access Networks", in Proc. of IEEE ICCCN 2019, Valencia, Spain.
+
+* Babak Mafakheri, Leonardo Goratti, Robert Abbas, Sam Reisenfeld, Roberto Riggio, "LTE/Wi-Fi Coordination in Unlicensed Bands: An SD-RAN Approach" (PDF), in Proc. of IEEE NetSoft 2019, Paris, France.
 
 * Estefania Coronado, Elisenda Temprado Garriga, Jose Villalon, Antonio Garrido, Leonardo Goratti, Roberto Riggio, "SDN@Play: Software-Defined Multicasting in Enterprise WLANs", in IEEE Communications Magazine, vol. 57, no. 7, pp. 85-91, July 2019.
 
