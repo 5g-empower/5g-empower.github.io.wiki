@@ -15,9 +15,6 @@
 * [Configuring the Controller](Configuring-up-the-Controller)
 * [Command Line Interface](Command-Line-Interface)
 
-**People using EmPOWER**
-* [Publications](Publications)
-
 **Downloads**
 * [Pre-built WTP Firmwares](Pre-built-WTP-Firmwares)
 * [Pre-built Docker Containers](Pre-built-Docker-Containers)
@@ -32,8 +29,9 @@
 * [Python WiFi API](Python-WiFi-API)
 <!-- * [Python API (LTE)](Python-LTE-API) -->
 
-**Support**
+**Support and Publications**
 * [Mailing List](Mailing-List)
+* [Publications](Publications)
 
 **Acknowledgements**
 * [Acknowledgements](Acknowledgements)
