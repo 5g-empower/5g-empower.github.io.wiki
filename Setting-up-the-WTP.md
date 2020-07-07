@@ -11,7 +11,7 @@ One or more WiFi Access Points capable of running OpenWRT 19.07 with at least on
 
 One PC running a recent Linux distribution will is needed to build the firmware. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to build the firmware.
 
-The reference operating system for this guide is Ubuntu 19.10.
+The reference operating system for this guide is Ubuntu 20.04 LTS Server.
 
 ## <a name="requiredpackages"/> Software Requirements
 
@@ -19,7 +19,7 @@ These are the requirements for the machine you will use to build the firmware. M
 
 ```
 sudo apt-get update
-sudo apt-get install build-essential libncurses5-dev unzip python2.7 gawk wget
+sudo apt-get install build-essential libncurses5-dev unzip python2.7
 ```
 
 ## <a name="compilationconfiguration"/> Compilation/Configuration Process
@@ -53,10 +53,10 @@ cd $TOPDIR
 Then create a symbolic link to the firmware configuration you want to use:
 
 ```bash
-ln -s ../empower-configs/empower-files-alix2d/ files
+ln -s ../empower-configs/empower-files-apu2c/ files
 ```
 
-In this case, we are assuming you want to build a firmware for the PCEngines ALIX 2D board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
+In this case, we are assuming you want to build a firmware for the PCEngines APU2 board. Modify the symbolic link if this is not the case. If you know what you are doing you can also modify the configuration files.
 
 Run the configuration application:
 
@@ -64,7 +64,7 @@ Run the configuration application:
 make menuconfig
 ```
 
-From the menu select the Target System (e.g. x86) and the Subtarget (e.g. AMD Geode based systems). Then select the profile you want to build (e.g., PCEngines ALIX2D EmPOWER).
+From the menu select the Target System (e.g. x86) and the Subtarget (e.g. x86_64). Then select the profile you want to build (e.g., PCEngines APU2 EmPOWER).
 
 Save the configuration and exit, then start the compilation. If you have a multi-core machine you can increase the compilation speed by increasing the number of parallels builds with the "-j" option.
 
@@ -74,23 +74,13 @@ make -j 3
 
 ## <a name="flashingimage"/> Flashing the image
 
-Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of the PCEngines Alix platform, the image will be:
+Once the compilation is done, the compiled image can be found in the bin/ directory. For example in the case of the PCEngines APU2 platform, the image will be:
 
 ```bash
-$TOPDIR/bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img
+$TOPDIR/bin/targets/x86/64/openwrt-x86-64-combined-squashfs.img.gz
 ```
 
 The method of loading the image on the wireless router (flashing) changes according to the brand/model of the wireless router. You can find the flashing instruction for all the supported models [here](https://wiki.openwrt.org/toh/start).
-
-In the case of the PCEngines Alix board you need to insert the Compact Flash card in a compact flash reader attached to your laptop and then run:
-
-```bash
-dd if=$TOPDIR/bin/targets/x86/geode/openwrt-x86-geode-combined-squashfs.img of=/dev/sdb
-```
-
-Note this assumes that the compact flash device is "/dev/sdb".
-
-Insert the compact flash card in your router and power it up.
 
 ## <a name="config"/> Configuring the WTP
 
