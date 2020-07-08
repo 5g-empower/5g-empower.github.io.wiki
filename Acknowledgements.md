@@ -13,6 +13,6 @@ Online information available [here](https://sdn.inet.tu-berlin.de/).
 
 We would like to acknowledge the contributions of the following people (in alphabetical order) to the 5G-EmPOWER project:
 
-1. Estefania Coronado Calero (University Castilla La Mancha), multicasting subsystems, mobility management, end-to-end slicing.
+1. Estefania Coronado Calero (University Castilla La Mancha), for her work on the multicasting subsystems, mobility management, end-to-end slicing, and machine-learning-based Wi-Fi EDCA optimization.
 
-2. Lucas Heer (University of Antwerp), porting of the empower-lvap-agent package to LEDE.
+2. Lucas Heer (University of Antwerp), for porting of the empower-lvap-agent package to the latest OpenWRT version.
