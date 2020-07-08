@@ -7,7 +7,7 @@
 
 One PC running a recent Linux distribution. There are no particular hardware requirements. Any reasonably recent laptop/desktop should be able to run the controller.
 
-The reference operating system for this guide is Ubuntu Server 19.10.
+The reference operating system for this guide is **Ubuntu 20.04 LTS Server**.
 
 ## <a name="requiredpackages"/> Software Requirements
 
