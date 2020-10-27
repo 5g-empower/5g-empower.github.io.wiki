@@ -71,7 +71,9 @@ make
 
 ## Configuration process
 
-This tutorial assumes that you have a compatible EPC properly ocnfigured. This could be either a commercial EPC or an open-source one. Please refer to your EPC provider for information about its configuration and usage.
+This tutorial assumes that you have a compatible EPC properly configured. This could be either a commercial EPC or an open-source one. Please refer to your EPC provider for information about its configuration and usage.
+
+We use [Open5GS](https://open5gs.org/) as EPC. You can find detailed instructions on how to install and configure the EPC and program the USIM [here](https://open5gs.org/open5gs/docs/tutorial/01-your-first-lte/).
 
 Copy the example configuration files into the working directory:
 
