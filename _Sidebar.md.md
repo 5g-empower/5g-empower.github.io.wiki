@@ -9,8 +9,6 @@
 
 **Setup: LTE**
 * [Setting up the VBS](Setting-up-the-VBS)
-* [Setting up the EPC](Setting-up-the-EPC)
-* [Setting up the UE](Setting-up-the-UE)
 
 **Setup: Controller**
 * [Setting up the Controller](Setting-up-the-Controller)
