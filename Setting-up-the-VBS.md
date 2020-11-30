@@ -35,7 +35,7 @@ sudo apt-get install cmake git libfftw3-dev libmbedtls-dev \
 Clone the 5G-EmPOWER eNB agent and protocols repository:
 
 ```
-git@github.com:5g-empower/empower-enb-agent.git
+git clone https://github.com/5g-empower/empower-enb-agent.git
 ```
 
 This will create a directory named `empower-enb-agent` which from now on will be referred to as `$LIB_TOPDIR`.
