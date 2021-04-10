@@ -11,7 +11,7 @@ The reference operating system for this guide is **Ubuntu 20.04 LTS Server**.
 
 ## <a name="requiredpackages"/> Software Requirements
 
-The controller requires **Python 3.7**.
+The controller requires **Python 3.8**.
 
 The following commands will update the package repository and install some dependencies:
 
@@ -43,7 +43,7 @@ You can install and run MongoDB, InfluxDB, and Grafana with the following comman
 
 ```bash
 sudo docker run -d --restart always -p 27017:27017 --name=mongo -v ~/Docker/mongodb:/data/db mongo
-sudo docker run -d --restart always -p 8086:8086 --name=influxdb -v ~/Docker/influxdb:/var/lib/influxdb influxdb
+sudo docker run -d --restart always -p 8086:8086 --name=influxdb -v ~/Docker/influxdb:/var/lib/influxdb influxdb:1.8
 sudo docker run -d --restart always -p 3000:3000 --name=grafana --user 1000:1000 -v ~/Docker/grafana:/var/lib/grafana grafana/grafana
 ```
 
@@ -87,24 +87,6 @@ and start the controller:
 
 ```bash
 ./empower-runtime.py
-```
-
-5G-EmPOWER uses MongoDB as the persistence layer. If you followed the instructions above you will have an instance of MongoDB running on your machine.
-
-By default, the 5G-EmPOWER controller will try to connect to the URL `mongodb://localhost:27017/empower`. If you want to use a different URL and/or login credentials you can do so by using the `--mongodb_uri` option:
-
-```bash
-./empower-runtime.py --uri="mongodb://localhost:27017/empower"
-```
-
-5G-EmPOWER uses InfluxDB to store time series. If you followed the instructions above you will have an instance of InfluxDB running on your machine.
-
-By default, the 5G-EmPOWER controller will try to reach InfluxDB on `localhost` port `8086` using as `root/password` as username and password respectively. The default name for the database to be created will be `empower`. If you want to use different parameters you can do so using one or more of the following options:
-
-```bash
-./empower-runtime.py managers.timeseriesmanager.timeseriesmanager \
-    --host="localhost" --port=8086 --username="root" --password="password" \
-    --database="empower"
 ```
 
 If all the python dependencies are satisfied you should the following output:
