@@ -14,7 +14,7 @@ This guide assumes that you are deploying the eNodeB using our pre-patched versi
 
 For the machine running the eNB a Quad-core PC (i5 or better) with at least 8GB RAM will be needed together with a Software Defined Radio platform supported by srsLTE (e.g. the Ettus USRP B210).
 
-The reference operating system for this guide is Ubuntu 19.10.
+The reference operating system for this guide is **Ubuntu 20.04 LTS Server**.
 
 <a name="requiredpackages"/>
 
