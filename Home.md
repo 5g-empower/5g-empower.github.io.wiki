@@ -14,4 +14,4 @@ The 5G-EmPOWER Operating System consists of the following components (notice how
 * empower-openwrt, a branch of OpenWRT 19.07 including some Kernel patches necessary for the correct operation of the 'empower-lvap-agent'.
 * empower-config, the configuration files for the Wi-Fi WTPs.
 
-5G-EmPOWER has been created by Roberto Riggio and is being developed by the Smart Networks and Services Research Unit at [FBK](http://www.fbk.eu/).
+5G-EmPOWER has been created by [Roberto Riggio](https://www.robertoriggio.net/).
