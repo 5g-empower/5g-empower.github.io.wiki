@@ -49,18 +49,19 @@ make
 sudo make install
 ```
 
-Clone the  srsLTE repository:
+Clone the  srsRAN repository:
 
 ```
-git clone https://github.com/5g-empower/srsLTE-20.04.git
+git clone https://github.com/5g-empower/srsRAN.git
 ```
 
-This will create a directory named `srsLTE` which from now on will be referred to as `$TOPDIR`.
+This will create a directory named `srsRAN` which from now on will be referred to as `$TOPDIR`.
 
-Change into the `$TOPDIR` directory and compile srsLTE:
+Change into the `$TOPDIR` directory and compile srsRAN:
 
 ```
 cd $TOPDIR 
+git checkout agent
 mkdir build 
 cd build 
 cmake ../ 
