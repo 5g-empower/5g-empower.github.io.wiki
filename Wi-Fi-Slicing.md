@@ -44,13 +44,13 @@ More details about the ADWRR scheduler can be found here
 The list of the currently defined slices can be obtained with:
 
 ```bash
-./empower-ctl.py list-wifi-slices 52313ecb-9d00-4b7d-b873-b55d3d9ada26
+./empower-ctl.py list-wifi-slices -p 52313ecb-9d00-4b7d-b873-b55d3d9ada26
 ```
 
 The first parameter is the project id. This will produce an output similar to the following:
 
 ```bash
-project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 
 Slice ID: 0
     amsdu_aggregation: False
     quantum: 12000
@@ -62,13 +62,13 @@ Slice ID: 0
 A new slice can be created with the following command:
 
 ```bash
-./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80
+./empower-ctl.py upsert-wifi-slice -p 52313ecb-9d00-4b7d-b873-b55d3d9ada26 -s 80
 ```
 
 The first parameter is the project id while the second parameter is the slice id (an integer between 1 and 255). This will produce an output similar to the following:
 
 ```bash
-project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 
 Slice ID: 80
     amsdu_aggregation: False
     quantum: 12000
@@ -79,14 +79,14 @@ You can use the same command to update the parameters of the slice:
 
 
 ```bash
-./empower-ctl.py upsert-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 \
+./empower-ctl.py upsert-wifi-slice -p 52313ecb-9d00-4b7d-b873-b55d3d9ada26 -s 80 \
   --quantum=5000
 ```
 
 This will produce an output similar to the following:
 
 ```bash
-project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 SSID EmPOWER
+project id 52313ecb-9d00-4b7d-b873-b55d3d9ada26 
 Slice ID: 80
     amsdu_aggregation: False
     quantum: 5000
@@ -98,11 +98,11 @@ Slice ID: 80
 You can delete a slice with the following command:
 
 ```bash
-./empower-ctl.py delete-wifi-slice 52313ecb-9d00-4b7d-b873-b55d3d9ada26 80 
+./empower-ctl.py delete-wifi-slice -p 52313ecb-9d00-4b7d-b873-b55d3d9ada26 -s 80 
 ```
 
 This will produce an output similar to the following:
 
 ```bash
-slice id 80 status DELETED
+80
 ```
