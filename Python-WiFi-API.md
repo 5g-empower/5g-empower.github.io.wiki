@@ -24,7 +24,7 @@ In this section:
 The WTPs available to an app can be accessed using the `wtps` property. The following app prints to screen the list of available WTPs:
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
 class TestApp(EApp):
     def loop(self):
@@ -57,9 +57,9 @@ Similarly, each WTP will host as many LVAPs as the number of wireless clients th
 The LVAPs available to an app can be accessed using the `lvaps` property. The following app prints to screen the list of available LVAPs:
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class Test(EApp):
+class Test(EWiFiApp):
     def loop(self):
         for lvap in self.lvaps.values():
             print(lvap)
@@ -85,9 +85,9 @@ The resource block is essentially a Wi-Fi interface at a given WTP. A resource b
 The `blocks` property of a WTP object contains the list of resource blocks (i.e. Wi-Fi Channels) supported by the WTP. For example:
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class TestApp(EApp):
+class TestApp(EWiFiApp):
     def loop(self):
         for wtp in self.wtps.values():
             print(wtp.blocks)
@@ -107,9 +107,9 @@ This means that the WTP `00:0D:B9:30:3E:18` has two Wi-Fi interface one tuned on
 The `blocks()` method returns a Python set containing all the available resource blocks (only resource blocks of connected WTPs are returned):
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class TestApp(EApp):
+class TestApp(EWiFiApp):
     def loop(self):
         print(self.blocks())
 
@@ -123,7 +123,7 @@ The app should produce the following output on the controller shell (scroll left
 [ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr 04:F0:21:09:F9:9E channel 36 band HT20'), ResourceBlock('wtp 00:0D:B9:30:3E:18 hwaddr D4:CA:6D:14:C2:09 channel 6 band HT20')]
 ```
 
-Resource Blocks can be filered by channel:
+Resource Blocks can be filtered by channel:
 
 ```python
 self.blocks().filter_by_channel(6)
@@ -156,9 +156,9 @@ In this section, we shall illustrate how to implement a simple mobility manageme
 Handovers are performed by assigning a new value to the `blocks` property of an LVAP object. The following app hands over all LVAPs in the network to the interface (i.e. the resource block) with the best RSSI in the entire network.
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class WiFiMobilityManager(EApp):
+class WiFiMobilityManager(EWiFiApp):
 
     def loop(self):
         for lvap in self.lvaps.values():
@@ -210,9 +210,9 @@ wtp_down | wtp | Callback when a WTP goes offline.
 For example, using the `wtp_up` event it is possible to trigger a callback when a new WTP connects to the controller.
 
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class TestApp(EApp):
+class TestApp(EWiFiApp):
     def wtp_up(self, wtp):
         self.log.info("WTP %s connected!", wtp.addr)
 
@@ -228,7 +228,7 @@ WTP 00:0D:B9:30:3E:18 connected!
 
 ## <a name="sbi"/> Primitives and Workers
 
-This section describes a set of Wi-Fi specific services bundled with the controller. The main purpose of this set of services is to abstract the access to the 5G-EmPOWER SBi which can be too low-level for most general-purpose apps. To avoid confusion with general-purpose apps, in the rest of this section, we will use the term `primitive` to refer to an app that uses the 5G-EmPOWER SBi.
+This section describes a set of Wi-Fi specific services bundled with the controller. The main purpose of this set of services is to abstract access to the 5G-EmPOWER SBi which can be too low-level for most general-purpose apps. To avoid confusion with general-purpose apps, in the rest of this section, we will use the term `primitive` to refer to an app that uses the 5G-EmPOWER SBi.
 
 Both primitives and workers are loaded using the `get_service()` method. This method has one mandatory parameter, i.e. the name of the primitive or of the worker, followed by all the parameters required by the primitive/worker itself passed by _name_.
 
@@ -236,9 +236,9 @@ The sample app below load the `lvapbincounter` application when a new LVAP join 
 
 The sample app
 ```python
-from empower.core.app import EApp
+from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class TestApp(EApp):
+class TestApp(EWiFiApp):
 
     def lvap_bin_counters_callback(self, counter):
         """Called when a new measurement is available."""
