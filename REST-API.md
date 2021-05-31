@@ -1,7 +1,7 @@
-# EmPOWER REST API
+# REST API
 
-The EmPOWER API consists of a set of RESTful resources and their attributes.
-The base URL for the EmPOWER REST API is the following:
+The REST API consists of a set of RESTful resources and their attributes.
+The base URL for the REST API is the following:
 
     http{s}://{username}:{password}@{hostname}:{port}/api/v1/{resource}
 
@@ -10,7 +10,7 @@ combination for your controller.
 
 The current (and only) version of the API is v1.
 
-5G-EmPOWER uses HTTP basic authentication control access to RESTful resource.
+The REST API uses HTTP basic authentication control access to RESTful resource.
 
 Notice that there are two kinds of accounts:
 
@@ -25,23 +25,27 @@ Notice that there are two kinds of accounts:
 ## <a name='handlers'></a>Handlers
 
  * [AccountsHandler](#AccountsHandler)
- * [AppAttributesHandler](#AppAttributesHandler)
+ * [AppCallbacksHandler](#AppCallbacksHandler)
  * [AppsHandler](#AppsHandler)
  * [AuthLoginHandler](#AuthLoginHandler)
  * [AuthLogoutHandler](#AuthLogoutHandler)
+ * [AuthSwitchProjectHandler](#AuthSwitchProjectHandler)
  * [CatalogHandler](#CatalogHandler)
  * [CatalogHandler](#CatalogHandler)
  * [EnvHandler](#EnvHandler)
  * [IndexHandler](#IndexHandler)
  * [LVAPHandler](#LVAPHandler)
- * [ProjectLVAPsHandler](#ProjectLVAPsHandler)
+ * [ManagersHandler](#ManagersHandler)
  * [ProjectsHandler](#ProjectsHandler)
  * [ProjectsLTESlicesHandler](#ProjectsLTESlicesHandler)
+ * [ProjectsLVAPsHandler](#ProjectsLVAPsHandler)
+ * [ProjectsUsersHandler](#ProjectsUsersHandler)
  * [ProjectsWiFiACLHandler](#ProjectsWiFiACLHandler)
  * [ProjectsWiFiSlicesHandler](#ProjectsWiFiSlicesHandler)
+ * [UserHandler](#UserHandler)
  * [VBSHandler](#VBSHandler)
  * [WTPHandler](#WTPHandler)
- * [WorkerAttributesHandler](#WorkerAttributesHandler)
+ * [WorkerCallbacksHandler](#WorkerCallbacksHandler)
  * [WorkersHandler](#WorkersHandler)
 
 
@@ -105,8 +109,8 @@ Args:
 Request:
 
     version: protocol version (1.0)
-    name: name (optional)
-    email: email (optional)
+    name: name (mandatory)
+    email: email (mandatory)
     password: password (optional)
     new_password: new_password (optional)
     new_password_confirm: new_password_confirm (optional)
@@ -119,7 +123,6 @@ Example URLs:
       "version" : 1.0,
       "name" : "foo",
       "email" : "foo@empowr.io",
-      "password" : "foo",
       "new_password" : "new",
       "new_password_confirm" : "new",
     }
@@ -127,8 +130,9 @@ Example URLs:
     PUT /api/v1/accounts/test
 
     {
-      "version" : 1.0
-      "email" : "new@empowr.io",
+      "version" : 1.0,
+      "name" : "foo",
+      "email" : "foo@empowr.io",
     }
 
 
@@ -170,58 +174,87 @@ Example URLs:
     DELETE /api/v1/accounts/foo
 
 
-# <a name='AppAttributesHandler'></a>AppAttributesHandler ([Top](#handlers))
+# <a name='AppCallbacksHandler'></a>AppCallbacksHandler ([Top](#handlers))
 
-Access applications' attributes.
+Apps handler.
 
 ### URLs
 
-    /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/callbacks/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/apps/([a-zA-Z0-9-]*)/callbacks/([a-z]*)/?
 
 
 ### GET
 
-Access a particular property of an application.
+List the callback.
 
 Args:
 
     [0]: the project id (mandatory)
-    [1]: the app id (mandatory)
-    [2]: the attribute of the app to be accessed (mandatory)
+    [1]: the app id (optional)
+    [2]: the callback (optional)
 
 Example URLs:
 
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf/stats
-
-    [
-        {
-            "last_run": "2019-08-23 09:46:52.361966"
+        0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/callbacks
+    {
+        default: {
+            type: "url",
+            name: "default",
+            callback: "http://www.domain.io/resource"
         }
-    ]
+    }
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
+        0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/callbacks/default
+
+    {
+        type: "url",
+        name: "default",
+        callback: "http://www.domain.io/resource"
+    }
 
 
-### PUT
+### POST
 
-Set a particular property of an application.
+Add a callback.
 
 Args:
 
     [0]: the project id (mandatory)
     [1]: the app id (mandatory)
-    [2]: the attribute of the app to be accessed (mandatory)
+
+Request:
+
+    version: protocol version (1.0)
+    name: the name of the callback (mandatory)
+    callback: the callback URL (mandatory)
 
 Example URLs:
 
-    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf/stats
-
+    POST /api/v1/workers
     {
         "version": "1.0",
-        "value": {
-            "last_run": "2019-08-23 09:46:52.361966"
-        }
+        "name": "default",
+        "callback_type": "rest"
+        "callback": "http://www.domain.io/resource"
     }
+
+
+### DELETE
+
+Stop a worker.
+
+Args:
+
+    [0]: the project id (mandatory)
+    [1]: the app id (mandatory)
+    [2]: the callback (mandatory)
+
+Example URLs:
+
+    DELETE /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228/default
 
 
 # <a name='AppsHandler'></a>AppsHandler ([Top](#handlers))
@@ -314,7 +347,6 @@ Start a new app.
 Args:
 
     [0]: the project id (mandatory)
-    [1]: the app id (optional)
 
 Request:
 
@@ -324,17 +356,6 @@ Request:
 Example URLs:
 
     POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps
-
-    {
-        "version": "1.0",
-        "name": "empower.apps.wifimobilitymanager.wifimobilitymanager",
-        "params": {
-            "every": 5000
-        }
-    }
-
-    POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/apps/
-        7069c865-8849-4840-9d96-e028663a5dcf
 
     {
         "version": "1.0",
@@ -393,34 +414,18 @@ Logout page handler.
 Process logout request.
 
 
-# <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
+# <a name='AuthSwitchProjectHandler'></a>AuthSwitchProjectHandler ([Top](#handlers))
 
-Access the workers catalog.
+Login page handler.
 
 ### URLs
 
-    /api/v1/catalog/?
+    /auth/switch_project
 
 
 ### GET
 
-List of available workers.
-
-Example URLs:
-
-     GET /api/v1/catalog
-
-    [
-        {
-            "name":
-                "empower.workers.wifichannelstats.wifichannelstats",
-            "params": {
-                "every": 2000,
-                "project_id": "4cd2bca2-8c28-4e66-9c8a-7cbd1ba4e6f9",
-                "service_id": "0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0"
-            }
-        }
-    ]
+Set the active project.
 
 
 # <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
@@ -430,6 +435,7 @@ Access the applications catalog.
 ### URLs
 
     /api/v1/projects/catalog/?
+    /api/v1/projects/catalog/(.*)/?
 
 
 ### GET
@@ -468,6 +474,37 @@ Example URLs:
     }
 
 
+# <a name='CatalogHandler'></a>CatalogHandler ([Top](#handlers))
+
+Access the workers catalog.
+
+### URLs
+
+    /api/v1/catalog/?
+    /api/v1/catalog/(.*)/?
+
+
+### GET
+
+List of available workers.
+
+Example URLs:
+
+     GET /api/v1/catalog
+
+    [
+        {
+            "name":
+                "empower.workers.wifichannelstats.wifichannelstats",
+            "params": {
+                "every": 2000,
+                "project_id": "4cd2bca2-8c28-4e66-9c8a-7cbd1ba4e6f9",
+                "service_id": "0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0"
+            }
+        }
+    ]
+
+
 # <a name='EnvHandler'></a>EnvHandler ([Top](#handlers))
 
 Access the system services.
@@ -503,7 +540,7 @@ Index page handler.
 ### URLs
 
     /
-    /index.html
+    /([a-z]*).html
 
 
 ### GET
@@ -638,7 +675,302 @@ Example URLs:
     }
 
 
-# <a name='ProjectLVAPsHandler'></a>ProjectLVAPsHandler ([Top](#handlers))
+# <a name='ManagersHandler'></a>ManagersHandler ([Top](#handlers))
+
+Handle managers.
+
+### URLs
+
+    /api/v1/managers/?
+    /api/v1/managers/([a-zA-Z0-9-]*)/?
+
+
+### GET
+
+Get the active managers
+Args:
+    [0]: the manager name
+
+
+# <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#handlers))
+
+Projects handler
+
+### URLs
+
+    /api/v1/projects/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/?
+
+
+### GET
+
+Lists all the projects.
+
+Args:
+
+    [0], the project id (optional)
+
+Example URLs:
+
+    GET /api/v1/projects
+
+    [
+        {
+            "bootstrap": {
+            },
+            "desc": "5G-EmPOWER Wi-Fi Network",
+            "lte_props": null,
+            "lte_slices": {
+                "0": {
+                    "devices": {},
+                    "properties": {
+                        "rbgs": 2,
+                        "ue_scheduler": 0
+                    },
+                    "slice_id": 0
+                }
+            },
+            "owner": "foo",
+            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+            "wifi_props": {
+                "allowed": {
+                    "04:46:65:49:e0:1f": {
+                        "addr": "04:46:65:49:e0:1f",
+                        "desc": "Some laptop"
+                    },
+                    "04:46:65:49:e0:11": {
+                        "addr": "04:46:65:49:e0:1f",
+                        "desc": "Some other laptop"
+                    },
+                    "04:46:65:49:e0:12": {
+                        "addr": "04:46:65:49:e0:1f",
+                        "desc": "Yet another laptop"
+                    }
+                },
+                "bssid_type": "unique",
+                "ssid": "EmPOWER"
+            },
+            "wifi_slices": {
+                "0": {
+                    "devices": {
+                        "00:0D:B9:30:3E:18": {
+                            "amsdu_aggregation": false,
+                            "quantum": 10000,
+                            "sta_scheduler": 1
+                        }
+                    },
+                    "properties": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    },
+                    "slice_id": 0
+                },
+                "80": {
+                    "devices": {
+                        "00:0D:B9:30:3E:18": {
+                            "amsdu_aggregation": false,
+                            "quantum": 10000,
+                            "sta_scheduler": 1
+                        }
+                    },
+                    "properties": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    },
+                    "slice_id": 80
+                }
+            }
+        }
+    ]
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
+
+    {
+        "bootstrap": {
+        },
+        "desc": "5G-EmPOWER Wi-Fi Network",
+        "lte_props": null,
+        "lte_slices": {
+            "0": {
+                "devices": {},
+                "properties": {
+                    "rbgs": 2,
+                    "ue_scheduler": 0
+                },
+                "slice_id": 0
+            }
+        },
+        "owner": "foo",
+        "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
+        "wifi_props": {
+            "allowed": {
+                "04:46:65:49:e0:1f": {
+                    "addr": "04:46:65:49:e0:1f",
+                    "desc": "Some laptop"
+                },
+                "04:46:65:49:e0:11": {
+                    "addr": "04:46:65:49:e0:1f",
+                    "desc": "Some other laptop"
+                },
+                "04:46:65:49:e0:12": {
+                    "addr": "04:46:65:49:e0:1f",
+                    "desc": "Yet another laptop"
+                }
+            },
+            "bssid_type": "unique",
+            "ssid": "EmPOWER"
+        },
+        "wifi_slices": {
+            "0": {
+                "devices": {
+                    "00:0D:B9:30:3E:18": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    }
+                },
+                "properties": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                },
+                "slice_id": 0
+            },
+            "80": {
+                "devices": {
+                    "00:0D:B9:30:3E:18": {
+                        "amsdu_aggregation": false,
+                        "quantum": 10000,
+                        "sta_scheduler": 1
+                    }
+                },
+                "properties": {
+                    "amsdu_aggregation": false,
+                    "quantum": 10000,
+                    "sta_scheduler": 1
+                },
+                "slice_id": 80
+            }
+        }
+    }
+
+
+### PUT
+
+Update a project.
+
+Args:
+
+    [0], the project id (mandatory)
+
+Request:
+
+    version: protocol version (1.0)
+    desc: a human-readable description of the project
+
+
+### POST
+
+Create a new project.
+
+Args:
+
+    [0], the project id (optional)
+
+Request:
+
+    version: protocol version (1.0)
+    desc: a human-readable description of the project
+    owner: the username of the requester
+    wifi_props: the Wi-Fi properties
+    lte_props: the LTE properties
+
+
+### DELETE
+
+Delete one or all projects.
+
+Args:
+
+    [0], the projects id
+
+Example URLs:
+
+    DELETE /api/v1/projects
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
+
+
+# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#handlers))
+
+LTE Slices handler
+
+### URLs
+
+    /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
+
+
+### GET
+
+Lists all slices in a project.
+
+Args:
+
+    [0], the project id (mandatory)
+    [1], the slice id (optional)
+
+
+### PUT
+
+Update slice.
+
+Args:
+
+    [0], the project id (mandatory)
+    [1], the slice id (mandatory)
+
+Request:
+
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+### POST
+
+Create a new slice.
+
+Args:
+
+    [0], the project id (mandatory)
+
+Request:
+
+    version: protocol version (1.0)
+    slice_id: the slice id
+    properties: the properties for this slice
+    devices: the properties for the devices
+
+
+### DELETE
+
+Delete a slice.
+
+Args:
+
+    [0], the project id (mandatory)
+    [1], the slice id (mandatory)
+
+Example URLs:
+
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        lte_slices/80
+
+
+# <a name='ProjectsLVAPsHandler'></a>ProjectsLVAPsHandler ([Top](#handlers))
 
 Handler for accessing LVAPs. in a project
 
@@ -769,288 +1101,30 @@ Example URLs:
     }
 
 
-# <a name='ProjectsHandler'></a>ProjectsHandler ([Top](#handlers))
+# <a name='ProjectsUsersHandler'></a>ProjectsUsersHandler ([Top](#handlers))
 
-Projects handler
+Handler for accessing LVAPs. in a project
 
 ### URLs
 
-    /api/v1/projects/?
-    /api/v1/projects/([a-zA-Z0-9-]*)/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/users/?
+    /api/v1/projects/([a-zA-Z0-9-]*)/users/([0-9]*)/?
 
 
 ### GET
 
-Lists all the projects.
+List the users.
 
 Args:
 
-    [0], the project id (optional)
+    [0]: the UE IMSI(optional)
 
 Example URLs:
 
-    GET /api/v1/projects
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/users
 
-    [
-        {
-            "bootstrap": {
-                "7069c865-8849-4840-9d96-e028663a5dcf": {
-                    "name": "empower.apps.wifimobilitymanager.
-                        wifimobilitymanager",
-                    "params": {
-                        "every": 2000,
-                        "project_id": "52313ecb-9d00-4b7d-b873-
-                            b55d3d9ada26",
-                        "service_id": "7069c865-8849-4840-9d96-
-                            e028663a5dcf"
-                    }
-                }
-            },
-            "desc": "5G-EmPOWER Wi-Fi Network",
-            "lte_props": null,
-            "lte_slices": {
-                "0": {
-                    "devices": {},
-                    "properties": {
-                        "rbgs": 2,
-                        "ue_scheduler": 0
-                    },
-                    "slice_id": 0
-                }
-            },
-            "owner": "foo",
-            "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
-            "wifi_props": {
-                "allowed": [
-                    "60:57:18:B1:A4:B8",
-                    "18:5E:0F:E3:B8:68",
-                    "60:F4:45:D0:3B:FC"
-                ],
-                "bssid_type": "unique",
-                "ssid": "EmPOWER"
-            },
-            "wifi_slices": {
-                "0": {
-                    "devices": {
-                        "00:0D:B9:30:3E:18": {
-                            "amsdu_aggregation": false,
-                            "quantum": 10000,
-                            "sta_scheduler": 1
-                        }
-                    },
-                    "properties": {
-                        "amsdu_aggregation": false,
-                        "quantum": 10000,
-                        "sta_scheduler": 1
-                    },
-                    "slice_id": 0
-                },
-                "80": {
-                    "devices": {
-                        "00:0D:B9:30:3E:18": {
-                            "amsdu_aggregation": false,
-                            "quantum": 10000,
-                            "sta_scheduler": 1
-                        }
-                    },
-                    "properties": {
-                        "amsdu_aggregation": false,
-                        "quantum": 10000,
-                        "sta_scheduler": 1
-                    },
-                    "slice_id": 80
-                }
-            }
-        }
-    ]
-
-    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
-
-    {
-        "bootstrap": {
-            "7069c865-8849-4840-9d96-e028663a5dcf": {
-                "name": "empower.apps.wifimobilitymanager.
-                    wifimobilitymanager",
-                "params": {
-                    "every": 2000,
-                    "project_id": "52313ecb-9d00-4b7d-b873-
-                        b55d3d9ada26",
-                    "service_id": "7069c865-8849-4840-9d96-
-                        e028663a5dcf"
-                }
-            }
-        },
-        "desc": "5G-EmPOWER Wi-Fi Network",
-        "lte_props": null,
-        "lte_slices": {
-            "0": {
-                "devices": {},
-                "properties": {
-                    "rbgs": 2,
-                    "ue_scheduler": 0
-                },
-                "slice_id": 0
-            }
-        },
-        "owner": "foo",
-        "project_id": "52313ecb-9d00-4b7d-b873-b55d3d9ada26",
-        "wifi_props": {
-            "allowed": [
-                "60:57:18:B1:A4:B8",
-                "18:5E:0F:E3:B8:68",
-                "60:F4:45:D0:3B:FC"
-            ],
-            "bssid_type": "unique",
-            "ssid": "EmPOWER"
-        },
-        "wifi_slices": {
-            "0": {
-                "devices": {
-                    "00:0D:B9:30:3E:18": {
-                        "amsdu_aggregation": false,
-                        "quantum": 10000,
-                        "sta_scheduler": 1
-                    }
-                },
-                "properties": {
-                    "amsdu_aggregation": false,
-                    "quantum": 10000,
-                    "sta_scheduler": 1
-                },
-                "slice_id": 0
-            },
-            "80": {
-                "devices": {
-                    "00:0D:B9:30:3E:18": {
-                        "amsdu_aggregation": false,
-                        "quantum": 10000,
-                        "sta_scheduler": 1
-                    }
-                },
-                "properties": {
-                    "amsdu_aggregation": false,
-                    "quantum": 10000,
-                    "sta_scheduler": 1
-                },
-                "slice_id": 80
-            }
-        }
-    }
-
-
-### PUT
-
-Update a project.
-
-Args:
-
-    [0], the project id (mandatory)
-
-Request:
-
-    version: protocol version (1.0)
-    desc: a human-readable description of the project
-    wifi_props: the Wi-Fi properties
-    lte_props: the LTE properties
-
-
-### POST
-
-Create a new project.
-
-Args:
-
-    [0], the project id (optional)
-
-Request:
-
-    version: protocol version (1.0)
-    desc: a human-readable description of the project
-    owner: the username of the requester
-    wifi_props: the Wi-Fi properties
-    lte_props: the LTE properties
-
-
-### DELETE
-
-Delete one or all projects.
-
-Args:
-
-    [0], the projects id
-
-Example URLs:
-
-    DELETE /api/v1/projects
-    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26
-
-
-# <a name='ProjectsLTESlicesHandler'></a>ProjectsLTESlicesHandler ([Top](#handlers))
-
-LTE Slices handler
-
-### URLs
-
-    /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/?
-    /api/v1/projects/([a-zA-Z0-9-]*)/lte_slices/([0-9]*)/?
-
-
-### GET
-
-Lists all slices in a project.
-
-Args:
-
-    [0], the project id (mandatory)
-    [1], the slice id (optional)
-
-
-### PUT
-
-Update slice.
-
-Args:
-
-    [0], the project id (mandatory)
-    [1], the slice id (mandatory)
-
-Request:
-
-    version: protocol version (1.0)
-    slice_id: the slice id
-    properties: the properties for this slice
-    devices: the properties for the devices
-
-
-### POST
-
-Create a new slice.
-
-Args:
-
-    [0], the project id (mandatory)
-
-Request:
-
-    version: protocol version (1.0)
-    slice_id: the slice id
-    properties: the properties for this slice
-    devices: the properties for the devices
-
-
-### DELETE
-
-Delete a slice.
-
-Args:
-
-    [0], the project id (mandatory)
-    [1], the slice id (mandatory)
-
-Example URLs:
-
-    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
-        lte_slices/80
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/users/
+        222930100001114
 
 
 # <a name='ProjectsWiFiACLHandler'></a>ProjectsWiFiACLHandler ([Top](#handlers))
@@ -1070,17 +1144,88 @@ Lists all clients in the ACL.
 Args:
 
     [0], the project id (mandatory)
+    [0]: the device address (optional)
 
 Example URLs:
 
     GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
         wifi_acl/
 
-    [
-        "60:57:18:B1:A4:B8",
-        "18:5E:0F:E3:B8:68",
-        "60:F4:45:D0:3B:FC"
-    ]
+    {
+        "60:57:18:B1:A4:B8": {
+            "addr": "60:57:18:B1:A4:B8",
+            "desc": "Dell Laptop"
+        },
+        "18:5E:0F:E3:B8:68": {
+            "addr": "18:5E:0F:E3:B8:68",
+            "desc": "Dell Laptop"
+        },
+        "60:F4:45:D0:3B:FC": {
+            "addr": "60:F4:45:D0:3B:FC",
+            "desc": "Roberto's iPhone"
+        }
+    }
+
+    GET /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_acl/60:57:18:B1:A4:B8
+
+    {
+        "addr": "60:57:18:B1:A4:B8",
+        "desc": "Dell Laptop"
+    }
+
+
+### PUT
+
+Update entry in ACL.
+
+Args:
+
+    [0], the project id (mandatory)
+    [1]: the device address (mandatory)
+
+Example URLs:
+
+    PUT /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_acl/60:57:18:B1:A4:B8
+
+    {
+        "desc": "Dell Laptop"
+    }
+
+
+### POST
+
+Add entry in ACL.
+
+Args:
+
+    [0], the project id (mandatory)
+
+Example URLs:
+
+    POST /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_acl
+
+    {
+        "addr": "60:57:18:B1:A4:B8",
+        "desc": "Dell Laptop"
+    }
+
+
+### DELETE
+
+Delete an entry in ACL.
+
+Args:
+
+    [0], the project id (mandatory)
+    [0]: the device address (mandatory)
+
+Example URLs:
+
+    DELETE /api/v1/projects/52313ecb-9d00-4b7d-b873-b55d3d9ada26/
+        wifi_acl/60:57:18:B1:A4:B8
 
 
 # <a name='ProjectsWiFiSlicesHandler'></a>ProjectsWiFiSlicesHandler ([Top](#handlers))
@@ -1208,6 +1353,67 @@ Example URLs:
         wifi_slices/80
 
 
+# <a name='UserHandler'></a>UserHandler ([Top](#handlers))
+
+Handler for accessing Users.
+
+### URLs
+
+    /api/v1/users/?
+    /api/v1/users/([0-9]*)/?
+
+
+### GET
+
+List the users.
+
+Args:
+
+    [0]: the UE IMSI(optional)
+
+Example URLs:
+
+    GET /api/v1/users
+
+    {
+        "222930100001114": {
+            "imsi": 222930100001114,
+            "tmsi": 12643,
+            "rnti": 71,
+            "cell": {
+                "addr": "00:00:00:00:01:9B",
+                "pci": 3,
+                "dl_earfcn": 3400,
+                "ul_earfcn": 21400,
+                "n_prbs": 25,
+                "cell_measurements": {},
+                "ue_measurements": {}
+            },
+            "plmnid": "22293",
+            "status": "connected"
+        }
+    }
+
+    GET /api/v1/users/222930100001114
+
+    {
+        "imsi": 222930100001114,
+        "tmsi": 12643,
+        "rnti": 71,
+        "cell": {
+            "addr": "00:00:00:00:01:9B",
+            "pci": 3,
+            "dl_earfcn": 3400,
+            "ul_earfcn": 21400,
+            "n_prbs": 25,
+            "cell_measurements": {},
+            "ue_measurements": {}
+        },
+        "plmnid": "22293",
+        "status": "connected"
+    }
+
+
 # <a name='VBSHandler'></a>VBSHandler ([Top](#handlers))
 
 Handler for accessing VBSes.
@@ -1254,6 +1460,25 @@ Example URLs:
         "last_seen_ts": "1970-01-01T01:00:00.000000Z",
         "period": 0,
         "state": "disconnected"
+    }
+
+
+### PUT
+
+Update the description of the device.
+
+Request:
+
+    version: protocol version (1.0)
+    desc: a human readable description of the device (optional)
+
+Example URLs:
+
+    PUT /api/v1/vbses/00:0D:B9:2F:56:64
+
+    {
+        "version":"1.0",
+        "desc": "SrsLTE eNB"
     }
 
 
@@ -1478,6 +1703,25 @@ Example URLs:
     }
 
 
+### PUT
+
+Update the description of the device.
+
+Request:
+
+    version: protocol version (1.0)
+    desc: a human readable description of the device (optional)
+
+Example URLs:
+
+    PUT /api/v1/wtps/00:0D:B9:2F:56:64
+
+    {
+        "version":"1.0",
+        "desc": "D-Link DIR-401"
+    }
+
+
 ### POST
 
 Add a new device.
@@ -1520,49 +1764,83 @@ Example URLs:
     DELETE /api/v1/wtps/00:0D:B9:2F:56:64
 
 
-# <a name='WorkerAttributesHandler'></a>WorkerAttributesHandler ([Top](#handlers))
+# <a name='WorkerCallbacksHandler'></a>WorkerCallbacksHandler ([Top](#handlers))
 
-Access workers' attributes.
+Workers handler.
 
 ### URLs
 
-    /api/v1/workers/([a-zA-Z0-9-]*)/([a-zA-Z0-9_]*)/?
+    /api/v1/workers/([a-zA-Z0-9-]*)/callbacks/?
+    /api/v1/workers/([a-zA-Z0-9-]*)/callbacks/([a-z]*)/?
 
 
 ### GET
 
-Access a particular property of a worker.
+List the callbacks.
 
 Args:
 
     [0]: the worker id (mandatory)
-    [1]: the attribute of the worker to be accessed (mandatory)
+    [1]: the callback (optional)
 
 Example URLs:
 
-    GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/every
+    GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/callbacks
+    {
+        default: {
+            type: "url",
+            name: "default",
+            callback: "http://www.domain.io/resource"
+        }
+    }
 
-    [
-        2000
-    ]
+    GET /api/v1/workers/0f91e8ad-1c2a-4b06-97f9-e34097c4c1d0/
+        callbacks/default
+
+    {
+        type: "url",
+        name: "default",
+        callback: "http://www.domain.io/resource"
+    }
 
 
-### PUT
+### POST
 
-Set a particular property of a worker.
+Add a callback.
 
 Args:
 
     [0]: the worker id (mandatory)
-    [1]: the attribute of the worker to be accessed (mandatory)
+
+Request:
+
+    version: protocol version (1.0)
+    name: the name of the callback (mandatory)
+    callback: the callback URL (mandatory)
 
 Example URLs:
 
-    PUT /api/v1/workers/7069c865-8849-4840-9d96-e028663a5dcf/every
+    POST /api/v1/workers
     {
         "version": "1.0",
-        "value": 2000
+        "name": "default",
+        "callback_type": "rest"
+        "callback": "http://www.domain.io/resource"
     }
+
+
+### DELETE
+
+Delete a callback.
+
+Args:
+
+    [0]: the worker id (mandatory)
+    [1]: the callback (mandatory)
+
+Example URLs:
+
+    DELETE /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228/default
 
 
 # <a name='WorkersHandler'></a>WorkersHandler ([Top](#handlers))
@@ -1640,6 +1918,10 @@ Example URLs:
 
 Start a new worker.
 
+Args:
+
+    [0], the service id (optional)
+
 Request:
 
     version: protocol version (1.0)
@@ -1669,4 +1951,3 @@ Args:
 Example URLs:
 
     DELETE /api/v1/workers/08e14f40-6ebf-47a0-8baa-11d7f44cc228
-
