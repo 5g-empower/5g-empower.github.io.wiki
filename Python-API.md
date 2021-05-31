@@ -15,11 +15,11 @@ You can think of workers as system daemons performing a certain task in the back
 
 ## <a name="app"/> Writing an app
 
-The listing below shows a simple App which periodically prints the "Hello! World." message.
+The listing below shows a simple App that periodically prints the "Hello! World." message.
 
 ```python
-from empower.core.app import EApp
-from empower.core.app import EVERY
+from empower_core.app import EApp
+from empower_core.app import EVERY
 
 class HelloWorld(EApp):
     def loop(self):
@@ -41,7 +41,7 @@ Create a folder named _helloworld2_ under the _empower-runtime/apps_ directory. 
 You can load an app with the following command:
 
 ```bash
-$ ./empower-ctl.py load-app \
+$ ./empower-ctl.py -u foo load-app \
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   --name=empower.apps.helloworld2.helloworld2
 ```
@@ -51,13 +51,7 @@ This assumes that the 5G-EmPOWER controller is running and that a project with i
 The output should be something like this:
 
 ```bash
-app id 5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d status RUNNING
-  name: empower.apps.helloworld.helloworld
-  params:
-    every: 2000
-    message: None
-    project_id: 52313ecb-9d00-4b7d-b873-b55d3d9ada26
-    service_id: 1ecf2979-b286-4f9d-a792-288ea183fce6
+381c8742-cc45-45ce-97e3-6d966cf5e81c
 ```
 
 In the controller shell you should start seeing the following output:
@@ -75,8 +69,8 @@ Hello! World.
 Apps can have additional configuration parameters. For example, let's assume that we want to personalize the hello message. In order to do so we need to modify the app in the following way:
 
 ```python
-from empower.core.app import EApp
-from empower.core.app import EVERY
+from empower_core.app import EApp
+from empower_core.app import EVERY
 
 class HelloWorld(EApp):
 
@@ -99,7 +93,7 @@ def launch(context, service_id, message="World", every=EVERY):
 Notice how we added a parameter called `message` to the app. The default value of this parameter is "World". However, we can change the message at run time by launching the app in the following way:
 
 ```bash
-$ ./empower-ctl.py -n foo load-app \
+$ ./empower-ctl.py -u foo load-app \
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   --name=empower.apps.helloworld2.helloworld2 \
   --message=Bob
@@ -118,10 +112,10 @@ Hello! Bob.
 Apps parameters can also be modified at run time with
 
 ```bash
-$ ./empower-ctl.py -n foo set-app-param \
+$ ./empower-ctl.py -u foo set-app-param \
   --project_id=52313ecb-9d00-4b7d-b873-b55d3d9ada26 \
   --app_id=5ee18d75-ae18-41dd-b8a2-1fc9cc5fdc6d \
-  --message=Bob
+  --message=Alice
 ```
 
 This should produce an output like this:
