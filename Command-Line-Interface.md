@@ -26,6 +26,7 @@ optional arguments:
   -r HOST, --host HOST  REST server address; default='127.0.0.1'
   -p PORT, --port PORT  REST server port; default=8888
   -u USER, --user USER  EmPOWER admin user; default='root'
+  -a AUTH, --auth AUTH  EmPOWER admin user:passw
   -n, --no-passwd       Run without password; default false
   -f PASSWDFILE, --passwd-file PASSWDFILE
                         Password file; default=none
@@ -36,30 +37,34 @@ Available commands are:
    add-vbs                       Add a new VBS.
    add-wtp                       Add a new WTP.
    create-project                Create a new project.
-   del-vbs                       Del a new VBS.
-   del-wtp                       Del a new WTP.
-   delete-lte-slice              Delete a LTE slice
+   del-vbs                       Del a VBS.
+   del-wtp                       Del a WTP.
+   delete-lte-slice              LTE Slices CLI tools.
    delete-project                Delete a project.
-   delete-wifi-slice             Delete a Wi-Fi slice
-   list-apps                     List active apps.
-   list-apps-catalog             List available apps.
-   list-lte-slices               List LTE slices.
+   delete-wifi-slice             WiFi Slices CLI tools.
+   list-apps                     List currently running applications.
+   list-apps-catalog             List currently running applications.
+   list-lte-slices               LTE Slices CLI tools.
    list-projects                 List projects.
    list-vbses                    List VBSes.
-   list-wifi-slices              List Wi-Fi slices.
-   list-workers                  List active workers.
-   list-workers-catalog          List available workers.
+   list-wifi-slices              WiFi Slices CLI tools.
+   list-workers                  List currently running workers.
+   list-workers-catalog          List workers that can be loaded.
    list-wtps                     List WTPs.
-   load-app                      Load an application
-   load-worker                   Load a worker
-   set-app-params                Set application parameters
-   set-worker-params             Set worker parameter
-   unload-all-apps               Unload all applications
-   unload-all-workers            Unload all workers
-   unload-app                    Unload an application
-   unload-worker                 Unload a worker
-   upsert-lte-slice              Create/Update a LTE slice
-   upsert-wifi-slice             Create/Update a Wi-Fi slice
+   load-app                      List currently running applications.
+   load-worker                   Load a worker.
+   set-app-callback              Set app callback.
+   set-app-params                Set application parameters.
+   set-worker-callback           Set worker callback.
+   set-worker-params             Set worker parameters.
+   unload-all-apps               Unload all applications.
+   unload-all-workers            Unload all worker.
+   unload-app                    Unload an application.
+   unload-worker                 Unload a worker.
+   unset-app-callback            Unset app callback.
+   unset-worker-callback         Unset worker callback.
+   upsert-lte-slice              LTE Slices CLI tools.
+   upsert-wifi-slice             WiFi Slices CLI tools.
 
 See './empower-ctl.py help <command>' for more info.
 ```
