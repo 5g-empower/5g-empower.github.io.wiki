@@ -26,7 +26,7 @@ The WTPs available to an app can be accessed using the `wtps` property. The foll
 ```python
 from empower.managers.ranmanager.lvapp.wifiapp import EWiFiApp
 
-class TestApp(EApp):
+class TestApp(EWiFiApp):
     def loop(self):
         for wtp in self.wtps.values():
             print(wtp)
